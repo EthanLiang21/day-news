@@ -127,18 +127,20 @@ function MarketPanel({ tier }: { tier: Tier }) {
           {[0, 1].map(k => (
             <span key={k} style={{ display: 'inline-flex', gap: 26 }}>
               <span className="tape-item"><span>USD/CNY 中间价</span><b>6.7073</b><em>12-07 · 调贬 23 点</em></span>
-              <span className="tape-item"><span>现货黄金 XAU（09:20）</span><b>3,775.76</b><em className="down">−19.16 / −0.50%</em></span>
+              <span className="tape-item"><span>现货黄金 XAU（19:31）</span><b>3,771.41</b><em className="down">−23.51 / −0.62%</em></span>
               <span className="tape-item"><span>纳斯达克 IXIC</span><b>24,186.78</b><em className="down">12-04 收 · −2.37%</em></span>
               <span className="tape-item"><span>标普500 SPX</span><b>7,297.07</b><em className="down">12-04 收 · −1.47%</em></span>
-              <span className="tape-item"><span>10Y 美债</span><b>5.013%</b><em className="down">非农后回落</em></span>
-              <span className="tape-item"><span>美元指数 DXY</span><b>104.899</b><em className="down">自 105.31 回落</em></span>
+              <span className="tape-item"><span>上证指数（12-07 收）</span><b>3,600.62</b><em className="down">−0.50%</em></span>
+              <span className="tape-item"><span>恒生指数（12-07 收）</span><b>22,351.86</b><em className="up">+0.36%</em></span>
+              <span className="tape-item"><span>比特币 BTC（18:06）</span><b>47,929</b><em className="up">+7.22% / 24h</em></span>
+              <span className="tape-item"><span>美元指数 DXY（19:47）</span><b>104.57</b><em className="down">−0.36%</em></span>
             </span>
           ))}
         </div></div>
       </div>
 
       <h3 className="sub" id="fx-matrix">1.1 八种货币常用主要汇率交叉矩阵</h3>
-      <div className="legend">报价口径：中国人民银行授权中国外汇交易中心公布的<strong>人民币汇率中间价</strong>，例行 09:15 发布；12-07 数值由金十数据 09:15:20 与财联社 09:16:14 快讯交叉印证，定稿时央行公告页与外汇局查询表仍停在 12-04，以央行最终公告为准。矩阵按同日中间价数学套算，非成交价。</div>
+      <div className="legend">报价口径：中国人民银行授权中国外汇交易中心公布的<strong>人民币汇率中间价</strong>，例行 09:15 发布；12-07 数值已由<a href="https://finance.ce.cn/fe/gdxw/202612/t20261207_3321929.shtml" target="_blank" rel="noopener">中国经济网</a>转述官方公告确认，MOP 为 1.2036（较上午版沿用的 12-04 值 1.2039 已更新）。矩阵按同日中间价数学套算，非成交价。</div>
       <GlassCard className="glass-card matrix-card" tint={0.72} blur={10} optics={OPT_STRONG}>
         {/* 【汇率矩阵·圆角玻璃数据面板】表头磨砂圆角、单元格圆角、行列悬停高亮；数字口径不变，仅改外观 */}
         <div className="matrix-glass">
@@ -156,7 +158,7 @@ function MarketPanel({ tier }: { tier: Tier }) {
       </GlassCard>
 
       <h3 className="sub" id="q-gold">1.2 黄金 / 纳指 / 标普 现价与变化</h3>
-      <div className="legend">颜色约定：<span className="up">■ 绿色＝上涨</span>　<span className="down">■ 红色＝下跌</span>。美股采用 <strong>12-04 正常收盘</strong>，12-05/06 周末休市；黄金为 12-07 09:20:28 带秒快照。</div>
+      <div className="legend">颜色约定：<span className="up">■ 绿色＝上涨</span>　<span className="down">■ 红色＝下跌</span>。晚间版黄金为 12-07 <a href="https://www.huangjinjiage.cn/quote/112866.html" target="_blank" rel="noopener">19:31:28 带秒快照</a>（前收由涨跌额反推 3,794.92）；美股仍为 <strong>12-04 正常收盘</strong>，12-07 美东 22:30 开盘前不虚构当日收盘；A/H 为 12-07 实际收盘。</div>
       <div className="quotes">
         {D.quotes.map((q: any, i: number) => (
           tier === 'high'
@@ -175,7 +177,7 @@ function MarketPanel({ tier }: { tier: Tier }) {
 
       <h3 className="sub" id="chart-au">1.3 近期走势（真实逐日收盘序列）</h3>
       <div className="charts">
-        <Sparkline code="au" title="现货黄金 XAU/USD · 日收盘" desc="单一来源逐日收盘序列，与上方 09:20 现价快照口径不同，不混用。" />
+        <Sparkline code="au" title="现货黄金 XAU/USD · 日收盘" desc="单一来源逐日收盘序列，与上方 19:31 现价快照口径不同，不混用。" />
         <Sparkline code="ix" title="纳斯达克综合 IXIC · 日收盘" desc="截至 12-04 正常收盘；周末休市不虚构。" />
         <Sparkline code="sp" title="标普500 SPX · 日收盘" desc="折线颜色按区间首末涨跌自动计算：涨绿跌红。" />
       </div>
@@ -249,7 +251,7 @@ export default function App() {
 
   /* 复制要点：真实 promise 写入剪贴板，成功后自管理「已复制」态，1.8 秒复位；反馈干净不裁字 */
   const copyBrief = async () => {
-    const text = `每日重点资讯与行情日报 2026-12-07｜USD/CNY 中间价 6.7073；现货黄金 3,775.76；纳指 24,186.78；标普 7,297.07。`
+    const text = `每日重点资讯与行情日报 2026-12-07 晚间版｜USD/CNY 中间价 6.7073；现货黄金 19:31 报 3,771.41；纳指 24,186.78；标普 7,297.07；上证 3,600.62；恒指 22,351.86。`
     try {
       if (navigator.clipboard?.writeText) await navigator.clipboard.writeText(text)
       else await new Promise<void>((resolve, reject) => {
@@ -289,11 +291,13 @@ export default function App() {
           <GlassCard className="glass-card hero-card" tint={0.66} blur={12} optics={OPT_STRONG}>
             <div className="hero-top">
               <GlassBadge speed={0.45}>DAILY</GlassBadge>
-              <span className="hero-kicker">2026.12.07 · LIQUID GLASS EDITION</span>
+              <span className="hero-kicker">2026.12.07 · EVENING EDITION · 晚间版</span>
             </div>
             <h1>每日重点资讯<br /><span>与行情日报</span></h1>
-            <div className="meta">生成时间：<strong>2026-12-07（北京时间）</strong>｜行情截止：人民币中间价 12-07 09:15（快讯口径，官方页待更新）；美股 12-04 正常收盘；黄金 12-07 09:20:28 快照</div>
+            <div className="meta">生成时间：<strong>2026-12-07 19:45（北京时间·晚间版）</strong>｜行情截止：人民币中间价 12-07 09:15（央行授权公告已确认）；A/H 12-07 收盘；美股 12-04 正常收盘（12-07 美东 22:30 开盘前）；黄金 19:31:28 快照</div>
             <div className="meta">覆盖：汇率矩阵 · 黄金/纳指/标普 · AI · 科技 · 金融市场 · 地缘政治 · 美股七姐妹 · 美国经济数据日历</div>
+            {/* 【晚间增量带】说明本版相对早间版的差异；可改成当期版本说明与重点数字 */}
+            <div className="evening-ribbon"><span className="evening-ribbon-tag">晚间增量</span>相对早间版：A/H 当日收盘已更新 · 官方中间价确认 · 黄金/美元晚间快照 · 60 条资讯逐条去重</div>
             <div className="hero-actions">
               <GlassButtonGroup aria-label="首屏快捷导航">
                 <GlassButtonGroupItem onClick={() => jump('market')}>行情面板</GlassButtonGroupItem>
@@ -352,7 +356,7 @@ export default function App() {
           <GlassDialogContent>
             <GlassDialogTitle>本期口径与去重说明</GlassDialogTitle>
             <GlassDialogDescription>
-              人民币中间价 12-07 由金十/财联社快讯交叉印证，央行公告页定稿时待更新，以央行最终发布为准；MOP 沿用 12-04 官方值 1.2039 并明示，未推算冒用。黄金「现价快照」与日收盘序列分开，不混用。美股 12-05/06 为周末休市，未虚构收盘。同源数据在面板内只出现一次。
+              本版为 12-07 晚间版，相对早间版逐条去重。人民币中间价 12-07 已获央行授权公告确认，MOP 1.2036 已更新；黄金「19:31 现价快照」与日收盘序列分开，不混用。A/H 为 12-07 收盘，美股仍为 12-04 收盘，12-07 美东 22:30 开盘前不虚构当日收盘。同源数据在面板内只出现一次。
             </GlassDialogDescription>
             <GlassDialogFooter>
               <GlassDialogClose variant="solid" value="done">知道了</GlassDialogClose>
@@ -387,7 +391,7 @@ export default function App() {
                   <h2>{s.name}{s.sub ? <small> · {s.sub}</small> : null}</h2>
                   <GlassBadge>15 条</GlassBadge>
                 </div>
-                <div className="legend">按 12-04 已推送锚点去重，延续事件仅写窗口内新增进展；单方口径与未证实消息均已在正文标注。</div>
+                <div className="legend">按 <strong>12-07 早间版</strong>逐条去重，延续事件仅写晚间窗口内新增进展；单方口径与未证实消息均已在正文标注。</div>
                 <div className="item-grid">{D.sections[s.key].map((it: any) =>
                   <NewsItem key={it.idx} it={it} tier={tier} id={`it-${s.key}-${it.idx}`} />)}</div>
               </GlassCard>
@@ -400,7 +404,7 @@ export default function App() {
               <div className="block-hd">
                 <span className="block-num">⑥</span><h2>美股七姐妹</h2><GlassBadge>7 家</GlassBadge>
               </div>
-              <div className="legend">股价为 <strong>12-04 正常交易日收盘</strong>（美东 16:00＝北京 12-05 05:00）；12-05/06 周末休市不列价格。七家全跌，英伟达 −7.81% 领跌。</div>
+              <div className="legend">股价为 <strong>12-04 正常交易日收盘</strong>（美东 16:00＝北京 12-05 05:00）；12-05/06 周末休市，12-07 美东 22:30 开盘前不列当日价格。动态为 12-07 早间后的增量。</div>
               <div className="item-grid m7-grid">{D.mag7.map((it: any) =>
                 <NewsItem key={it.idx} it={it} tier={tier} m7 id={`it-m7-${it.idx}`} />)}</div>
             </GlassCard>
@@ -429,7 +433,7 @@ export default function App() {
 
         <footer>
           <GlassCard className="glass-card foot-card" tint={0.8} blur={6} optics={OPT}>
-            <strong>口径与去重说明</strong>｜人民币中间价 12-07 由金十/财联社快讯交叉印证，央行公告页定稿时待更新，以央行最终发布为准；MOP 沿用 12-04 官方值 1.2039 并明示，未推算冒用。黄金「现价快照」与日收盘序列分开，不混用；折线颜色按区间首末涨跌自动计算（涨绿跌红）。美股 12-05/06 为周末休市，未虚构收盘。所有数值源自 12-07 核验稿，同源数据在面板内只出现一次。<br />
+            <strong>口径与去重说明</strong>｜本期为 12-07 晚间版。人民币中间价 12-07 已获央行授权公告确认，MOP 1.2036 较上午版沿用值已更新；黄金「19:31 现价快照」与日收盘序列分开，不混用；折线颜色按区间首末涨跌自动计算（涨绿跌红）。A/H 为 12-07 收盘，美股为 12-04 收盘、12-07 开盘前不虚构当日价格。所有数值源自 12-07 晚间核验稿，同源数据在面板内只出现一次。<br />
             <strong>技术说明</strong>｜本版为 React 19 + Vite 8 + Tailwind v4 工程，玻璃控件与卡片使用 bilalgursen/liquid-glass 官方组件（逐字复制，WebGL2 真实折射引擎）；浅色光斑背景让玻璃透色，无 WebGL2 时自动降级为 CSS 外观。
           </GlassCard>
         </footer>
