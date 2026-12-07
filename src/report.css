@@ -28,7 +28,9 @@ body{
 }
 
 /* 【背景·流动光斑】画布会拍下这些真实 DOM 圆形并折射；不用滤镜/伪元素，玻璃读不到它们 */
-.page{position:relative;min-height:100vh;overflow:hidden}
+/* 【吸顶修复】.page 不能用 overflow:hidden——会让内部 sticky 的 topnav/dock 全部失效、滚动后导航栏消失。
+   光斑溢出由 .aurora 自身的 overflow:hidden + contain:strict 裁切，不需要父级代劳。 */
+.page{position:relative;min-height:100vh}
 .aurora{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;contain:strict}
 /* 静态背景 / 后台标签页：暂停所有光斑动画，玻璃引擎随之静止停 RAF（官方文档站核心优化） */
 .aurora.still .orb{animation-play-state:paused!important}

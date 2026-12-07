@@ -25,6 +25,19 @@
 
 ---
 
+## 2026-12-07（周一）· 晚间版维护 · 20:52 窗口
+
+<!-- 【本条说明】记录 20:52 修复 topnav 滚动后不吸顶的缺陷；A 机 12/08 做早间版时必须保留该 CSS 修复，不要退回 overflow:hidden。 -->
+
+- **改动文件**：`src/report.css`（`.page` 规则）、`B机更新同步.md`。
+- **可见小更新｜修复导航栏滚动后消失**：`.page` 原带 `overflow:hidden`，使内部 `position:sticky` 的 `.topnav` / `.dock` 全部失效——实测滚动 1400px 后 `.topnav` top 从 457 变为 −943，完全滚出视口。已去掉该属性并加中文注释；光斑溢出仍由 `.aurora` 自身的 `overflow:hidden + contain:strict` 裁切，无副作用。**A 机请勿把 `overflow:hidden` 加回 `.page` 或其祖先（`.wrap`/body），否则导航再次失效。**
+- **数据口径**：无变化。本条为纯布局修复，行情数值、中间价、收盘日与 19:45 晚间版一致。
+- **去重锚点**：同源维护，沿用 20:30 窗口的晚间版数据与文案，未新增条目、未改文案；不另开版本。
+- **验证结论**：`npm run build` 通过；注入页面本体 + `scrollTo({behavior:'instant'})` 实测滚动 1400px 后 `.topnav` top=0、`stickyWorks=true`；Chrome headless 三宽（1440/820/390）`overflow=0 / items=67 / calRows=15 / errors=0 / 晚间标识可见`，`QA_RESULT PASS`。新资源号 `index-2rQgmLtT.js` / `index-D-oSRUgd.css`（待同步 Pages）。
+- **A 机需注意**：下期只改数据与当期文案，保留 `.page` 无 `overflow:hidden` 的修复；验证吸顶时必须用 `behavior:'instant'`，`scroll-behavior:smooth` 下普通 scrollTo 不生效会误判。
+
+---
+
 ## 记录模板（B 机每次交付后复制此段并填写）
 
 <!-- 【模板说明】复制下面这段到文件末尾，替换方括号内容；A 机只读、不删。 -->
