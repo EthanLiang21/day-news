@@ -22,6 +22,7 @@
 3. **涨绿跌红**（中国习惯），周末不虚构美股收盘。
 4. **每次修改都记录**到 `.workbuddy/memory/YYYY-MM-DD.md`，可复用经验进 `MEMORY.md`。
 5. **交付前验证**：`npm run build` + 三宽浏览器脚本，零溢出零错误。
+6. **更新线上链接**：每次内容更新后把 `dist/index.html` 与 `dist/assets/` 复制到 `docs/`，提交推送到 `main`，GitHub Pages（https://ethanliang21.github.io/day-news/）自动重建。详见 `docs/接入指南.md` 第 5 步。
 
 ## 常用命令
 
