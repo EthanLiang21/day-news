@@ -1,0 +1,243 @@
+/* 【日报视觉层 · 苹果原生玻璃重做版】
+   浅色明亮底 + 缓慢流动多彩柔光斑，玻璃组件真实折射光斑透色；
+   长卷玻璃卡片流：板块大幅玻璃容器 + 资讯玻璃卡片网格；
+   明显反馈：折射形变（官方引擎）+ 微抬升 + 弹簧曲线；
+   保持：四级信息层级、涨绿跌红、深色 MARKET SNAPSHOT 数据带作为质感锚点。 */
+:root{
+  /* 【浅色玻璃基准】宿主预览面板可能带暗色 color-scheme，玻璃取不到实底会判成深灰蒙层；
+     这里锁定浅色并给 body 显式实底，保证任意宿主下玻璃都按浅色页渲染。可改 --bg1 调整基调。 */
+  color-scheme:light;
+  --blue:#2563eb; --violet:#7c3aed; --ink:#0b1e3d; --ink2:#15243d; --ink3:#334155;
+  --muted:#7a8799; --line:rgba(148,163,184,.28); --line2:rgba(255,255,255,.7);
+  --up:#0f9d58; --down:#e11d48;
+  --bg1:#f7f9ff; --bg2:#eef3ff; --panel:#fff;
+  --spring:cubic-bezier(.2,.9,.25,1);
+  --lift:4px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; color:var(--ink3);
+  font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;
+  font-size:15px; line-height:1.7;
+  /* 显式实底色：玻璃引擎 surfaceColorOf 沿祖先找第一个 painted background，
+     纯渐变 backgroundColor 是透明会漏判，这里给实底让玻璃稳定判浅色。 */
+  background-color:var(--bg1);
+  background-image:linear-gradient(165deg,var(--bg1),var(--bg2) 55%,#f9fbff);
+  background-attachment:fixed;
+}
+
+/* 【背景·流动光斑】画布会拍下这些真实 DOM 圆形并折射；不用滤镜/伪元素，玻璃读不到它们 */
+.page{position:relative;min-height:100vh;overflow:hidden}
+.aurora{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;contain:strict}
+/* 静态背景 / 后台标签页：暂停所有光斑动画，玻璃引擎随之静止停 RAF（官方文档站核心优化） */
+.aurora.still .orb{animation-play-state:paused!important}
+/* will-change 让位移走 GPU 合成层，不触发逐帧布局；contain 把光斑重绘限制在自身层 */
+.orb{position:absolute;display:block;border-radius:50%;opacity:.62;filter:none;will-change:transform;contain:layout paint}
+.orb-a{width:640px;height:640px;left:-8%;top:-14%;background:#c7d2fe;animation:drift1 42s ease-in-out infinite alternate}
+.orb-b{width:560px;height:560px;right:-10%;top:2%;background:#bae6fd;animation:drift2 48s ease-in-out infinite alternate}
+.orb-c{width:520px;height:520px;left:26%;top:32%;background:#fbcfe8;opacity:.42;animation:drift3 54s ease-in-out infinite alternate}
+.orb-d{width:600px;height:600px;right:8%;top:58%;background:#ddd6fe;opacity:.5;animation:drift1 60s ease-in-out infinite alternate-reverse}
+.orb-e{width:480px;height:480px;left:-4%;bottom:-12%;background:#a7f3d0;opacity:.4;animation:drift2 50s ease-in-out infinite alternate}
+@keyframes drift1{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(120px,90px,0) scale(1.14)}}
+@keyframes drift2{from{transform:translate3d(0,0,0) scale(1.08)}to{transform:translate3d(-100px,120px,0) scale(.95)}}
+@keyframes drift3{from{transform:translate3d(0,0,0) scale(.96)}to{transform:translate3d(80px,-110px,0) scale(1.1)}}
+
+.wrap{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:26px 22px 90px}
+
+/* ---------- 玻璃卡片：官方 GlassCard 宿主需 relative，画布 z-index:-1 ---------- */
+.glass-card{position:relative;isolation:isolate}
+.glass-card>*{position:relative;z-index:1}
+/* 明显反馈：hover 微抬升 + 轻缩放 + 弹簧；按下与 hover 同向但更克制，不用强光晕 */
+.hoverable{transition:transform .42s var(--spring),filter .42s var(--spring)}
+.hoverable:hover{transform:translateY(calc(var(--lift) * -1)) scale(1.006)}
+.hoverable:active,.hoverable.is-tapped{transform:translateY(-1px) scale(.997);transition-duration:.18s}
+
+/* 【CSS 玻璃 · 中/低档】外观贴近官方玻璃：半透明白 + 模糊 + 细描边 + 柔和阴影，零 WebGL 成本。
+   中档 blur 12px 保留透色质感；低档降 6px 减轻 GPU 合成。可改透明度与模糊强度。 */
+.css-glass{background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.82);
+  box-shadow:0 16.5px 36px rgba(0,0,0,.08),0 26.4px 55.9px rgba(0,0,0,.08);
+  -webkit-backdrop-filter:blur(12px) saturate(1.4);backdrop-filter:blur(12px) saturate(1.4)}
+.css-glass.tier-low{background:rgba(255,255,255,.86);
+  -webkit-backdrop-filter:blur(6px) saturate(1.2);backdrop-filter:blur(6px) saturate(1.2)}
+
+/* 【档位联动】低档光斑静止省合成；中档放慢；提示条常显当前档位 */
+.page.tier-low .orb{animation:none!important}
+.page.tier-mid .orb{animation-duration:78s!important}
+.tier-note{font-size:11px;color:#64748b;text-align:right;margin:-6px 4px 10px;letter-spacing:.01em}
+
+/* ---------- 首屏 ---------- */
+.hero{margin:10px 0 18px}
+.hero-card{padding:26px 28px 24px;border-radius:30px}
+.hero-top{display:flex;align-items:center;gap:11px;margin-bottom:14px}
+.hero-kicker{font-size:11.5px;letter-spacing:.16em;font-weight:750;color:#475569}
+.hero h1{font-size:42px;line-height:1.16;margin:0 0 14px;font-weight:800;letter-spacing:-.025em;
+  background:linear-gradient(100deg,#0b1e3d,#4338ca 58%,#6d28d9);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1 span{background:linear-gradient(100deg,#2563eb,#7c3aed);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .meta{font-size:12.8px;color:#475569;margin:6px 0}
+.hero .meta strong{color:#1e293b}
+.hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:18px}
+
+/* ---------- 顶部固定快捷导航：贴顶玻璃条，板块跳转全程可用 ---------- */
+.topnav{position:sticky;top:0;z-index:40;margin:0 -22px 14px;padding:8px 22px;
+  background:linear-gradient(180deg,rgba(247,249,255,.92),rgba(247,249,255,.6) 70%,transparent)}
+.topnav-card{padding:6px 10px;border-radius:18px;display:flex;align-items:center;gap:14px}
+.topnav-brand{flex:none;font-size:12.5px;font-weight:800;color:#3730a3;letter-spacing:.02em;white-space:nowrap;
+  padding-left:6px;border-left:3px solid #6366f1}
+.topnav-links{flex:1;min-width:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin}
+.topnav-links>*{flex:none}
+/* 复制按钮：给定宽收缩为零，杜绝官方逐字测量对中文算错宽度导致的裁字 */
+.copy-btn{min-width:88px;justify-content:center;white-space:nowrap}
+
+/* ---------- 常驻玻璃控制台 ---------- */
+.dock{position:sticky;top:70px;z-index:30;margin:0 0 22px}
+.dock-card{padding:12px 16px;border-radius:24px}
+.dock-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.dock-search{flex:1;min-width:260px}
+@media(max-width:760px){.dock{top:64px}}
+
+/* ---------- 板块大幅玻璃容器 ---------- */
+.block{margin:0 0 24px;scroll-margin-top:158px}
+@media(max-width:760px){.block{scroll-margin-top:150px}}
+.block-card{padding:22px 24px 26px;border-radius:30px}
+.block-hd{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.block-hd h2{font-size:23px;font-weight:800;color:var(--ink);margin:0;letter-spacing:-.01em;line-height:1.35}
+.block-hd h2 small{font-size:13px;font-weight:650;color:#64748b;letter-spacing:0}
+.block-num{flex:none;display:inline-grid;place-items:center;width:36px;height:36px;border-radius:12px;
+  background:linear-gradient(140deg,#fff,#eef2ff);color:#4338ca;font-size:16px;font-weight:900;
+  border:1px solid rgba(99,102,241,.3);box-shadow:0 2px 8px rgba(79,70,229,.12)}
+h3.sub{font-size:16px;font-weight:750;color:#1e2a44;margin:24px 0 9px}
+.legend{font-size:12.5px;color:#475569;background:rgba(255,255,255,.6);border:1px solid var(--line);
+  border-radius:12px;padding:9px 13px;margin:8px 0 14px;line-height:1.75}
+.legend strong{color:#1e293b}
+.legend .up{color:var(--up);font-weight:700}.legend .down{color:var(--down);font-weight:700}
+
+/* ---------- 深色终端数据带：质感锚点（保留） ---------- */
+.tape{position:relative;border-radius:14px;overflow:hidden;background:linear-gradient(90deg,#0f172a,#1e1b4b 55%,#172554);
+  box-shadow:0 12px 30px rgba(15,23,42,.22);margin:2px 0 20px}
+.tape-label{display:flex;align-items:center;gap:9px;padding:8px 14px;color:#c7d2fe;font-size:11.5px;
+  font-weight:800;letter-spacing:.13em;border-bottom:1px solid rgba(148,163,184,.18)}
+.tape-dot{width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 0 3px rgba(52,211,153,.18)}
+.tape-viewport{overflow:hidden;padding:10px 0}
+.tape-track{display:flex;gap:26px;white-space:nowrap;animation:marquee 46s linear infinite}
+.tape.paused .tape-track{animation-play-state:paused}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tape-item{display:inline-flex;align-items:baseline;gap:7px;font-size:12.5px;color:#cbd5e1}
+.tape-item b{font-size:15px;color:#fff;font-weight:800}
+.tape-item em{font-style:normal;font-size:11.5px;color:#94a3b8}
+.tape-item em.down{color:#fca5a5}.tape-item em.up{color:#86efac}
+.tape-toggle{height:auto;line-height:1.2}
+
+/* ---------- 汇率矩阵：圆角玻璃数据面板 ---------- */
+.matrix-card{padding:14px;border-radius:24px}
+.matrix-glass{border-radius:16px;overflow:hidden;background:rgba(255,255,255,.5);
+  border:1px solid rgba(255,255,255,.78);box-shadow:inset 0 1px 0 rgba(255,255,255,.9)}
+.matrix-title{display:flex;align-items:center;gap:8px;padding:10px 14px;font-size:12.5px;font-weight:750;color:#3730a3;
+  background:linear-gradient(90deg,rgba(226,232,255,.9),rgba(219,234,254,.6));border-bottom:1px solid rgba(148,163,184,.22)}
+.matrix-title-dot{width:7px;height:7px;border-radius:50%;background:#6366f1;box-shadow:0 0 0 3px rgba(99,102,241,.15)}
+.table-scroll{overflow-x:auto}
+table.fxmatrix{border-collapse:separate;border-spacing:0;width:100%;font-size:12.6px;font-variant-numeric:tabular-nums}
+table.fxmatrix th,table.fxmatrix td{border-bottom:1px solid rgba(148,163,184,.2);padding:9px 10px;text-align:center;white-space:nowrap}
+table.fxmatrix thead th{background:rgba(30,58,138,.92);color:#fff;font-weight:750;font-size:11.8px}
+table.fxmatrix thead tr:first-child th:first-child{border-radius:14px 0 0 0}
+table.fxmatrix thead tr:last-child th:last-child{border-radius:0 14px 0 0}
+table.fxmatrix tbody th,table.fxmatrix tbody td:first-child{background:rgba(238,242,255,.72);color:#1e3a8a;font-weight:750;text-align:left}
+table.fxmatrix tbody tr:nth-child(even) td{background:rgba(248,250,252,.5)}
+table.fxmatrix tbody tr:hover td,table.fxmatrix tbody tr:hover th{background:rgba(219,234,254,.7)}
+table.fxmatrix tbody tr:last-child th:first-child{border-radius:0 0 0 14px}
+table.fxmatrix tbody tr:last-child td:last-child{border-radius:0 0 14px 0}
+table.fxmatrix td:hover{background:rgba(199,210,254,.85)!important;border-radius:8px}
+
+/* ---------- 报价卡（玻璃） ---------- */
+.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:14px 0}
+.qcard{padding:16px 18px;border-radius:22px}
+.qcard .name{font-size:13px;font-weight:750;color:#1e293b;line-height:1.5}
+.qcard .price{font-size:29px;font-weight:850;letter-spacing:-.015em;margin:8px 0 2px;font-variant-numeric:tabular-nums}
+.qcard .chg{font-size:13.5px;font-weight:700;margin-bottom:2px}
+.up,.price.up,.chg.up{color:var(--up)!important}.down,.price.down,.chg.down{color:var(--down)!important}
+
+/* ---------- 走势图（玻璃卡 + 玻璃切表） ---------- */
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px;margin:14px 0}
+.chart-card{padding:15px 17px;border-radius:22px}
+.chart-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.chart-head h4{font-size:13.5px;color:#1e293b;margin:0;font-weight:750}
+.chart-desc{font-size:11.6px;color:#64748b;margin-bottom:8px;line-height:1.6}
+.chart-card svg{width:100%;height:auto;display:block;overflow:visible}
+.ct-scroll{max-height:290px;margin-top:6px}
+.ct-table{width:100%;border-collapse:collapse;font-size:11.8px}
+.ct-table th,.ct-table td{border:1px solid var(--line);padding:5px 7px;text-align:center;background:rgba(255,255,255,.55)}
+.ct-table thead th{background:rgba(238,242,255,.9);color:#3730a3;position:sticky;top:0}
+
+/* ---------- 资讯条目玻璃卡片网格：四级信息层级 ---------- */
+.item-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(370px,1fr));gap:14px;align-items:start}
+@media(min-width:1180px){.item-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.m7-grid{grid-template-columns:repeat(auto-fill,minmax(370px,1fr))}
+.item{padding:15px 17px 14px;border-radius:22px;min-width:0}
+.item .ih{display:flex;align-items:flex-start;gap:10px;margin-bottom:9px}
+.item .idx{flex:none;display:inline-grid;place-items:center;min-width:28px;height:28px;padding:0 6px;border-radius:9px;
+  background:rgba(255,255,255,.85);color:#4338ca;font-size:12px;font-weight:850;border:1px solid rgba(99,102,241,.28)}
+.item h4{font-size:15.5px;line-height:1.5;color:var(--ink);font-weight:800;margin:0}
+.item .tag{display:inline-block;font-size:10.5px;font-weight:700;color:#64748b;background:rgba(255,255,255,.8);
+  border:1px solid var(--line);border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:middle}
+.item table{border-collapse:collapse;width:100%;font-size:13.4px;table-layout:fixed}
+.item th,.item td{border:0;border-top:1px solid rgba(148,163,184,.2);padding:7px 10px 7px 0;vertical-align:top;text-align:left;word-break:break-word}
+.item th{width:88px;color:#64748b;font-size:12.9px;font-weight:700;white-space:nowrap}
+.item th.hd-keep{color:var(--blue)}
+.item td{color:var(--ink2)}
+.item tr:nth-child(3) td,.item tr:nth-child(4) td{font-size:12.9px;color:var(--ink3)}
+.item tr:last-child td{font-size:11.4px;color:var(--muted)}
+.item tr:last-child th{font-size:11.4px;color:#94a3b8}
+.item a{color:var(--blue);text-decoration:none;border-bottom:1px dotted rgba(37,99,235,.4)}
+.item a:hover{color:#1d4ed8;border-bottom-style:solid}
+.item strong{color:#1e293b;font-weight:750}
+.m7-grid .item h4{font-size:16px}
+
+/* ---------- 经济日历 ---------- */
+.card{background:rgba(255,255,255,.72);border:1px solid var(--line2);border-radius:18px;padding:12px}
+.cal-scroll{max-height:560px}
+table.cal{border-collapse:collapse;width:100%;font-size:12.2px;background:transparent}
+table.cal th,table.cal td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left;line-height:1.65}
+table.cal thead th{background:linear-gradient(180deg,#1e3a8a,#1e40af);color:#fff;font-weight:750;font-size:11.5px;white-space:nowrap;position:sticky;top:0}
+table.cal tr.pending td{background:rgba(241,245,249,.55)}
+table.cal td.src{font-size:11.2px;color:var(--muted)}
+table.cal a{color:var(--blue);text-decoration:none}
+table.cal strong{color:#1e293b}
+
+/* ---------- 页脚 ---------- */
+footer{margin-top:34px}
+.foot-card{padding:17px 20px;border-radius:22px;font-size:11.8px;color:#475569;line-height:1.85}
+.foot-card strong{color:#1e293b}
+
+/* ---------- 紧凑模式：同一骨架，仅压缩密度（控制台开关） ---------- */
+.compact .item{padding:11px 14px 10px}
+.compact .item table{font-size:12.6px}
+.compact .item tr:nth-child(3) td,.compact .item tr:nth-child(4) td{font-size:12.2px}
+.compact .block-card{padding:16px 18px 20px}
+.compact .item-grid{gap:10px}
+
+/* ---------- 可访问性：键盘焦点在玻璃上仍可见 ---------- */
+:focus-visible{outline:3px solid #60a5fa;outline-offset:2px;border-radius:8px}
+
+/* ---------- 打印 ---------- */
+@media print{
+  body{background:#fff}
+  .aurora,.dock,.topnav,.tape-toggle{display:none!important}
+  .hoverable{transform:none!important}
+  .glass-card,.item,.qcard,.chart-card,.card{box-shadow:none;break-inside:avoid}
+}
+
+@media(max-width:700px){
+  .wrap{padding:16px 13px 64px}
+  .hero-card{padding:20px 19px;border-radius:24px}
+  .hero h1{font-size:31px}
+  .block-card{padding:17px 16px 20px;border-radius:24px}
+  .block-hd h2{font-size:19px}
+  .item-grid,.m7-grid{grid-template-columns:1fr}
+  .item th{width:76px}
+  .item table{font-size:12.8px}
+  .dock-card{padding:10px 12px;border-radius:20px}
+  .dock-search{min-width:200px}
+  .topnav{margin:0 -13px 12px;padding:6px 13px}
+  .topnav-card{gap:8px;padding:5px 8px}
+  .topnav-brand{font-size:11.5px;padding-left:5px}
+}

@@ -1,0 +1,6 @@
+node_modules/
+.workbuddy_backup/
+.workbuddy_preview.log
+shots/
+*.log
+.DS_Store

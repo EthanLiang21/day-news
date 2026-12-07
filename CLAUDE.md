@@ -1,0 +1,35 @@
+# CLAUDE.md — 给接手 agent 的短指令
+
+本仓库是 **Day News（workday news）** 日报工程，两台电脑协作维护。
+
+## 你服务的对象
+
+- **本机 A**：工作日**白天**版（周一至周五 10:35）。
+- **另一台电脑 B**：工作日**晚上** + **周末（含周日）**版。
+- 读到本文件的 agent，先确认自己是哪一台，只在自己的时段生成，不要越界。
+
+## 必读顺序
+
+1. `README.md` — 分工与技术一眼看懂
+2. `docs/数据口径.md` — 涨绿跌红等硬规则
+3. `docs/技术结构.md` — React 工程、玻璃组件、性能三档、已知坑
+4. `docs/接入指南.md` — 如何生成数据、构建、提交、留锚点
+
+## 五条铁律
+
+1. **玻璃组件逐字复制**，不改 `src/components/liquid-glass/` 的引擎与着色器。
+2. **内容零改动**：`src/data.json` 的原文 HTML 逐字保留，不新增未核实数据。
+3. **涨绿跌红**（中国习惯），周末不虚构美股收盘。
+4. **每次修改都记录**到 `.workbuddy/memory/YYYY-MM-DD.md`，可复用经验进 `MEMORY.md`。
+5. **交付前验证**：`npm run build` + 三宽浏览器脚本，零溢出零错误。
+
+## 常用命令
+
+```bash
+npm install
+npm run dev          # 本地预览
+npm run build        # 产物 dist/index.html，双击可开
+python scripts/verify_visual.py
+python scripts/verify_tiers.py
+python scripts/verify_v3.py
+```
