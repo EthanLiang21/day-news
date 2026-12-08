@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type ReactNode } from 'react'
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import {
   GlassBadge, GlassButton, GlassButtonGroup,
   GlassButtonGroupItem, GlassCard, GlassTabs,
@@ -44,7 +44,7 @@ function Sparkline({ code, title, desc }: { code: 'sp' | 'ix' | 'au'; title: str
   const area = `${path} L${pts[pts.length - 1][0].toFixed(1)},${H - pad} L${pts[0][0].toFixed(1)},${H - pad} Z`
 
   return (
-    <GlassCard className="glass-card chart-card hoverable" tint={0.74} blur={7} optics={OPT}>
+    <div className="glass-card css-panel chart-card hoverable">
       <div className="chart-head">
         <h4>{title}</h4>
         <GlassTabs aria-label={`${title}视图切换`} size="sm" value={mode} onValueChange={setMode}
@@ -80,24 +80,22 @@ function Sparkline({ code, title, desc }: { code: 'sp' | 'ix' | 'au'; title: str
           </table>
         </div>
       )}
-    </GlassCard>
+    </div>
   )
 }
 
 /* ---------- 资讯条目卡：高档真实 WebGL 玻璃，中/低档 CSS 毛玻璃（视觉近似，成本大降） ---------- */
-function ItemCard({ tier, id, children }: { tier: Tier; id?: string; children: ReactNode }) {
-  if (tier === 'high') {
-    return <GlassCard id={id} className="glass-card item hoverable" tint={0.8} blur={6} optics={OPT}>{children}</GlassCard>
-  }
-  return <div id={id} className={`glass-card css-glass item hoverable tier-${tier}`}>{children}</div>
+function ItemCard({ id, children }: { id?: string; children: ReactNode }) {
+  /* 条目卡统一用 CSS 玻璃：67 张卡若用真实 WebGL，滚动时 67 个画布反复采样背景，是卡顿主因 */
+  return <div id={id} className="glass-card css-panel item hoverable">{children}</div>
 }
 
-function NewsItem({ it, tier, m7 = false, id }: { it: any; tier: Tier; m7?: boolean; id?: string }) {
+function NewsItem({ it, m7 = false, id }: { it: any; m7?: boolean; id?: string }) {
   const fields: [string, string, string?][] = m7
     ? [['最新行情', it.quote], ['重要动态', it.news], ['解读', it.read]]
     : [['事件摘要', it.summary, 'hd-keep'], ['关注原因', it.why], ['潜在影响', it.impact]]
   return (
-    <ItemCard tier={tier} id={id}>
+    <ItemCard id={id}>
       <div className="ih">
         <span className="idx">{it.idx}</span>
         <h4><Rich html={it.title} />{it.tag ? <span className="tag">{it.tag}</span> : null}</h4>
@@ -120,28 +118,27 @@ function MarketPanel({ tier }: { tier: Tier }) {
     <>
       <div className={`tape${paused ? ' paused' : ''}`} id="tape">
         <div className="tape-label"><span className="tape-dot" />MARKET SNAPSHOT
-          <GlassButton size="sm" material="tinted" className="!bg-white/15 !text-white tape-toggle"
-            aria-label="暂停或继续滚动" onClick={() => setPaused(!paused)}>{paused ? '▶ 继续' : '❚❚ 暂停'}</GlassButton>
+          {/* 【暂停按钮】普通 button + 高对比样式：深色数据带上官方玻璃的半透明白看不清，改用实心描边按钮 */}
+          <button type="button" className="tape-toggle"
+            aria-label="暂停或继续滚动" onClick={() => setPaused(!paused)}>{paused ? '▶ 继续' : '❚❚ 暂停'}</button>
         </div>
         <div className="tape-viewport"><div className="tape-track">
           {[0, 1].map(k => (
             <span key={k} style={{ display: 'inline-flex', gap: 26 }}>
               <span className="tape-item"><span>USD/CNY 中间价</span><b>6.7073</b><em>12-07 · 调贬 23 点</em></span>
-              <span className="tape-item"><span>现货黄金 XAU（19:31）</span><b>3,771.41</b><em className="down">−23.51 / −0.62%</em></span>
+              <span className="tape-item"><span>现货黄金 XAU（09:20）</span><b>3,775.76</b><em className="down">−19.16 / −0.50%</em></span>
               <span className="tape-item"><span>纳斯达克 IXIC</span><b>24,186.78</b><em className="down">12-04 收 · −2.37%</em></span>
               <span className="tape-item"><span>标普500 SPX</span><b>7,297.07</b><em className="down">12-04 收 · −1.47%</em></span>
-              <span className="tape-item"><span>上证指数（12-07 收）</span><b>3,600.62</b><em className="down">−0.50%</em></span>
-              <span className="tape-item"><span>恒生指数（12-07 收）</span><b>22,351.86</b><em className="up">+0.36%</em></span>
-              <span className="tape-item"><span>比特币 BTC（18:06）</span><b>47,929</b><em className="up">+7.22% / 24h</em></span>
-              <span className="tape-item"><span>美元指数 DXY（19:47）</span><b>104.57</b><em className="down">−0.36%</em></span>
+              <span className="tape-item"><span>10Y 美债</span><b>5.013%</b><em className="down">非农后回落</em></span>
+              <span className="tape-item"><span>美元指数 DXY</span><b>104.899</b><em className="down">自 105.31 回落</em></span>
             </span>
           ))}
         </div></div>
       </div>
 
       <h3 className="sub" id="fx-matrix">1.1 八种货币常用主要汇率交叉矩阵</h3>
-      <div className="legend">报价口径：中国人民银行授权中国外汇交易中心公布的<strong>人民币汇率中间价</strong>，例行 09:15 发布；12-07 数值已由<a href="https://finance.ce.cn/fe/gdxw/202612/t20261207_3321929.shtml" target="_blank" rel="noopener">中国经济网</a>转述官方公告确认，MOP 为 1.2036（较上午版沿用的 12-04 值 1.2039 已更新）。矩阵按同日中间价数学套算，非成交价。</div>
-      <GlassCard className="glass-card matrix-card" tint={0.72} blur={10} optics={OPT_STRONG}>
+      <div className="legend">报价口径：中国人民银行授权中国外汇交易中心公布的<strong>人民币汇率中间价</strong>，例行 09:15 发布；12-07 数值由金十数据 09:15:20 与财联社 09:16:14 快讯交叉印证，定稿时央行公告页与外汇局查询表仍停在 12-04，以央行最终公告为准。矩阵按同日中间价数学套算，非成交价。</div>
+      <div className="glass-card css-panel matrix-card">
         {/* 【汇率矩阵·圆角玻璃数据面板】表头磨砂圆角、单元格圆角、行列悬停高亮；数字口径不变，仅改外观 */}
         <div className="matrix-glass">
           <div className="matrix-title"><span className="matrix-title-dot" />常用交叉汇率 · 同日中间价套算</div>
@@ -155,10 +152,10 @@ function MarketPanel({ tier }: { tier: Tier }) {
             </table>
           </div>
         </div>
-      </GlassCard>
+      </div>
 
       <h3 className="sub" id="q-gold">1.2 黄金 / 纳指 / 标普 现价与变化</h3>
-      <div className="legend">颜色约定：<span className="up">■ 绿色＝上涨</span>　<span className="down">■ 红色＝下跌</span>。晚间版黄金为 12-07 <a href="https://www.huangjinjiage.cn/quote/112866.html" target="_blank" rel="noopener">19:31:28 带秒快照</a>（前收由涨跌额反推 3,794.92）；美股仍为 <strong>12-04 正常收盘</strong>，12-07 美东 22:30 开盘前不虚构当日收盘；A/H 为 12-07 实际收盘。</div>
+      <div className="legend">颜色约定：<span className="up">■ 绿色＝上涨</span>　<span className="down">■ 红色＝下跌</span>。美股采用 <strong>12-04 正常收盘</strong>，12-05/06 周末休市；黄金为 12-07 09:20:28 带秒快照。</div>
       <div className="quotes">
         {D.quotes.map((q: any, i: number) => (
           tier === 'high'
@@ -177,7 +174,7 @@ function MarketPanel({ tier }: { tier: Tier }) {
 
       <h3 className="sub" id="chart-au">1.3 近期走势（真实逐日收盘序列）</h3>
       <div className="charts">
-        <Sparkline code="au" title="现货黄金 XAU/USD · 日收盘" desc="单一来源逐日收盘序列，与上方 19:31 现价快照口径不同，不混用。" />
+        <Sparkline code="au" title="现货黄金 XAU/USD · 日收盘" desc="单一来源逐日收盘序列，与上方 09:20 现价快照口径不同，不混用。" />
         <Sparkline code="ix" title="纳斯达克综合 IXIC · 日收盘" desc="截至 12-04 正常收盘；周末休市不虚构。" />
         <Sparkline code="sp" title="标普500 SPX · 日收盘" desc="折线颜色按区间首末涨跌自动计算：涨绿跌红。" />
       </div>
@@ -190,6 +187,16 @@ export default function App() {
   const [tab, setTab] = useState('market')
   const [noteOpen, setNoteOpen] = useState(false)
   const [compact, setCompact] = useState(false)
+  /* 【阅读密度】三档供用户对比：紧凑/标准/宽松，只改间距与字号，不动内容；localStorage 记忆 */
+  const [density, setDensity] = useState<'compact' | 'normal' | 'loose'>(() => {
+    const v = localStorage.getItem('dr-density')
+    return v === 'compact' || v === 'normal' || v === 'loose' ? v : 'normal'
+  })
+  const chooseDensity = (v: string | null) => {
+    if (!v) return
+    const d = v as 'compact' | 'normal' | 'loose'
+    setDensity(d); localStorage.setItem('dr-density', d)
+  }
   /* 复制反馈】官方 GlassActionButton 的逐字测量对中文会算错宽度裁掉后半截，改用 GlassButton 自管理状态，文字完整且保留真实 promise 反馈 */
   const [copied, setCopied] = useState(false)
   /* 【背景静态开关】关掉光斑动画＝玻璃背后的画面不再变化，引擎静止即停 RAF，最省电；可记住选择 */
@@ -224,34 +231,79 @@ export default function App() {
   }
   const cfg = TIER_CONFIG[tier]
 
-  /* 搜索层：按板块分组，命中条目后精确定位到条目卡片 */
+  /* 搜索层：单层收录全部条目。官方 GlassSearch 仅在 layers.length>1 时冒"层水滴"——
+     单层后三个圆点彻底消失、不再持续渲染玻璃水滴，搜索输入与结果列表功能完全保留。
+     命中条目后按 value 精确跳到对应条目卡片。可改分组标签/描述文案。 */
   const layers = useMemo<GlassSearchLayer[]>(() => {
     const secNames: Record<string, string> = { ai: 'AI', tech: '科技', fin: '金融', geo: '地缘政治' }
-    const mk = (key: string) => ({
-      value: key, label: secNames[key],
-      icon: <span aria-hidden>·</span>,
-      items: D.sections[key].map((it: any) => ({
+    const all: any[] = []
+    for (const key of ['ai', 'tech', 'fin', 'geo']) {
+      for (const it of D.sections[key]) all.push({
         value: `it-${key}-${it.idx}`, label: it.title.replace(/<[^>]+>/g, ''),
         description: `第 ${it.idx} 条 · ${secNames[key]}`, keywords: [it.tag],
-      })),
+      })
+    }
+    for (const it of D.mag7) all.push({
+      value: `it-m7-${it.idx}`, label: it.title.replace(/<[^>]+>/g, ''), description: `第 ${it.idx} 家 · 美股七姐妹`,
     })
-    return [
-      mk('ai'), mk('tech'), mk('fin'), mk('geo'),
-      { value: 'm7', label: '美股七姐妹', icon: <span aria-hidden>·</span>,
-        items: D.mag7.map((it: any) => ({ value: `it-m7-${it.idx}`, label: it.title.replace(/<[^>]+>/g, ''), description: `第 ${it.idx} 家` })) },
-      { value: 'cal', label: '经济日历', icon: <span aria-hidden>·</span>,
-        items: D.cal.map((it: any, i: number) => ({ value: `cal-${i}`, label: String(it.name).replace(/<[^>]+>/g, ''), description: String(it.time).replace(/<[^>]+>/g, '') })) },
-    ]
+    D.cal.forEach((it: any, i: number) => all.push({
+      value: `cal-${i}`, label: String(it.name).replace(/<[^>]+>/g, ''),
+      description: `经济日历 · ${String(it.time).replace(/<[^>]+>/g, '')}`,
+    }))
+    return [{ value: 'all', label: '全部', icon: <span aria-hidden>⌕</span>, items: all }]
   }, [])
 
+  const jumpLock = useRef(0)
+  const scrollStopTimer = useRef(0)
   const jump = (id: string) => {
     const el = document.getElementById(id)
-    if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); setTab(id) }
+    if (el) {
+      // 长距离平滑滚动可能持续数秒：不能用固定时长锁 spy，改为「滚动真正停止」才解锁。
+      // 每次 scroll 事件把解锁时间往后推 120ms；停下 120ms 后 spy 才恢复，途中不误判。
+      jumpLock.current = Number.MAX_SAFE_INTEGER
+      clearTimeout(scrollStopTimer.current)
+      scrollStopTimer.current = window.setTimeout(() => { jumpLock.current = 0 }, 120)
+      // 自己算目标位置精确滚动：scrollIntoView 受 sticky/嵌套影响会停偏（实测差 80px，
+      // 导致 spy 把板块判成"未到"而高亮错板块）。158 = .block 的 scroll-margin-top。
+      const top = el.getBoundingClientRect().top + window.scrollY - 158
+      window.scrollTo({ top, behavior: 'smooth' }); setTab(id)
+    }
   }
+
+  /* 【滚动同步导航】当前浏览到哪个板块，顶部导航就高亮哪个；两端一致。
+     用 scroll + rAF 节流，取最后一个顶部越过导航线的板块，长页稳定不抖。 */
+  useEffect(() => {
+    const ids = ['market', 'ai', 'tech', 'fin', 'geo', 'm7', 'cal']
+    let ticking = false
+    const sync = () => {
+      ticking = false
+      if (Date.now() < jumpLock.current) return
+      const navLine = 170  // 板块 scroll-margin-top≈158px，判定线取略下方，保证跳转停下后正好高亮目标板块
+      let current = ids[0]
+      for (const id of ids) {
+        const el = document.getElementById(id)
+        if (el && el.getBoundingClientRect().top <= navLine) current = id
+      }
+      // 滚到底时强制高亮最后一个板块
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) current = 'cal'
+      setTab(prev => prev === current ? prev : current)
+    }
+    const onScroll = () => {
+      // 滚动未停就一直延后解锁（含 smooth 长滚动），避免 spy 在半路把高亮改成途经板块
+      if (jumpLock.current > 0) {
+        clearTimeout(scrollStopTimer.current)
+        scrollStopTimer.current = window.setTimeout(() => { jumpLock.current = 0 }, 120)
+      }
+      if (!ticking) { ticking = true; requestAnimationFrame(sync) }
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    sync()
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
 
   /* 复制要点：真实 promise 写入剪贴板，成功后自管理「已复制」态，1.8 秒复位；反馈干净不裁字 */
   const copyBrief = async () => {
-    const text = `每日重点资讯与行情日报 2026-12-07 晚间版｜USD/CNY 中间价 6.7073；现货黄金 19:31 报 3,771.41；纳指 24,186.78；标普 7,297.07；上证 3,600.62；恒指 22,351.86。`
+    const text = `每日重点资讯与行情日报 2026-12-07｜USD/CNY 中间价 6.7073；现货黄金 3,775.76；纳指 24,186.78；标普 7,297.07。`
     try {
       if (navigator.clipboard?.writeText) await navigator.clipboard.writeText(text)
       else await new Promise<void>((resolve, reject) => {
@@ -266,14 +318,37 @@ export default function App() {
   }
 
   const tabs = [
-    { value: 'market', label: '① 行情面板' }, { value: 'ai', label: '② AI' },
-    { value: 'tech', label: '③ 科技' }, { value: 'fin', label: '④ 金融' },
-    { value: 'geo', label: '⑤ 地缘' }, { value: 'm7', label: '⑥ 七姐妹' },
-    { value: 'cal', label: '⑦ 日历' },
+    { value: 'market', label: '行情面板' }, { value: 'ai', label: 'AI 板块' },
+    { value: 'tech', label: '科技板块' }, { value: 'fin', label: '金融与市场' },
+    { value: 'geo', label: '地缘政治' }, { value: 'm7', label: '美股七姐妹' },
+    { value: 'cal', label: '经济日历' },
   ]
+  /* 【导航·当前板块名】精简显示：序号 + 名称；滚动时随 tab 动态更新 */
+  const tabNums: Record<string, string> = { market: '①', ai: '②', tech: '③', fin: '④', geo: '⑤', m7: '⑥', cal: '⑦' }
+  const currentTab = tabs.find(t => t.value === tab) ?? tabs[0]
+  /* 板块聚焦条：当前板块自动居中。tab 变化或展开时把选中项滚到容器中间，
+     移动端可手动左右滑动查看其它板块。 */
+  const navTabsRef = useRef<HTMLDivElement>(null)
+  const [navExpand, setNavExpand] = useState(false)
+  useEffect(() => {
+    // 双帧后再量：tab 变化先触发 React 重渲染，选中态要等下一帧才落到 DOM 上
+    let raf2 = 0
+    const raf1 = requestAnimationFrame(() => {
+      raf2 = requestAnimationFrame(() => {
+        const c = navTabsRef.current
+        if (!c || c.scrollWidth <= c.clientWidth) return
+        const btn = c.querySelector('[role="radio"][aria-checked="true"],[data-checked]') as HTMLElement | null
+        if (!btn) return
+        // 用视口矩形差值精确居中：offsetLeft 相对页面而非滚动容器，会算偏
+        const cr = c.getBoundingClientRect(), br = btn.getBoundingClientRect()
+        c.scrollTo({ left: c.scrollLeft + (br.left - cr.left) - c.clientWidth / 2 + br.width / 2, behavior: 'smooth' })
+      })
+    })
+    return () => { cancelAnimationFrame(raf1); cancelAnimationFrame(raf2) }
+  }, [tab, navExpand])
 
   return (
-    <div className={`page${compact ? ' compact' : ''} tier-${tier}`}>
+    <div className={`page${compact ? ' compact' : ''} tier-${tier} density-${density}`}>
       {/* 【背景·流动光斑】按档位减少数量；用户开启静态背景或页面切到后台时整体暂停，玻璃引擎随之静止停 RAF */}
       <div className={`aurora${stillBg || !pageVisible ? ' still' : ''}`} aria-hidden="true">
         <span className="orb orb-a" /><span className="orb orb-b" /><span className="orb orb-c" />
@@ -291,13 +366,20 @@ export default function App() {
           <GlassCard className="glass-card hero-card" tint={0.66} blur={12} optics={OPT_STRONG}>
             <div className="hero-top">
               <GlassBadge speed={0.45}>DAILY</GlassBadge>
-              <span className="hero-kicker">2026.12.07 · EVENING EDITION · 晚间版</span>
+              <span className="hero-kicker">MARKET BRIEF · LIQUID GLASS EDITION</span>
             </div>
             <h1>每日重点资讯<br /><span>与行情日报</span></h1>
-            <div className="meta">生成时间：<strong>2026-12-07 19:45（北京时间·晚间版）</strong>｜行情截止：人民币中间价 12-07 09:15（央行授权公告已确认）；A/H 12-07 收盘；美股 12-04 正常收盘（12-07 美东 22:30 开盘前）；黄金 19:31:28 快照</div>
+            {/* 【首屏·版本标识带】显著展示"早间版/晚间版"、日期、星期、行情更新时间；换晚间版时把"早间版 · MORNING"改为"晚间版 · EVENING"，并更新右侧时间 */}
+            <div className="edition-band">
+              <span className="edition-badge">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4" /></svg>
+                早间版 · MORNING
+              </span>
+              <span className="edition-date">2026年12月7日 · 星期一</span>
+              <span className="edition-time">行情更新 09:20 · 北京时间</span>
+            </div>
+            <div className="meta">版本：<strong>早间版（工作日白天）</strong> · 生成日期 2026-12-07（北京时间）｜行情截止：人民币中间价 12-07 09:15（快讯口径，官方页待更新）；美股 12-04 正常收盘；黄金 12-07 09:20:28 快照</div>
             <div className="meta">覆盖：汇率矩阵 · 黄金/纳指/标普 · AI · 科技 · 金融市场 · 地缘政治 · 美股七姐妹 · 美国经济数据日历</div>
-            {/* 【晚间增量带】说明本版相对早间版的差异；可改成当期版本说明与重点数字 */}
-            <div className="evening-ribbon"><span className="evening-ribbon-tag">晚间增量</span>相对早间版：A/H 当日收盘已更新 · 官方中间价确认 · 黄金/美元晚间快照 · 60 条资讯逐条去重</div>
             <div className="hero-actions">
               <GlassButtonGroup aria-label="首屏快捷导航">
                 <GlassButtonGroupItem onClick={() => jump('market')}>行情面板</GlassButtonGroupItem>
@@ -307,33 +389,19 @@ export default function App() {
               </GlassButtonGroup>
               <GlassButton size="sm" material="tinted" className="!bg-slate-900/85 !text-white" onClick={() => setNoteOpen(true)}>口径说明</GlassButton>
             </div>
-          </GlassCard>
-        </header>
-
-        {/* 【顶部固定快捷导航】贴顶玻璃条：板块跳转统一在这里，滚动全程可见；窄屏横向滑动。板块名可改 */}
-        <div className="topnav">
-          <GlassCard className="glass-card topnav-card" tint={0.58} blur={16} optics={OPT_STRONG}>
-            <span className="topnav-brand">日报 · 12.07</span>
-            <div className="topnav-links">
-              <GlassTabs aria-label="板块快捷导航" size="sm" value={tab}
-                onValueChange={(v) => { setTab(v); jump(v) }} options={tabs} />
-            </div>
-          </GlassCard>
-        </div>
-
-        {/* 【常驻玻璃控制台】搜索 / 密度切换 / 画质 / 复制全文，均为官方玻璃控件；板块跳转已归并到顶部导航 */}
-        <div className="dock">
-          <GlassCard className="glass-card dock-card" tint={0.62} blur={14} optics={OPT_STRONG}>
-            <div className="dock-row">
-              <div className="dock-search">
-                <GlassSearch label="搜索本期全部资讯" placeholder="搜索：英伟达 / 鸿蒙 / 非农 / 黄金"
-                  layers={layers} onAction={(item: any) => jump(item.value)} />
-              </div>
+            {/* 【首屏·阅读与显示设置】密度三档/静态背景/画质/复制，放在首屏不占导航栏；滚动后自然消失 */}
+            <div className="hero-controls">
+              {/* 【阅读密度·三档方案】紧凑/标准/宽松可在页面上实时切换对比，选最舒服的一档；只改间距字号不改内容 */}
+              <GlassSelect aria-label="阅读密度" label="密度" value={density}
+                onValueChange={chooseDensity}
+                options={[
+                  { value: 'compact', label: '紧凑 · 一屏更多' },
+                  { value: 'normal', label: '标准 · 默认' },
+                  { value: 'loose', label: '宽松 · 更透气' },
+                ]} />
               <GlassButtonGroup aria-label="显示与操作">
-                <GlassButtonGroupItem onClick={() => setCompact(!compact)}>{compact ? '舒展' : '紧凑'}</GlassButtonGroupItem>
                 {/* 静态背景：光斑停＝玻璃背后画面不变＝引擎静止停 RAF，卡顿明显缓解 */}
                 <GlassButtonGroupItem onClick={() => setStillBg(!stillBg)}>{stillBg ? '动态背景' : '静态背景'}</GlassButtonGroupItem>
-                <GlassButtonGroupItem onClick={() => setNoteOpen(true)}>口径</GlassButtonGroupItem>
               </GlassButtonGroup>
               {/* 【画质档位】自动＝按电脑性能实测选择；高/中/低＝手动锁定并记住选择 */}
               <GlassSelect aria-label="画质档位" label="画质" value={quality ?? 'auto'}
@@ -349,6 +417,27 @@ export default function App() {
                 onClick={copyBrief} aria-live="polite">{copied ? '已复制' : '复制要点'}</GlassButton>
             </div>
           </GlassCard>
+        </header>
+
+        {/* 【顶部固定快捷导航】贴顶玻璃条：板块跳转统一在这里，滚动全程可见；窄屏横向滑动。板块名可改 */}
+        {/* 【顶部固定导航·精简版】只保留三项：① 当前板块名（点开即切换菜单）② 快速切换入口 ③ 搜索入口；
+            当前板块名随滚动动态更新，两端一致。切换用官方 GlassDropdownMenu，点选即跳转。 */}
+        <div className="topnav">
+          <div className="topnav-card">
+            {/* 【板块聚焦条】GlassTabs 官方液态玻璃滑片：切换时滑片折射形变。
+                默认只露出当前板块 + 两侧淡出，PC 鼠标移上去横向完全展开，移动端可横向滑动。
+                板块文案在上方 tabs 数组里改。 */}
+            <div className="nav-tabs" ref={navTabsRef} onMouseEnter={() => setNavExpand(true)} onMouseLeave={() => setNavExpand(false)}>
+              <GlassTabs aria-label="板块导航" size="sm" value={tab} className="nav-tabs-inner"
+                onValueChange={(v) => { setTab(v); jump(v) }} options={tabs} />
+            </div>
+            <span className="nav-divider" aria-hidden />
+            <div className="nav-search">
+              <GlassSearch label="搜索本期全部资讯" placeholder="搜索资讯"
+                material="tinted" className="!bg-white/85 w-full"
+                layers={layers} onAction={(item: any) => jump(item.value)} />
+            </div>
+          </div>
         </div>
 
         {/* 口径说明弹窗：标题/描述文字可直接改，内容沿用正文既有口径 */}
@@ -356,7 +445,7 @@ export default function App() {
           <GlassDialogContent>
             <GlassDialogTitle>本期口径与去重说明</GlassDialogTitle>
             <GlassDialogDescription>
-              本版为 12-07 晚间版，相对早间版逐条去重。人民币中间价 12-07 已获央行授权公告确认，MOP 1.2036 已更新；黄金「19:31 现价快照」与日收盘序列分开，不混用。A/H 为 12-07 收盘，美股仍为 12-04 收盘，12-07 美东 22:30 开盘前不虚构当日收盘。同源数据在面板内只出现一次。
+              人民币中间价 12-07 由金十/财联社快讯交叉印证，央行公告页定稿时待更新，以央行最终发布为准；MOP 沿用 12-04 官方值 1.2039 并明示，未推算冒用。黄金「现价快照」与日收盘序列分开，不混用。美股 12-05/06 为周末休市，未虚构收盘。同源数据在面板内只出现一次。
             </GlassDialogDescription>
             <GlassDialogFooter>
               <GlassDialogClose variant="solid" value="done">知道了</GlassDialogClose>
@@ -367,14 +456,14 @@ export default function App() {
         <main>
           {/* 【行情面板】整块大幅玻璃容器，内部保留深色数据带作为质感锚点 */}
           <section className="block" id="market">
-            <GlassCard className="glass-card block-card" tint={0.7} blur={10} optics={OPT}>
+            <div className="glass-card css-panel block-card">
               <div className="block-hd">
                 <span className="block-num">①</span>
                 <h2>行情面板</h2>
-                <GlassBadge>主板块</GlassBadge>
+                <span className="badge-cn">主板块</span>
               </div>
               <MarketPanel tier={tier} />
-            </GlassCard>
+            </div>
           </section>
 
           {/* 【四大资讯板块】每板块一张玻璃大卡 + 条目玻璃卡片网格（2–3 列） */}
@@ -385,36 +474,36 @@ export default function App() {
             { id: 'geo', num: '⑤', name: '国际地缘政治', sub: '', key: 'geo' },
           ].map(s => (
             <section className="block" key={s.id}>
-              <GlassCard id={s.id} className="glass-card block-card" tint={0.7} blur={10} optics={OPT}>
+              <div id={s.id} className="glass-card css-panel block-card">
                 <div className="block-hd">
                   <span className="block-num">{s.num}</span>
                   <h2>{s.name}{s.sub ? <small> · {s.sub}</small> : null}</h2>
-                  <GlassBadge>15 条</GlassBadge>
+                  <span className="badge-cn">15 条</span>
                 </div>
-                <div className="legend">按 <strong>12-07 早间版</strong>逐条去重，延续事件仅写晚间窗口内新增进展；单方口径与未证实消息均已在正文标注。</div>
+                <div className="legend">按 12-04 已推送锚点去重，延续事件仅写窗口内新增进展；单方口径与未证实消息均已在正文标注。</div>
                 <div className="item-grid">{D.sections[s.key].map((it: any) =>
-                  <NewsItem key={it.idx} it={it} tier={tier} id={`it-${s.key}-${it.idx}`} />)}</div>
-              </GlassCard>
+                  <NewsItem key={it.idx} it={it} id={`it-${s.key}-${it.idx}`} />)}</div>
+              </div>
             </section>
           ))}
 
           {/* 【美股七姐妹】玻璃卡片网格 */}
-          <section className="block">
-            <GlassCard id="m7" className="glass-card block-card" tint={0.7} blur={10} optics={OPT}>
+          <section className="block" id="m7">
+            <div className="glass-card css-panel block-card">
               <div className="block-hd">
-                <span className="block-num">⑥</span><h2>美股七姐妹</h2><GlassBadge>7 家</GlassBadge>
+                <span className="block-num">⑥</span><h2>美股七姐妹</h2><span className="badge-cn">7 家</span>
               </div>
-              <div className="legend">股价为 <strong>12-04 正常交易日收盘</strong>（美东 16:00＝北京 12-05 05:00）；12-05/06 周末休市，12-07 美东 22:30 开盘前不列当日价格。动态为 12-07 早间后的增量。</div>
+              <div className="legend">股价为 <strong>12-04 正常交易日收盘</strong>（美东 16:00＝北京 12-05 05:00）；12-05/06 周末休市不列价格。七家全跌，英伟达 −7.81% 领跌。</div>
               <div className="item-grid m7-grid">{D.mag7.map((it: any) =>
-                <NewsItem key={it.idx} it={it} tier={tier} m7 id={`it-m7-${it.idx}`} />)}</div>
-            </GlassCard>
+                <NewsItem key={it.idx} it={it} m7 id={`it-m7-${it.idx}`} />)}</div>
+            </div>
           </section>
 
           {/* 【经济日历】玻璃大卡内表格，行可定位 */}
-          <section className="block">
-            <GlassCard id="cal" className="glass-card block-card" tint={0.7} blur={10} optics={OPT}>
+          <section className="block" id="cal">
+            <div className="glass-card css-panel block-card">
               <div className="block-hd">
-                <span className="block-num">⑦</span><h2>美国关键经济数据日历</h2><GlassBadge>15 项</GlassBadge>
+                <span className="block-num">⑦</span><h2>美国关键经济数据日历</h2><span className="badge-cn">15 项</span>
               </div>
               <div className="card table-scroll cal-scroll">
                 <table className="cal">
@@ -427,15 +516,15 @@ export default function App() {
                   ))}</tbody>
                 </table>
               </div>
-            </GlassCard>
+            </div>
           </section>
         </main>
 
         <footer>
-          <GlassCard className="glass-card foot-card" tint={0.8} blur={6} optics={OPT}>
-            <strong>口径与去重说明</strong>｜本期为 12-07 晚间版。人民币中间价 12-07 已获央行授权公告确认，MOP 1.2036 较上午版沿用值已更新；黄金「19:31 现价快照」与日收盘序列分开，不混用；折线颜色按区间首末涨跌自动计算（涨绿跌红）。A/H 为 12-07 收盘，美股为 12-04 收盘、12-07 开盘前不虚构当日价格。所有数值源自 12-07 晚间核验稿，同源数据在面板内只出现一次。<br />
+          <div className="glass-card css-panel foot-card">
+            <strong>口径与去重说明</strong>｜人民币中间价 12-07 由金十/财联社快讯交叉印证，央行公告页定稿时待更新，以央行最终发布为准；MOP 沿用 12-04 官方值 1.2039 并明示，未推算冒用。黄金「现价快照」与日收盘序列分开，不混用；折线颜色按区间首末涨跌自动计算（涨绿跌红）。美股 12-05/06 为周末休市，未虚构收盘。所有数值源自 12-07 核验稿，同源数据在面板内只出现一次。<br />
             <strong>技术说明</strong>｜本版为 React 19 + Vite 8 + Tailwind v4 工程，玻璃控件与卡片使用 bilalgursen/liquid-glass 官方组件（逐字复制，WebGL2 真实折射引擎）；浅色光斑背景让玻璃透色，无 WebGL2 时自动降级为 CSS 外观。
-          </GlassCard>
+          </div>
         </footer>
       </div>
     </div>

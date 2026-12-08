@@ -28,9 +28,9 @@ body{
 }
 
 /* 【背景·流动光斑】画布会拍下这些真实 DOM 圆形并折射；不用滤镜/伪元素，玻璃读不到它们 */
-/* 【吸顶修复】.page 不能用 overflow:hidden——会让内部 sticky 的 topnav/dock 全部失效、滚动后导航栏消失。
-   光斑溢出由 .aurora 自身的 overflow:hidden + contain:strict 裁切，不需要父级代劳。 */
-.page{position:relative;min-height:100vh}
+/* 【性能修复】不要用 overflow:hidden：它会让 sticky 导航失效（滚动时 topnav 直接滚走）。
+   光斑溢出由 .aurora 自己的 overflow:hidden 裁切，页面这里无需裁切。 */
+.page{position:relative;min-height:100vh;overflow:visible}
 .aurora{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;contain:strict}
 /* 静态背景 / 后台标签页：暂停所有光斑动画，玻璃引擎随之静止停 RAF（官方文档站核心优化） */
 .aurora.still .orb{animation-play-state:paused!important}
@@ -45,7 +45,8 @@ body{
 @keyframes drift2{from{transform:translate3d(0,0,0) scale(1.08)}to{transform:translate3d(-100px,120px,0) scale(.95)}}
 @keyframes drift3{from{transform:translate3d(0,0,0) scale(.96)}to{transform:translate3d(80px,-110px,0) scale(1.1)}}
 
-.wrap{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:26px 22px 90px}
+/* 【充分利用显示区】宽屏下内容区加宽到 1440px，减少两侧留白；窄屏仍自适应 */
+.wrap{position:relative;z-index:1;max-width:1440px;margin:0 auto;padding:26px 22px 90px}
 
 /* ---------- 玻璃卡片：官方 GlassCard 宿主需 relative，画布 z-index:-1 ---------- */
 .glass-card{position:relative;isolation:isolate}
@@ -55,10 +56,23 @@ body{
 .hoverable:hover{transform:translateY(calc(var(--lift) * -1)) scale(1.006)}
 .hoverable:active,.hoverable.is-tapped{transform:translateY(-1px) scale(.997);transition-duration:.18s}
 
-/* 【CSS 玻璃 · 中/低档】外观贴近官方玻璃：半透明白 + 模糊 + 细描边 + 柔和阴影，零 WebGL 成本。
-   中档 blur 12px 保留透色质感；低档降 6px 减轻 GPU 合成。可改透明度与模糊强度。 */
+/* 【CSS 玻璃面板 · 性能重做主力】长内容区（板块/条目/图表/矩阵/页脚）用纯 CSS 玻璃：
+   半透明白 + backdrop-filter 模糊底下真实光斑（透色质感与真实玻璃几乎一致）+ 细描边 + 柔和阴影，
+   零 WebGL 画布、零逐帧采样，滚动流畅且不会在真机快速滑动时丢合成层。可改透明度/模糊/圆角。 */
+.css-panel{
+  background:linear-gradient(150deg,rgba(255,255,255,.74),rgba(255,255,255,.62));
+  border:1px solid rgba(255,255,255,.88);
+  box-shadow:0 10px 30px rgba(30,58,138,.07),inset 0 1px 0 rgba(255,255,255,.7);
+  -webkit-backdrop-filter:blur(14px) saturate(1.35);backdrop-filter:blur(14px) saturate(1.35);
+  border-radius:16px}
+.css-panel.block-card{border-radius:30px;padding:22px 24px 26px}
+.css-panel.item{border-radius:16px}
+.css-panel.chart-card{border-radius:20px;padding:16px 18px}
+.css-panel.matrix-card{border-radius:18px;padding:6px}
+.css-panel.foot-card{border-radius:20px;padding:16px 20px}
+/* 旧 .css-glass 保留兼容（qcard 低档分支与历史脚本），统一到同一视觉 */
 .css-glass{background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.82);
-  box-shadow:0 16.5px 36px rgba(0,0,0,.08),0 26.4px 55.9px rgba(0,0,0,.08);
+  box-shadow:0 10px 30px rgba(30,58,138,.07);border-radius:16px;
   -webkit-backdrop-filter:blur(12px) saturate(1.4);backdrop-filter:blur(12px) saturate(1.4)}
 .css-glass.tier-low{background:rgba(255,255,255,.86);
   -webkit-backdrop-filter:blur(6px) saturate(1.2);backdrop-filter:blur(6px) saturate(1.2)}
@@ -76,27 +90,87 @@ body{
 .hero h1{font-size:42px;line-height:1.16;margin:0 0 14px;font-weight:800;letter-spacing:-.025em;
   background:linear-gradient(100deg,#0b1e3d,#4338ca 58%,#6d28d9);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero h1 span{background:linear-gradient(100deg,#2563eb,#7c3aed);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* 【首屏·版本标识带】深色实心徽章 + 大号日期，早间版一眼可见；晚间版换色只需改 .edition-band.evening */
+.edition-band{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0 4px;padding:10px 4px}
+.edition-badge{display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border-radius:12px;
+  background:linear-gradient(135deg,#1e3a8a,#2563eb);color:#fff;font-weight:800;font-size:13px;letter-spacing:.03em;
+  box-shadow:0 2px 6px rgba(30,58,138,.16)}
+.edition-badge svg{width:15px;height:15px;flex:none}
+.edition-date{font-size:20px;font-weight:850;color:#0b1e3d;letter-spacing:.01em}
+.edition-time{font-size:12.6px;color:#64748b;font-variant-numeric:tabular-nums;margin-left:auto}
 .hero .meta{font-size:12.8px;color:#475569;margin:6px 0}
 .hero .meta strong{color:#1e293b}
+@media(max-width:760px){.edition-date{font-size:17px}.edition-time{margin-left:0;width:100%}}
 .hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:18px}
+/* 【首屏·阅读与显示设置】控制条放在 hero 内、不占导航栏；滚动后自然消失。可改间距/背景 */
+.hero-controls{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px;
+  padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.42);
+  border:1px solid rgba(148,163,184,.2)}
+@media(max-width:700px){.hero-controls{gap:8px;padding:10px;margin-top:14px}}
 
-/* ---------- 顶部固定快捷导航：贴顶玻璃条，板块跳转全程可用 ---------- */
+/* ---------- 顶部固定快捷导航：真·吸顶（父级 overflow 已改为 visible）+ CSS 毛玻璃，省 GPU ---------- */
+/* 整条 nav 自身即毛玻璃容器：高斯模糊 + 半透白，替代不明显的 WebGL 折射，GPU/CPU 成本更低 */
+/* 【PC 导航】铺满内容区宽度（wrap 已加宽到 1440），搜索留在这一行；负 margin 对齐 wrap 内边距 */
 .topnav{position:sticky;top:0;z-index:40;margin:0 -22px 14px;padding:8px 22px;
-  background:linear-gradient(180deg,rgba(247,249,255,.92),rgba(247,249,255,.6) 70%,transparent)}
-.topnav-card{padding:6px 10px;border-radius:18px;display:flex;align-items:center;gap:14px}
-.topnav-brand{flex:none;font-size:12.5px;font-weight:800;color:#3730a3;letter-spacing:.02em;white-space:nowrap;
-  padding-left:6px;border-left:3px solid #6366f1}
-.topnav-links{flex:1;min-width:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin}
-.topnav-links>*{flex:none}
+  background:rgba(249,251,255,.96);
+  -webkit-backdrop-filter:blur(12px) saturate(1.15);backdrop-filter:blur(12px) saturate(1.15);
+  border-bottom:1px solid rgba(148,163,184,.2);
+  box-shadow:0 4px 18px rgba(30,58,138,.06)}
+.topnav-card{background:transparent;border:0;box-shadow:none;padding:6px 10px;border-radius:18px;
+  display:flex;align-items:center;gap:12px}
+/* 【精简导航三项】① 当前板块名（可点开切换菜单）② 分隔 ③ 搜索入口。可改配色/字号 */
+/* 【板块聚焦条】默认宽度受控 + 两侧毛玻璃淡出（mask 渐变），当前板块在中间清晰；
+   PC 悬停时宽度展开、淡出移除，7 个板块横向完全可见；移动端可横向滑动。
+   GlassTabs 自带液态玻璃滑片，切换板块时折射形变。可改宽度/淡出范围。 */
+.nav-tabs{flex:0 1 300px;min-width:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;
+  padding:2px 0;border-radius:999px}
+.nav-tabs::-webkit-scrollbar{display:none}
+.nav-tabs>*{flex:none}
+/* 首项"行情面板"不再因 mask 渐隐而看不见：改为非当前项淡出、当前项恒清晰。
+   左右留白用容器伪元素撑开（不干扰官方 GlassLens 滑片测量，避免裁字）。可改淡出透明度。 */
+.nav-tabs{padding-left:112px;padding-right:112px}
+.nav-tabs .nav-tabs-inner{background:transparent!important}
+.nav-tabs [role="radio"][aria-checked="false"]{opacity:.38;transition:opacity .3s}
+.nav-tabs [role="radio"][aria-checked="true"]{opacity:1;transition:opacity .3s}
+/* hover 只恢复透明度、不扩张容器宽度：宽度动画会让浏览器把悬停项滚入视图，导致页面跳动 */
+.topnav-card:hover .nav-tabs [role="radio"][aria-checked="false"]{opacity:1}
+.nav-divider{flex:none;width:1px;height:20px;background:rgba(148,163,184,.3)}
+/* overflow:hidden 裁掉官方搜索画布超出容器的部分（画布按最小宽度算，比窄屏容器宽），
+   不影响输入与结果浮层（结果面板挂在 body 上） */
+/* 搜索框用官方 tinted 白玻璃（不再透出灰画布）：圆角+overflow 裁方角，单层搜索不冒水滴 */
+.nav-search{flex:1;min-width:0;overflow:hidden;border-radius:999px}
+/* 切换菜单里的项：序号 + 名称 + 当前标记 */
+.nav-menu-num{display:inline-block;width:20px;color:#6366f1;font-weight:800}
+.nav-menu-here{margin-left:auto;padding-left:14px;font-size:11px;color:#64748b}
+/* 菜单内容分离到 body 时 z-index 要高于顶部导航，避免被盖 */
+[data-glass-host].topnav-card{z-index:41}
 /* 复制按钮：给定宽收缩为零，杜绝官方逐字测量对中文算错宽度导致的裁字 */
 .copy-btn{min-width:88px;justify-content:center;white-space:nowrap}
 
 /* ---------- 常驻玻璃控制台 ---------- */
 .dock{position:sticky;top:70px;z-index:30;margin:0 0 22px}
-.dock-card{padding:12px 16px;border-radius:24px}
+/* dock 固定横条：CSS 毛玻璃替代不明显的 WebGL 折射，省 GPU */
+.dock-card{padding:12px 16px;border-radius:24px;
+  background:rgba(255,255,255,.78);
+  -webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);
+  border:1px solid rgba(255,255,255,.9);box-shadow:0 8px 24px rgba(30,58,138,.08)}
 .dock-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .dock-search{flex:1;min-width:260px}
 @media(max-width:760px){.dock{top:64px}}
+/* 【移动端触摸流畅】手机只保留 topnav 一层吸顶；dock 取消 sticky，滚动时不再持续重绘玻璃控件，
+   也避免两层吸顶占掉近 200px、遮挡正文造成"不跟手"。搜索框独占整行，占位符完整、不冒水滴。 */
+@media(max-width:700px){
+  /* 触摸滚动跟手：全局 smooth 会让手指滑动带阻尼感，手机端关掉；
+     板块跳转的平滑滚动由 JS scrollIntoView 单独触发，不受影响。 */
+  html{scroll-behavior:auto}
+  .dock{position:relative;top:auto;z-index:auto}
+  .dock-row{gap:8px}
+  .dock-row>button,.dock-row>.glass-select{flex:0 0 auto}
+  /* 搜索已改单层，官方不再生成水滴；移动端聚焦条给足宽度、可横向滑动查看其它板块 */
+  .nav-tabs{flex:1 1 auto;max-width:52vw}
+  .nav-tabs{padding-left:60px;padding-right:60px}
+  /* 移动端 hover 同样不扩张宽度，避免滚页 */
+}
 
 /* ---------- 板块大幅玻璃容器 ---------- */
 .block{margin:0 0 24px;scroll-margin-top:158px}
@@ -105,6 +179,12 @@ body{
 .block-hd{display:flex;align-items:center;gap:12px;margin-bottom:12px}
 .block-hd h2{font-size:23px;font-weight:800;color:var(--ink);margin:0;letter-spacing:-.01em;line-height:1.35}
 .block-hd h2 small{font-size:13px;font-weight:650;color:#64748b;letter-spacing:0}
+/* 【中文数量徽章】官方 GlassBadge 逐字测宽对中文会裁字（如「15 条」变「条 · 15 条」），
+   改用普通 span + 毛玻璃 pill，文字完整且观感一致；可改配色/圆角 */
+.badge-cn{flex:none;display:inline-flex;align-items:center;padding:4px 11px;border-radius:999px;
+  font-size:11.5px;font-weight:800;letter-spacing:.02em;color:#fff;white-space:nowrap;
+  background:linear-gradient(135deg,#4f46e5,#6366f1);border:1px solid rgba(255,255,255,.35);
+  box-shadow:0 2px 8px rgba(79,70,229,.2)}
 .block-num{flex:none;display:inline-grid;place-items:center;width:36px;height:36px;border-radius:12px;
   background:linear-gradient(140deg,#fff,#eef2ff);color:#4338ca;font-size:16px;font-weight:900;
   border:1px solid rgba(99,102,241,.3);box-shadow:0 2px 8px rgba(79,70,229,.12)}
@@ -114,21 +194,28 @@ h3.sub{font-size:16px;font-weight:750;color:#1e2a44;margin:24px 0 9px}
 .legend strong{color:#1e293b}
 .legend .up{color:var(--up);font-weight:700}.legend .down{color:var(--down);font-weight:700}
 
-/* ---------- 深色终端数据带：质感锚点（保留） ---------- */
-.tape{position:relative;border-radius:14px;overflow:hidden;background:linear-gradient(90deg,#0f172a,#1e1b4b 55%,#172554);
-  box-shadow:0 12px 30px rgba(15,23,42,.22);margin:2px 0 20px}
-.tape-label{display:flex;align-items:center;gap:9px;padding:8px 14px;color:#c7d2fe;font-size:11.5px;
-  font-weight:800;letter-spacing:.13em;border-bottom:1px solid rgba(148,163,184,.18)}
-.tape-dot{width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 0 3px rgba(52,211,153,.18)}
-.tape-viewport{overflow:hidden;padding:10px 0}
-.tape-track{display:flex;gap:26px;white-space:nowrap;animation:marquee 46s linear infinite}
+/* ---------- 纽交所风格纯黑终端数据带：质感锚点 ---------- */
+/* 纯黑底 + 细分隔线 + 高对比白字，模拟交易所行情屏；涨绿跌红保持中国习惯 */
+.tape{position:relative;border-radius:12px;overflow:hidden;background:#050505;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 12px 30px rgba(0,0,0,.28);margin:2px 0 20px}
+.tape-label{display:flex;align-items:center;gap:9px;padding:7px 14px;color:#e2e8f0;font-size:12px;
+  font-weight:800;letter-spacing:.12em;border-bottom:1px solid rgba(255,255,255,.1)}
+.tape-dot{width:7px;height:7px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,.2)}
+.tape-viewport{overflow:hidden;padding:9px 0}
+.tape-track{display:flex;gap:30px;white-space:nowrap;animation:marquee 46s linear infinite}
 .tape.paused .tape-track{animation-play-state:paused}
 @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-.tape-item{display:inline-flex;align-items:baseline;gap:7px;font-size:12.5px;color:#cbd5e1}
-.tape-item b{font-size:15px;color:#fff;font-weight:800}
+.tape-item{display:inline-flex;align-items:baseline;gap:8px;font-size:12.5px;color:#cbd5e1}
+.tape-item b{font-size:16px;color:#fff;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:.01em}
 .tape-item em{font-style:normal;font-size:11.5px;color:#94a3b8}
-.tape-item em.down{color:#fca5a5}.tape-item em.up{color:#86efac}
-.tape-toggle{height:auto;line-height:1.2}
+.tape-item em.down{color:#f87171}.tape-item em.up{color:#4ade80}
+/* 暂停按钮：实心浅底深字 + 白描边，纯黑带上清晰可辨（不依赖官方玻璃半透明白） */
+.tape-toggle{flex:none;padding:5px 13px;border-radius:7px;cursor:pointer;
+  font-family:inherit;font-size:12px;font-weight:800;letter-spacing:.02em;line-height:1.3;
+  color:#0b1e3d;background:#e8edf7;border:1px solid rgba(255,255,255,.55);
+  transition:background .2s,transform .15s}
+.tape-toggle:hover{background:#fff}
+.tape-toggle:active{transform:scale(.96)}
 
 /* ---------- 汇率矩阵：圆角玻璃数据面板 ---------- */
 .matrix-card{padding:14px;border-radius:24px}
@@ -173,7 +260,10 @@ table.fxmatrix td:hover{background:rgba(199,210,254,.85)!important;border-radius
 /* ---------- 资讯条目玻璃卡片网格：四级信息层级 ---------- */
 .item-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(370px,1fr));gap:14px;align-items:start}
 @media(min-width:1180px){.item-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.m7-grid{grid-template-columns:repeat(auto-fill,minmax(370px,1fr))}
+/* 七姐妹 7 家：宽屏 4 列（4+3 两行均衡，避免最后一行只剩特斯拉孤卡空一大片），
+   中屏自动 2 列，手机 1 列。可改列数阈值。 */
+.m7-grid{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+@media(min-width:1180px){.m7-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .item{padding:15px 17px 14px;border-radius:22px;min-width:0}
 .item .ih{display:flex;align-items:flex-start;gap:10px;margin-bottom:9px}
 .item .idx{flex:none;display:inline-grid;place-items:center;min-width:28px;height:28px;padding:0 6px;border-radius:9px;
@@ -187,8 +277,8 @@ table.fxmatrix td:hover{background:rgba(199,210,254,.85)!important;border-radius
 .item th.hd-keep{color:var(--blue)}
 .item td{color:var(--ink2)}
 .item tr:nth-child(3) td,.item tr:nth-child(4) td{font-size:12.9px;color:var(--ink3)}
-.item tr:last-child td{font-size:11.4px;color:var(--muted)}
-.item tr:last-child th{font-size:11.4px;color:#94a3b8}
+.item tr:last-child td{font-size:11.6px;color:#64748b}
+.item tr:last-child th{font-size:11.6px;color:#94a3b8}
 .item a{color:var(--blue);text-decoration:none;border-bottom:1px dotted rgba(37,99,235,.4)}
 .item a:hover{color:#1d4ed8;border-bottom-style:solid}
 .item strong{color:#1e293b;font-weight:750}
@@ -217,6 +307,36 @@ footer{margin-top:34px}
 .compact .block-card{padding:16px 18px 20px}
 .compact .item-grid{gap:10px}
 
+/* ---------- 阅读密度三档（用户可在控制台实时切换对比，选最舒服的一档）----------
+   normal=默认基准；compact=一屏更多；loose=更透气。只改间距/字号/行距，内容与数据零改动。 */
+.page.density-compact{line-height:1.5}
+.density-compact .block{margin-bottom:16px}
+.density-compact .block-card{padding:15px 17px 18px}
+.density-compact .block-hd{margin-bottom:8px}
+.density-compact .legend{font-size:11.6px;padding:6px 9px;line-height:1.45}
+.density-compact .item-grid{gap:9px}
+.density-compact .item{padding:10px 13px 9px;border-radius:15px}
+.density-compact .item .ih{margin-bottom:5px}
+.density-compact .item h4{font-size:14.6px;line-height:1.38}
+.density-compact .item table{font-size:12.6px;line-height:1.5}
+.density-compact .item th,.density-compact .item td{padding:5px 8px 5px 0}
+.density-compact .item th{width:70px;font-size:12px}
+.density-compact .quotes,.density-compact .charts{gap:10px;margin:11px 0}
+
+.page.density-loose{line-height:1.8}
+.density-loose .block{margin-bottom:32px}
+.density-loose .block-card{padding:30px 32px 34px}
+.density-loose .block-hd{margin-bottom:18px}
+.density-loose .legend{font-size:13.4px;padding:10px 14px;line-height:1.75}
+.density-loose .item-grid{gap:20px}
+.density-loose .item{padding:20px 22px 18px;border-radius:24px}
+.density-loose .item .ih{margin-bottom:12px}
+.density-loose .item h4{font-size:16.5px;line-height:1.6}
+.density-loose .item table{font-size:14px;line-height:1.8}
+.density-loose .item th,.density-loose .item td{padding:9px 12px 9px 0}
+.density-loose .item th{width:96px;font-size:13.6px}
+.density-loose .quotes,.density-loose .charts{gap:18px;margin:18px 0}
+
 /* ---------- 可访问性：键盘焦点在玻璃上仍可见 ---------- */
 :focus-visible{outline:3px solid #60a5fa;outline-offset:2px;border-radius:8px}
 
@@ -238,13 +358,64 @@ footer{margin-top:34px}
   .item th{width:76px}
   .item table{font-size:12.8px}
   .dock-card{padding:10px 12px;border-radius:20px}
-  .dock-search{min-width:200px}
-  .topnav{margin:0 -13px 12px;padding:6px 13px}
-  .topnav-card{gap:8px;padding:5px 8px}
-  .topnav-brand{font-size:11.5px;padding-left:5px}
+  .topnav{margin:0 -11px 12px;padding:6px 11px}
+  .topnav-card{gap:7px;padding:5px 6px}
+  /* 手机导航：板块名精简显示（不换行）、分隔线隐藏、搜索框占剩余宽度 */
+  .nav-current{padding:6px 8px;gap:5px}
+  .nav-current-num{font-size:12px}
+  .nav-current-name{font-size:12px;max-width:74px;overflow:hidden;text-overflow:ellipsis}
+  .nav-caret{font-size:10px}
+  .nav-divider{display:none}
+  .nav-search{min-width:0;flex:1 1 auto}
+  .nav-tabs .glass-tabs,.nav-tabs [data-glass-host]{max-width:100%}
 }
 
-/* 【晚间增量带】首屏可见的版本差异说明；浅色渐变，窄屏自动换行 */
-.evening-ribbon{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 2px;padding:8px 12px;border-radius:14px;background:linear-gradient(100deg,rgba(14,165,233,.14),rgba(139,92,246,.13) 52%,rgba(16,185,129,.12));border:1px solid rgba(148,163,184,.32);font-size:12.4px;line-height:1.55;color:#334155}
-.evening-ribbon-tag{flex:none;padding:2px 9px;border-radius:999px;background:#0f172a;color:#f8fafc;font-weight:750;letter-spacing:.04em}
-@media(max-width:700px){.evening-ribbon{font-size:11.8px;padding:7px 10px}.evening-ribbon-tag{font-size:11px}}
+/* 【移动端阅读性优化 · 2026-12-07】目标：同样一屏显示更多正文、减少空白与留白。
+   可改：行高 line-height、正文字号、卡片 padding、字段列宽。仅作用于 ≤700px，不动桌面与内容。 */
+@media(max-width:700px){
+  .wrap{padding:12px 11px 56px}
+  body{line-height:1.58}
+  /* 板块卡：留白收紧 */
+  .block{margin-bottom:16px}
+  .block-card{padding:14px 13px 16px;border-radius:20px}
+  .block-hd{gap:9px;margin-bottom:9px}
+  .block-hd h2{font-size:17.5px}
+  .block-num{width:30px;height:30px;font-size:14px;border-radius:10px}
+  .legend{font-size:11.4px;padding:7px 10px;line-height:1.5}
+  /* 条目卡：内边距与表格行距收紧，一屏多读 */
+  .item-grid{gap:9px}
+  .item{padding:11px 12px 10px;border-radius:15px}
+  .item .ih{gap:8px;margin-bottom:6px}
+  .item .idx{min-width:25px;height:25px;font-size:11.5px;border-radius:8px}
+  .item h4{font-size:14.2px;line-height:1.42}
+  .item table{font-size:12.4px;line-height:1.55}
+  .item th,.item td{padding:5px 8px 5px 0}
+  .item th{width:62px;font-size:11.6px}
+  .item tr:nth-child(3) td,.item tr:nth-child(4) td{font-size:12.2px}
+  .item tr:last-child td,.item tr:last-child th{font-size:10.8px}
+  /* 行情区：报价与图表在手机上更紧凑 */
+  .quotes,.charts{gap:9px;margin:10px 0}
+  .qcard{padding:12px 13px;border-radius:16px}
+  .qcard .price{font-size:25px;margin:5px 0 1px}
+  .chart-card{padding:12px 13px;border-radius:16px}
+  .hero h1{font-size:28px}
+  .hero-card{padding:17px 15px;border-radius:20px}
+  .edition-date{font-size:16px}
+  .foot-card{padding:13px 14px;font-size:11px;line-height:1.65}
+
+  /* 手机上三档密度也要有明显区别（高特异性覆盖上面的基准值），默认 normal 即当前紧凑基准 */
+  .page.density-compact .item{padding:8px 10px 7px}
+  .page.density-compact .item h4{font-size:13.4px;line-height:1.34}
+  .page.density-compact .item table{font-size:11.8px;line-height:1.42}
+  .page.density-compact .item th,.page.density-compact .item td{padding:4px 6px 4px 0}
+  .page.density-compact .item-grid{gap:7px}
+  .page.density-compact .legend{font-size:10.8px;padding:5px 8px}
+  .page.density-compact .block-card{padding:11px 11px 13px}
+  .page.density-loose .item{padding:18px 16px 16px}
+  .page.density-loose .item h4{font-size:15.2px;line-height:1.55}
+  .page.density-loose .item table{font-size:13.4px;line-height:1.7}
+  .page.density-loose .item th,.page.density-loose .item td{padding:8px 9px 8px 0}
+  .page.density-loose .item-grid{gap:14px}
+  .page.density-loose .legend{font-size:12.4px;padding:10px 12px}
+  .page.density-loose .block-card{padding:22px 18px 24px}
+}

@@ -43,14 +43,15 @@ export function decideTier(hint: 'low' | 'mid' | 'high', fps: number, webgl2: bo
 }
 
 /** 每档的玻璃策略。
- *  优化依据（liquidglass.onemorethink.dev/docs + 官方 engine.ts 成本模型）：
- *  引擎单 WebGL2 context 画全页、离屏不画、静止停 RAF、局部重绘、背景按 1/4 分辨率采样；
- *  这些随官方组件逐字复制天然生效。我们侧唯一持续「脏源」是 CSS 光斑动画——它每帧改变
- *  玻璃背后的背景，逼引擎反复重拍/上传纹理。故降档只降光斑与条目卡，不牺牲首屏折射。 */
+ *  性能重做后：长内容区（板块/条目/图表/矩阵/页脚）统一用 CSS 玻璃，零 WebGL、滚动不重采样；
+ *  真实 WebGL 折射只保留首屏 hero/顶栏/控制栏/报价卡（约 20 个 host，固定在视口或首屏）。
+ *  三档现在只调光斑数量/动画与 CSS 模糊，画面质感几乎一致，差异在流动感与合成开销。
+ *  优化依据：liquidglass.onemorethink.dev/docs + 官方 engine.ts（单 context、离屏不画、静止停 RAF、
+ *  局部重绘、背景 1/4 采样）。真正的卡顿源是长页堆大量 WebGL 画布 + 持续动画光斑，已从架构消除。 */
 export const TIER_CONFIG: Record<Tier, {
   label: string; desc: string; glassItems: boolean; orbs: number; orbMotion: boolean
 }> = {
-  high: { label: '高 · 全玻璃', desc: '全部官方 WebGL2 玻璃，光斑流动', glassItems: true, orbs: 5, orbMotion: true },
-  mid: { label: '中 · 均衡', desc: '保留大卡与控件折射，条目卡换 CSS 毛玻璃', glassItems: false, orbs: 4, orbMotion: true },
-  low: { label: '低 · 流畅', desc: '条目卡纯半透、光斑静止，保留首屏与大卡折射', glassItems: false, orbs: 3, orbMotion: false },
+  high: { label: '高 · 全玻璃', desc: '真实折射首屏 + 光斑流动', glassItems: true, orbs: 5, orbMotion: true },
+  mid: { label: '中 · 均衡', desc: '真实折射首屏 + 光斑放慢', glassItems: false, orbs: 4, orbMotion: true },
+  low: { label: '低 · 流畅', desc: '真实折射首屏 + 光斑静止', glassItems: false, orbs: 3, orbMotion: false },
 }
