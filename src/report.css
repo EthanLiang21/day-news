@@ -135,18 +135,21 @@ body{
 /* 【板块聚焦条】默认宽度受控 + 两侧毛玻璃淡出（mask 渐变），当前板块在中间清晰；
    PC 悬停时宽度展开、淡出移除，7 个板块横向完全可见；移动端可横向滑动。
    GlassTabs 自带液态玻璃滑片，切换板块时折射形变。可改宽度/淡出范围。 */
-.nav-tabs{flex:0 1 300px;min-width:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;
+.nav-tabs{flex:0 1 300px;width:300px;min-width:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;
   padding:2px 0;border-radius:999px}
 .nav-tabs::-webkit-scrollbar{display:none}
 .nav-tabs>*{flex:none}
 /* 首项"行情面板"不再因 mask 渐隐而看不见：改为非当前项淡出、当前项恒清晰。
    左右留白用容器伪元素撑开（不干扰官方 GlassLens 滑片测量，避免裁字）。可改淡出透明度。 */
-.nav-tabs{padding-left:112px;padding-right:112px}
 .nav-tabs .nav-tabs-inner{background:transparent!important}
-.nav-tabs [role="radio"][aria-checked="false"]{opacity:.38;transition:opacity .3s}
+.nav-tabs [role="radio"][aria-checked="false"]{opacity:.62;transition:opacity .3s}
 .nav-tabs [role="radio"][aria-checked="true"]{opacity:1;transition:opacity .3s}
-/* hover 只恢复透明度、不扩张容器宽度：宽度动画会让浏览器把悬停项滚入视图，导致页面跳动 */
-.topnav-card:hover .nav-tabs [role="radio"][aria-checked="false"]{opacity:1}
+/* 【2026-12-08 修复】PC hover 恢复横向展开，7 个板块全可见。用 width 瞬时切换而非 flex-basis 动画，
+   规避 12-07 踩过的"悬停项被滚入视图导致页面跳 700px"坑；仅真鼠标设备生效，触屏不触发。 */
+@media(hover:hover) and (min-width:701px){
+  .topnav-card:hover .nav-tabs{flex:0 0 auto;width:min(880px,64vw)}
+  .topnav-card:hover .nav-tabs [role="radio"][aria-checked="false"]{opacity:1}
+}
 .nav-divider{flex:none;width:1px;height:20px;background:rgba(148,163,184,.3)}
 /* overflow:hidden 裁掉官方搜索画布超出容器的部分（画布按最小宽度算，比窄屏容器宽），
    不影响输入与结果浮层（结果面板挂在 body 上） */
@@ -180,8 +183,7 @@ body{
   .dock-row{gap:8px}
   .dock-row>button,.dock-row>.glass-select{flex:0 0 auto}
   /* 搜索已改单层，官方不再生成水滴；移动端聚焦条给足宽度、可横向滑动查看其它板块 */
-  .nav-tabs{flex:1 1 auto;max-width:52vw}
-  .nav-tabs{padding-left:60px;padding-right:60px}
+  .nav-tabs{flex:1 1 auto;max-width:calc(100vw - 150px)}
   /* 移动端 hover 同样不扩张宽度，避免滚页 */
 }
 
@@ -380,7 +382,7 @@ footer{margin-top:34px}
   .nav-caret{font-size:10px}
   .nav-divider{display:none}
   .nav-search{min-width:0;flex:1 1 auto}
-  .nav-tabs .glass-tabs,.nav-tabs [data-glass-host]{max-width:100%}
+  .nav-tabs .glass-tabs,.nav-tabs [data-glass-host]{max-width:none}
 }
 
 /* 【移动端阅读性优化 · 2026-12-07】目标：同样一屏显示更多正文、减少空白与留白。
