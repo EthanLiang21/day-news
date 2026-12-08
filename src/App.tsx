@@ -10,6 +10,7 @@ import { GlassToaster } from './components/liquid-glass/glass-toast'
 import type { GlassOptics } from './components/liquid-glass/glass-layer'
 import { decideTier, hardwareHint, hasWebGL2, sampleFps, TIER_CONFIG, type Tier } from './lib/perf'
 import DATA_JSON from './data.json'
+import { BRAND_SVG } from './brandAssets'
 
 const D = DATA_JSON as any
 
@@ -25,6 +26,29 @@ const OPT_STRONG: GlassOptics = { ...OPT, borderAlpha: 0.9, outlineAlpha: 0.22, 
 function Rich({ html, className }: { html: string; className?: string }) {
   return <span className={className} dangerouslySetInnerHTML={{ __html: html }} />
 }
+
+/* 【品牌 Logo·官方矢量】已从 Wikimedia Commons / simple-icons / thesvg / Material Icons 联网核实，
+   统一存放在 brandAssets.ts，全部离线内联，不使用外部图片或 CDN。指数字标为宽版，公司 logo 为方形。
+   可改内容：换新版 logo 只需替换 brandAssets.ts 对应 vb / body；新增标的只需在 QUOTE_LOGO / M7_LOGO 加映射。 */
+function BrandLogo({ kind, size = 40 }: { kind: string; size?: number }) {
+  const asset = BRAND_SVG[kind]
+  const wide = kind === 'ixic' || kind === 'spx'
+  const box = {
+    width: wide ? Math.round(size * 1.75) : size,
+    height: size,
+    viewBox: asset ? asset.vb : '0 0 24 24',
+    role: 'img' as const,
+    'aria-hidden': true as const,
+  }
+  return <svg {...box} dangerouslySetInnerHTML={{ __html: asset ? asset.body : '' }} />
+}
+
+/* 七姐妹 idx → logo kind：01~07 依次对应七家公司；未知 idx 回退为序号文本 */
+const M7_LOGO: Record<string, string> = {
+  '01': 'aapl', '02': 'msft', '03': 'googl', '04': 'amzn', '05': 'nvda', '06': 'meta', '07': 'tsla',
+}
+/* 报价卡顺序 → logo kind：黄金 / 纳指 / 标普 */
+const QUOTE_LOGO = ['gold', 'ixic', 'spx']
 
 /* ---------- SVG 折线图（涨绿跌红，按区间首末自动定色；走势/数据表用 GlassTabs 切换） ---------- */
 function Sparkline({ code, title, desc }: { code: 'sp' | 'ix' | 'au'; title: string; desc: string }) {
@@ -85,19 +109,27 @@ function Sparkline({ code, title, desc }: { code: 'sp' | 'ix' | 'au'; title: str
 }
 
 /* ---------- 资讯条目卡：高档真实 WebGL 玻璃，中/低档 CSS 毛玻璃（视觉近似，成本大降） ---------- */
-function ItemCard({ id, children }: { id?: string; children: ReactNode }) {
-  /* 条目卡统一用 CSS 玻璃：67 张卡若用真实 WebGL，滚动时 67 个画布反复采样背景，是卡顿主因 */
-  return <div id={id} className="glass-card css-panel item hoverable">{children}</div>
+function ItemCard({ id, children, brand }: { id?: string; children: ReactNode; brand?: string }) {
+  /* 条目卡统一用 CSS 玻璃：67 张卡若用真实 WebGL，滚动时 67 个画布反复采样背景，是卡顿主因。
+     七姐妹卡额外传 brand：在卡内铺一层虚化大 logo（液态玻璃质感由 CSS 高光描边实现，不新增 WebGL 画布）。 */
+  return <div id={id} className={`glass-card css-panel item hoverable${brand ? ' m7-branded' : ''}`}>
+    {brand ? <span className="m7-watermark" aria-hidden><BrandLogo kind={brand} size={132} /></span> : null}
+    {children}
+  </div>
 }
 
 function NewsItem({ it, m7 = false, id }: { it: any; m7?: boolean; id?: string }) {
   const fields: [string, string, string?][] = m7
     ? [['最新行情', it.quote], ['重要动态', it.news], ['解读', it.read]]
     : [['事件摘要', it.summary, 'hd-keep'], ['关注原因', it.why], ['潜在影响', it.impact]]
+  /* 【七姐妹·logo 化】去掉 01~07 序号，换成公司 logo 徽章并放大突出；背景另有虚化同款 logo */
+  const brand = m7 ? (M7_LOGO[String(it.idx).padStart(2, '0')] || '') : ''
   return (
-    <ItemCard id={id}>
+    <ItemCard id={id} brand={brand}>
       <div className="ih">
-        <span className="idx">{it.idx}</span>
+        {brand
+          ? <span className="m7-logo"><BrandLogo kind={brand} size={40} /></span>
+          : <span className="idx">{it.idx}</span>}
         <h4><Rich html={it.title} />{it.tag ? <span className="tag">{it.tag}</span> : null}</h4>
       </div>
       <table><tbody>
@@ -182,9 +214,10 @@ function MarketPanel({ tier }: { tier: Tier }) {
             aria-label="暂停或继续滚动" onClick={() => setPaused(!paused)}>{paused ? '▶ 继续' : '❚❚ 暂停'}</button>
         </div>
         <div className="tape-viewport"><div className="tape-track">
-          {/* 【晚间行情带·8 项】按 B 机同步契约保留 8 项布局，只替换数值与时点；涨绿跌红按方向标注 */}
+          {/* 【晚间行情带·8 项】按 B 机同步契约保留 8 项布局，只替换数值与时点；涨绿跌红按方向标注。
+              两组等宽且各带末尾补白，配合 CSS -50% 位移实现无缝循环，消除接缝跳动（BTC 不再刚出现就被回卷）。 */}
           {[0, 1].map(k => (
-            <span key={k} style={{ display: 'inline-flex', gap: 26 }}>
+            <span key={k} className="tape-group">
               <span className="tape-item"><span>USD/CNY 中间价</span><b>6.7062</b><em>12-08 09:15 官方</em></span>
               <span className="tape-item"><span>现货黄金 XAU（20:07）</span><b>3,784.84</b><em className="up">+3.67 / +0.10%</em></span>
               <span className="tape-item"><span>上证指数（收盘）</span><b>3,639.59</b><em className="up">+1.08%</em></span>
@@ -224,22 +257,25 @@ function MarketPanel({ tier }: { tier: Tier }) {
 
       <h3 className="sub" id="q-gold">1.2 黄金 / 纳指 / 标普 现价与变化</h3>
       {/* 【报价口径·晚间版】黄金用 20:07 带秒快照，美股沿用 12-07 收盘；美东开盘前不虚构当日收盘 */}
-      <div className="legend">颜色约定：<span className="up">■ 绿色＝上涨</span>　<span className="down">■ 红色＝下跌</span>。美股为 <strong>12-07 正常收盘</strong>（美东 16:00＝北京 12-08 05:00），12-08 美东 22:30 开盘前不列当日收盘；黄金为 12-08 20:07 带秒快照（盘中非收盘）。</div>
+      {/* 【报价口径·晚间版】黄金价格用标的品牌金色，涨跌幅仍守涨绿跌红；美股为 12-07 收盘、开盘前不列当日 */}
+      <div className="legend">颜色约定：<span className="up">■ 绿色＝上涨</span>　<span className="down">■ 红色＝下跌</span>（黄金现价为标的品牌金色，涨跌仍按方向）。美股为 <strong>12-07 正常收盘</strong>（美东 16:00＝北京 12-08 05:00），12-08 美东 22:30 开盘前不列当日收盘；黄金为 12-08 20:07 带秒快照（盘中非收盘）。</div>
       <div className="quotes">
-        {D.quotes.map((q: any, i: number) => (
-          tier === 'high'
-            /* 【涨绿跌红·按数据方向渲染】晚间金价为上涨需显示绿色，不再把三张卡写死为 down */
-            ? <GlassCard className="glass-card qcard hoverable" tint={0.72} blur={8} optics={OPT_STRONG} key={i}>
-                <div className="name"><Rich html={q.name} /></div>
-                <div className={`price ${q.dir || 'down'}`}>{q.price}</div>
-                <div className={`chg ${q.dir || 'down'}`}>{q.chg}</div>
-              </GlassCard>
-            : <div className={`glass-card css-glass qcard hoverable tier-${tier}`} key={i}>
-                <div className="name"><Rich html={q.name} /></div>
-                <div className={`price ${q.dir || 'down'}`}>{q.price}</div>
-                <div className={`chg ${q.dir || 'down'}`}>{q.chg}</div>
-              </div>
-        ))}
+        {D.quotes.map((q: any, i: number) => {
+          /* 【品牌图标 + 金色价格】gold 用金色价格（.price-gold），chg 仍按 q.dir 涨绿跌红 */
+          const brand = QUOTE_LOGO[i] || 'gold'
+          const inner = <>
+            <div className="q-top">
+              {/* 【官指宽字标】纳指/标普用加宽徽章承载官方 wordmark，黄金保持方形金币图标 */}
+              <span className={`q-logo${brand === 'ixic' || brand === 'spx' ? ' wide' : ''}`}><BrandLogo kind={brand} size={36} /></span>
+              <div className="name"><Rich html={q.name} /></div>
+            </div>
+            <div className={`price ${brand === 'gold' ? 'price-gold' : q.dir || 'down'}`}>{q.price}</div>
+            <div className={`chg ${q.dir || 'down'}`}>{q.chg}</div>
+          </>
+          return tier === 'high'
+            ? <GlassCard className="glass-card qcard hoverable" tint={0.72} blur={8} optics={OPT_STRONG} key={i}>{inner}</GlassCard>
+            : <div className={`glass-card css-glass qcard hoverable tier-${tier}`} key={i}>{inner}</div>
+        })}
       </div>
 
       <h3 className="sub" id="chart-au">1.3 近期走势（真实逐日收盘序列）</h3>
@@ -481,8 +517,8 @@ export default function App() {
                   { value: 'loose', label: '宽松 · 更透气' },
                 ]} />
               <GlassButtonGroup aria-label="显示与操作">
-                {/* 静态背景：光斑停＝玻璃背后画面不变＝引擎静止停 RAF，卡顿明显缓解 */}
-                <GlassButtonGroupItem onClick={() => setStillBg(!stillBg)}>{stillBg ? '动态背景' : '静态背景'}</GlassButtonGroupItem>
+                {/* 静态背景：光斑停并淡出＝玻璃背后画面不变＝引擎静止停 RAF，卡顿明显缓解；按钮直接标当前状态，切换后一眼可辨 */}
+                <GlassButtonGroupItem onClick={() => setStillBg(!stillBg)}>{stillBg ? '◌ 当前静态 · 切动态' : '◎ 当前动态 · 切静态'}</GlassButtonGroupItem>
               </GlassButtonGroup>
               {/* 【画质档位】自动＝按电脑性能实测选择；高/中/低＝手动锁定并记住选择 */}
               <GlassSelect aria-label="画质档位" label="画质" value={quality ?? 'auto'}

@@ -31,8 +31,12 @@ body{
 /* 【性能修复】不要用 overflow:hidden：它会让 sticky 导航失效（滚动时 topnav 直接滚走）。
    光斑溢出由 .aurora 自己的 overflow:hidden 裁切，页面这里无需裁切。 */
 .page{position:relative;min-height:100vh;overflow:visible}
-.aurora{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;contain:strict}
-/* 静态背景 / 后台标签页：暂停所有光斑动画，玻璃引擎随之静止停 RAF（官方文档站核心优化） */
+.aurora{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;contain:strict;
+  opacity:1;transition:opacity .45s ease}
+/* 静态背景 / 后台标签页：暂停所有光斑动画，并把整层淡出到近乎纯净实底——
+   原实现只 pause 动画，光斑 42~60s 极缓漂移肉眼几乎看不出，切换后"静态/动态看不出区别"。
+   现在静态时整层降到 .12 透明度，与流动的彩色光斑形成一眼可辨的差异；玻璃引擎随之静止停 RAF。 */
+.aurora.still{opacity:.12}
 .aurora.still .orb{animation-play-state:paused!important}
 /* will-change 让位移走 GPU 合成层，不触发逐帧布局；contain 把光斑重绘限制在自身层 */
 .orb{position:absolute;display:block;border-radius:50%;opacity:.62;filter:none;will-change:transform;contain:layout paint}
@@ -257,19 +261,34 @@ h3.sub{font-size:16px;font-weight:750;color:#1e2a44;margin:24px 0 9px}
 .legend .up{color:var(--up);font-weight:700}.legend .down{color:var(--down);font-weight:700}
 
 /* ---------- 纽交所风格纯黑终端数据带：质感锚点 ---------- */
-/* 纯黑底 + 细分隔线 + 高对比白字，模拟交易所行情屏；涨绿跌红保持中国习惯 */
+/* 纯黑底 + 等宽数字 + 大写小标签 + 高对比白字，模拟 NYSE/彭博终端行情屏；涨绿跌红保持中国习惯。
+   字型改为系统等宽栈（SF Mono / JetBrains Mono / Consolas），数字等宽对齐、字距微开，
+   是本次用户可见优化之一：从普通无衬线改成"交易所终端"观感。 */
 .tape{position:relative;border-radius:12px;overflow:hidden;background:#050505;
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 12px 30px rgba(0,0,0,.28);margin:2px 0 20px}
-.tape-label{display:flex;align-items:center;gap:9px;padding:7px 14px;color:#e2e8f0;font-size:12px;
-  font-weight:800;letter-spacing:.12em;border-bottom:1px solid rgba(255,255,255,.1)}
-.tape-dot{width:7px;height:7px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,.2)}
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 12px 30px rgba(0,0,0,.28);margin:2px 0 20px;
+  font-family:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace}
+.tape-label{display:flex;align-items:center;gap:9px;padding:7px 14px;color:#e2e8f0;font-size:11.5px;
+  font-weight:700;letter-spacing:.2em;border-bottom:1px solid rgba(255,255,255,.1)}
+.tape-dot{width:7px;height:7px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,.2);
+  animation:tapeBlink 1.6s ease-in-out infinite}
+@keyframes tapeBlink{0%,100%{opacity:1}50%{opacity:.35}}
+.tape.paused .tape-dot{animation-play-state:paused}
 .tape-viewport{overflow:hidden;padding:9px 0}
-.tape-track{display:flex;gap:30px;white-space:nowrap;animation:marquee 46s linear infinite}
+/* 无缝循环（关键修复）：track 必须 width:max-content，让自身宽度等于两组内容总宽（约 4705px），
+   translateX(-50%) 才等于一组宽（约 2352px）。此前 track 宽度被父容器压成视口宽（约 1331px），
+   -50% 只走 665px 就回卷，末尾 BTC 根本没播到——这是"还没播完就回去"的真正根因。
+   两组等宽、gap:0、间隔放进 .tape-group 内部（含末尾补白）；14s 走完一组，约 168px/s。
+   改速度只调 animation-duration，别动 -50% 位移。 */
+.tape-track{display:flex;width:max-content;gap:0;white-space:nowrap;animation:marquee 14s linear infinite}
 .tape.paused .tape-track{animation-play-state:paused}
 @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-.tape-item{display:inline-flex;align-items:baseline;gap:8px;font-size:12.5px;color:#cbd5e1}
-.tape-item b{font-size:16px;color:#fff;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:.01em}
-.tape-item em{font-style:normal;font-size:11.5px;color:#94a3b8}
+.tape-group{display:inline-flex;flex:none;align-items:baseline;gap:30px;padding-right:30px}
+.tape-item{display:inline-flex;align-items:baseline;gap:9px;font-size:12px;color:#cbd5e1;
+  letter-spacing:.02em}
+/* 终端感：标签全大写、压字号、拉开字距；数值等宽加粗放大；涨跌幅度用更亮的等宽小字 */
+.tape-item>span:first-child{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#8fa0b8}
+.tape-item b{font-size:17px;color:#fff;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.tape-item em{font-style:normal;font-size:12px;color:#94a3b8;font-variant-numeric:tabular-nums}
 .tape-item em.down{color:#f87171}.tape-item em.up{color:#4ade80}
 /* 暂停按钮：实心浅底深字 + 白描边，纯黑带上清晰可辨（不依赖官方玻璃半透明白） */
 .tape-toggle{flex:none;padding:5px 13px;border-radius:7px;cursor:pointer;
@@ -302,10 +321,45 @@ table.fxmatrix td:hover{background:rgba(199,210,254,.85)!important;border-radius
 /* ---------- 报价卡（玻璃） ---------- */
 .quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:14px 0}
 .qcard{padding:16px 18px;border-radius:22px}
+/* 【报价卡·品牌行】logo 徽章用液态玻璃质感：白色高光描边 + 冷灰外轮廓 + 背景模糊，
+   官方 GlassCard 已在底层做真实折射，这里只给图标容器加一层克制的玻璃观感，不引入 WebGL 画布 */
+.q-top{display:flex;align-items:center;gap:11px}
+.q-logo{flex:none;width:44px;height:44px;display:grid;place-items:center;border-radius:13px;
+  background:linear-gradient(150deg,rgba(255,255,255,.92),rgba(255,255,255,.62));
+  border:1px solid rgba(255,255,255,.95);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(148,163,184,.22),
+    0 6px 16px rgba(30,58,138,.12);
+  -webkit-backdrop-filter:blur(10px) saturate(1.5);backdrop-filter:blur(10px) saturate(1.5)}
+.q-logo svg{width:36px;height:36px;display:block}
+/* 指数用官方宽版字标（NASDAQ / S&P 500），徽章相应加宽，避免把宽 logo 压成小方块 */
+.q-logo.wide{width:70px}
+.q-logo.wide svg{width:62px;height:36px}
 .qcard .name{font-size:13px;font-weight:750;color:#1e293b;line-height:1.5}
 .qcard .price{font-size:29px;font-weight:850;letter-spacing:-.015em;margin:8px 0 2px;font-variant-numeric:tabular-nums}
+/* 【黄金价格·品牌金色】只把价格数字染成黄金色；下方涨跌幅仍由 q.dir 决定涨绿跌红，口径不变 */
+.qcard .price.price-gold{color:#b45309!important;
+  background:linear-gradient(95deg,#92400e,#d97706 42%,#fbbf24 70%,#b45309);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .qcard .chg{font-size:13.5px;font-weight:700;margin-bottom:2px}
 .up,.price.up,.chg.up{color:var(--up)!important}.down,.price.down,.chg.down{color:var(--down)!important}
+
+/* 【七姐妹·品牌卡】logo 徽章放大突出 + 背景虚化同款 logo；液态玻璃质感用 CSS 高光描边，
+   不新增 WebGL 画布（7 张卡若各自开画布会拖慢滚动，沿用项目既定的 CSS 玻璃策略） */
+.m7-branded{position:relative;overflow:hidden}
+.m7-watermark{position:absolute;right:-18px;top:-14px;width:150px;height:150px;pointer-events:none;
+  opacity:.13;filter:blur(3px);-webkit-filter:blur(3px);transform:rotate(-8deg);z-index:0}
+.m7-watermark svg{width:150px;height:150px}
+.m7-branded .ih,.m7-branded table{position:relative;z-index:1}
+.m7-logo{flex:none;width:48px;height:48px;display:grid;place-items:center;border-radius:15px;
+  background:linear-gradient(150deg,rgba(255,255,255,.95),rgba(255,255,255,.7));
+  border:1px solid rgba(255,255,255,.98);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,1),inset 0 -1px 0 rgba(148,163,184,.25),
+    0 8px 20px rgba(30,58,138,.16);
+  -webkit-backdrop-filter:blur(12px) saturate(1.6);backdrop-filter:blur(12px) saturate(1.6);
+  transition:transform .2s var(--spring),box-shadow .2s}
+.m7-logo svg{width:40px;height:40px;display:block}
+.m7-branded:hover .m7-logo{transform:translateY(-2px) scale(1.06);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,1),inset 0 -1px 0 rgba(148,163,184,.25),0 12px 26px rgba(30,58,138,.24)}
 
 /* ---------- 走势图（玻璃卡 + 玻璃切表） ---------- */
 .charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px;margin:14px 0}
