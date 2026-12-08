@@ -14,14 +14,29 @@
 首次发布：**v2026.12.08**（2026-12-08 早间版，含热点特辑）。
 地址：https://github.com/EthanLiang21/day-news/releases/tag/v2026.12.08
 
-## 二、命名约定
+## 二、现行流程（2026-12-08 起：全自动，无需手动）
+
+<!-- 【现行流程】每期日报由自动化任务在推送 Pages 后直接调用脚本，.manual 章节仅作备用参考。 -->
+
+- 自动化任务（工作日 10:35）在构建、校验、推送 main 之后，自动执行：
+  ```bash
+  python3 scripts/auto_release.py --date YYYY-MM-DD --workspace <工作区绝对路径>
+  ```
+- 脚本行为：
+  1. 删除所有旧 Release（**永远只保留最新一期**）；
+  2. 创建当期网页版 Release（`vYYYY.MM.DD`，指向 main，说明含 Pages 链接，**不上传任何附件**）；
+  3. 清理本地旧日期离线包（只留当期一份）。
+- 因此**无需再手动点 Publish**，也无需手动上传离线包。
+- 离线包按"仅保留最新一份"在本地维护（工作区 + 桌面各一份），不随 Release 分发。
+
+## 三、命名约定
 
 - Tag：`vYYYY.MM.DD`，如 `v2026.12.08`。一天多版时追加后缀 `v2026.12.08-night`（B 机晚间版）。
 - Release 标题：`每日重点资讯与行情日报 YYYY-MM-DD`（晚间版加"· 晚间版"）。
 - 离线包：`DayNews_YYYY-MM-DD_Offline.zip` 或 `_NightOffline.zip`。
   **文件名只用 ASCII**（中文文件名会被 GitHub 自动改写，导致下载名不可控）。
 
-## 三、网页端操作（最简单，无需命令行）
+## 四、网页端操作（备用，仅当自动发布失败时手动补救）
 
 1. 打开 https://github.com/EthanLiang21/day-news/releases
 2. 点右上角 **Draft a new release**
@@ -32,7 +47,7 @@
 7. 拖入离线包：把 `DayNews_2026-12-08_Offline.zip` 拖到 **Attach binaries** 区域。
 8. 点 **Publish release**。勾选 `Set as a pre-release` 表示测试版；正式版不勾。
 
-## 四、命令行操作（需本地安装 GitHub CLI `gh`）
+## 五、命令行操作（备用）
 
 ```bash
 # 1) 确认本地已对齐远端、且是最新版
@@ -59,7 +74,7 @@ gh release edit v2026.12.08 --draft  # 改回草稿（发现发错时）
 gh release delete v2026.12.08        # 删除 Release（tag 需另删）
 ```
 
-## 五、重要注意事项（踩坑记录）
+## 六、重要注意事项（踩坑记录）
 
 1. **离线包只放 `dist/` 内容**：压缩包内直接是 `index.html` + `assets/`，不要多套一层文件夹，否则双击打不开。
 2. **先 push 再发 Release**：tag 指向的 commit 必须已包含当期 `docs/` 产物，否则 Release 与线上版本不一致。
@@ -69,14 +84,14 @@ gh release delete v2026.12.08        # 删除 Release（tag 需另删）
 4. **中文文件名会被改写**：上传时文件名建议纯 ASCII，见命名约定。
 5. **删附件后不要重复 POST 同名**：用户名重复会返回 422；先 GET release 拿到 asset id 再 DELETE。
 
-## 六、下载离线版怎么用
+## 七、下载离线版怎么用
 
 1. 在 Release 页下载 `DayNews_YYYY-MM-DD_Offline.zip`；
 2. 解压到一个文件夹（保持 `index.html` 与 `assets/` 同级）；
 3. 双击 `index.html` 用浏览器打开——完全离线、无需服务器、无需联网。
    注意：浏览器需允许本地 file:// 加载脚本；本项目构建为相对路径，已验证双击可正常渲染。
 
-## 七、与 Pages 的关系
+## 八、与 Pages 的关系
 
 - **Pages**：永远展示最新一期，链接固定 https://ethanliang21.github.io/day-news/ ，每次内容更新后自动重建。
 - **Releases**：每一期的不可变快照 + 离线包。
