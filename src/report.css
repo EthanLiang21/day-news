@@ -79,6 +79,53 @@ body{
 .focus-txt b{font-weight:700}
 @media(max-width:820px){.focus-strip{grid-template-columns:1fr}}
 
+/* ============ 热点特辑（本期新增）============
+   视觉上独立于行情面板：深色窄标带作质感锚点（沿用交易所数据带语汇），
+   分类切换用官方液态玻璃滑片，16 条报道卡用纯 CSS 玻璃（零 WebGL 画布）。
+   可改：标带配色 .special-band、焦点色 --focus-hue、网格列数 .special-grid。 */
+.special-card{padding-top:14px}
+.special-band{display:flex;align-items:center;gap:10px;padding:8px 12px;margin:-2px 0 16px;
+  border-radius:12px;background:#050505;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.special-band-dot{width:7px;height:7px;border-radius:50%;background:#ef4444;
+  box-shadow:0 0 0 3px rgba(239,68,68,.2);flex:none}
+.special-band-label{font-size:11.5px;font-weight:800;letter-spacing:.14em;color:#e2e8f0}
+.special-band-count{margin-left:auto;font-size:11px;color:#94a3b8;font-variant-numeric:tabular-nums}
+.special-hd{margin-bottom:8px}
+.special-star{font-size:15px;color:#dc2626}
+.special-intro{font-size:13px;line-height:1.65;color:var(--ink2);margin:0 0 14px}
+/* 分类切换：官方 GlassTabs 自带液态玻璃滑片；容器不设 max-width，避免压 host 导致滑片碎裂 */
+.special-tabs{margin:0 0 16px;overflow-x:auto;scrollbar-width:none;border-radius:999px}
+.special-tabs::-webkit-scrollbar{display:none}
+/* 当前焦点标题区：region 用分类主题色，headline 与 lead 两级层级 */
+.special-focus{position:relative;padding:15px 17px;margin-bottom:14px;border-radius:18px;
+  background:linear-gradient(135deg,rgba(255,255,255,.8),rgba(248,250,252,.62));
+  border:1px solid rgba(255,255,255,.9);box-shadow:0 8px 24px rgba(30,58,138,.06);
+  animation:specialIn .32s var(--spring) both}
+@keyframes specialIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.special-focus-region{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:800;
+  letter-spacing:.08em;color:var(--focus-hue,#1d4ed8);margin-bottom:7px}
+.special-region-dot{width:6px;height:6px;border-radius:50%;background:currentColor}
+.special-headline{font-size:19px;line-height:1.4;font-weight:800;color:var(--ink);margin:0 0 7px;letter-spacing:-.01em}
+.special-lead{font-size:13px;line-height:1.68;color:var(--ink2);margin:0}
+/* 报道网格：桌面 2 列，中等屏与手机单列 */
+.special-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+@media(max-width:980px){.special-grid{grid-template-columns:1fr}}
+.special-item{padding:14px 16px 13px}
+.special-item .idx{color:#fff;background:linear-gradient(145deg,#1e3a8a,#2563eb);border-color:rgba(255,255,255,.5)}
+.special-item table td{font-size:13px;line-height:1.62}
+.special-item tr:last-child td{font-size:11.6px;color:#64748b}
+@media(max-width:700px){
+  .special-card{padding:12px 13px 15px}
+  .special-band{padding:7px 10px;margin-bottom:13px}
+  .special-intro{font-size:12.4px;line-height:1.6;margin-bottom:11px}
+  .special-tabs{margin-bottom:12px}
+  .special-focus{padding:12px 13px;margin-bottom:12px}
+  .special-headline{font-size:16px;line-height:1.45}
+  .special-lead{font-size:12.4px;line-height:1.62}
+  .special-grid{gap:11px}
+  .special-item{padding:11px 12px}
+}
+
 .css-panel.item{border-radius:16px}
 .css-panel.chart-card{border-radius:20px;padding:16px 18px}
 .css-panel.matrix-card{border-radius:18px;padding:6px}

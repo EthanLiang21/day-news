@@ -110,6 +110,65 @@ function NewsItem({ it, m7 = false, id }: { it: any; m7?: boolean; id?: string }
   )
 }
 
+/* ---------- 热点特辑（本期新增）---------- */
+/* 【特辑组件】用于四大焦点（国内/美国/亚太/世界）纵深追踪。
+   性能取舍：分类切换用官方 GlassTabs 的液态玻璃滑片（仅 1 个 WebGL 画布，切换时有折射形变），
+   16 条报道卡全部用 CSS 玻璃（零 WebGL、滚动不重采样），平衡画面质感与性能。
+   可改内容：全部文案在 data.json 的 special 字段；配色在 report.css 的 .special-* 类。 */
+function SpecialSection() {
+  const s = D.special
+  const [active, setActive] = useState<string>(s.cats[0].key)
+  const cat = s.cats.find((c: any) => c.key === active) ?? s.cats[0]
+  return (
+    <section className="block special-block" id="special">
+      <div className="glass-card css-panel block-card special-card">
+        {/* 【特辑·深色窄标带】质感锚点，沿用交易所数据带的深色语汇，可改标签与计数文案 */}
+        <div className="special-band">
+          <span className="special-band-dot" aria-hidden />
+          <span className="special-band-label">{s.tag}</span>
+          <span className="special-band-count">4 个焦点 · {s.cats.reduce((n: number, c: any) => n + c.items.length, 0)} 条纵深</span>
+        </div>
+        <div className="block-hd special-hd">
+          <span className="block-num special-star" aria-hidden>◆</span>
+          <h2>{s.title}</h2>
+          <span className="badge-cn">专题纵深</span>
+        </div>
+        {/* 【特辑·导语】一句话说明四个焦点如何选取，可改 */}
+        <p className="special-intro">{s.intro}</p>
+        {/* 【特辑·分类切换】官方液态玻璃滑片；只渲染一个 GlassTabs，不随条目增长 */}
+        <div className="special-tabs">
+          <GlassTabs aria-label="特辑焦点分类" size="sm" value={active} onValueChange={setActive}
+            options={s.cats.map((c: any) => ({ value: c.key, label: c.label }))} />
+        </div>
+        {/* 【特辑·当前焦点标题区】headline + lead 两级层级，切换时 key 变化触发淡入，可改标题层级 */}
+        <div className="special-focus" key={cat.key}>
+          <div className="special-focus-region" style={{ ['--focus-hue' as any]: cat.hue }}>
+            <span className="special-region-dot" aria-hidden />{cat.region}
+          </div>
+          <h3 className="special-headline">{cat.headline}</h3>
+          <p className="special-lead">{cat.lead}</p>
+        </div>
+        {/* 【特辑·报道卡网格】纯 CSS 玻璃；桌面 2 列、窄屏单列。字段标签可改 */}
+        <div className="special-grid">
+          {cat.items.map((it: any, i: number) => (
+            <div className="glass-card css-panel item hoverable special-item" key={`${cat.key}-${i}`}>
+              <div className="ih">
+                <span className="idx">{String(i + 1).padStart(2, '0')}</span>
+                <h4>{it.title}{it.tag ? <span className="tag">{it.tag}</span> : null}</h4>
+              </div>
+              <table><tbody>
+                <tr><th className="hd-keep">事件摘要</th><td><Rich html={it.summary} /></td></tr>
+                <tr><th>关注与影响</th><td><Rich html={it.impact} /></td></tr>
+                <tr><th>来源与时间</th><td>{it.source} · {it.time}</td></tr>
+              </tbody></table>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
 /* ---------- 行情面板 ---------- */
 function MarketPanel({ tier }: { tier: Tier }) {
   const [paused, setPaused] = useState(false)
@@ -243,6 +302,15 @@ export default function App() {
   const layers = useMemo<GlassSearchLayer[]>(() => {
     const secNames: Record<string, string> = { ai: 'AI', tech: '科技', fin: '金融', geo: '地缘政治' }
     const all: any[] = []
+    // 特辑 16 条纳入搜索（单层，不增加水滴），命中后跳到特辑板块
+    if (D.special && D.special.cats) {
+      for (const c of D.special.cats) {
+        for (const it of c.items) all.push({
+          value: 'special', label: it.title.replace(/<[^>]+>/g, ''),
+          description: `热点特辑 · ${c.label} · ${it.tag}`,
+        })
+      }
+    }
     for (const key of ['ai', 'tech', 'fin', 'geo']) {
       for (const it of D.sections[key]) all.push({
         value: `it-${key}-${it.idx}`, label: it.title.replace(/<[^>]+>/g, ''),
@@ -279,7 +347,7 @@ export default function App() {
   /* 【滚动同步导航】当前浏览到哪个板块，顶部导航就高亮哪个；两端一致。
      用 scroll + rAF 节流，取最后一个顶部越过导航线的板块，长页稳定不抖。 */
   useEffect(() => {
-    const ids = ['market', 'ai', 'tech', 'fin', 'geo', 'm7', 'cal']
+    const ids = ['special', 'market', 'ai', 'tech', 'fin', 'geo', 'm7', 'cal']
     let ticking = false
     const sync = () => {
       ticking = false
@@ -324,13 +392,13 @@ export default function App() {
   }
 
   const tabs = [
-    { value: 'market', label: '行情面板' }, { value: 'ai', label: 'AI 板块' },
+    { value: 'special', label: '热点特辑' }, { value: 'market', label: '行情面板' }, { value: 'ai', label: 'AI 板块' },
     { value: 'tech', label: '科技板块' }, { value: 'fin', label: '金融与市场' },
     { value: 'geo', label: '地缘政治' }, { value: 'm7', label: '美股七姐妹' },
     { value: 'cal', label: '经济日历' },
   ]
   /* 【导航·当前板块名】精简显示：序号 + 名称；滚动时随 tab 动态更新 */
-  const tabNums: Record<string, string> = { market: '①', ai: '②', tech: '③', fin: '④', geo: '⑤', m7: '⑥', cal: '⑦' }
+  const tabNums: Record<string, string> = { special: '◆', market: '①', ai: '②', tech: '③', fin: '④', geo: '⑤', m7: '⑥', cal: '⑦' }
   const currentTab = tabs.find(t => t.value === tab) ?? tabs[0]
   /* 板块聚焦条：当前板块自动居中。tab 变化或展开时把选中项滚到容器中间，
      移动端可手动左右滑动查看其它板块。 */
@@ -460,6 +528,9 @@ export default function App() {
         </GlassDialog>
 
         <main>
+          {/* 【热点特辑】本期新增，独立深色标带 + 液态玻璃分类切换，位于行情面板之前 */}
+          <SpecialSection />
+
           {/* 【行情面板】整块大幅玻璃容器，内部保留深色数据带作为质感锚点 */}
           <section className="block" id="market">
             <div className="glass-card css-panel block-card">
