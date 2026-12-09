@@ -118,6 +118,82 @@ function ItemCard({ id, children, brand }: { id?: string; children: ReactNode; b
   </div>
 }
 
+/* 【数字先知板块】基于 digital-oracle skill 方法论：用真实交易数据给概率估计。
+   结构：分层信号表 → 共鸣/背离 → 时间分层 → 概率表 → 结论 → 子结论/风险/监测信号。
+   全部 CSS 玻璃，零 WebGL 画布，滚动不重采样；文案可在 data.json 的 oracle 字段改。 */
+function OracleSection() {
+  const O = D.oracle
+  if (!O || !O.reports) return null
+  const [open, setOpen] = useState<Record<string, boolean>>({ [O.reports[0].id]: true })
+  return (
+    <>
+      <div className="oracle-intro css-panel">
+        <Rich html={O.intro} />
+        <div className="oracle-limited"><strong>数据源受限如实声明：</strong><Rich html={O.limited} /></div>
+      </div>
+      {O.reports.map((r: any) => (
+        <div key={r.id} className="oracle-report">
+          <button className="oracle-toggle css-panel" onClick={() => setOpen(p => ({ ...p, [r.id]: !p[r.id] }))}
+            aria-expanded={!!open[r.id]}>
+            <span className="oracle-toggle-txt">
+              <strong><Rich html={r.title} /></strong>
+              <small><Rich html={r.subtitle} /></small>
+            </span>
+            <span className={'oracle-chev' + (open[r.id] ? ' open' : '')} aria-hidden>▾</span>
+          </button>
+          {open[r.id] ? <div className="oracle-body css-panel">
+            {/* 分层信号表：每层一个子标题 + 表格，第三列是「从价格到含义」的推理 */}
+            {r.layers.map((ly: any, li: number) => (
+              <div className="oracle-layer" key={li}>
+                <h4 className="oracle-layer-h">第 {li + 1} 层 · <Rich html={ly.name.split('· ')[1] || ly.name} /></h4>
+                <p className="oracle-layer-d"><Rich html={ly.desc} /></p>
+                <div className="table-scroll oracle-tscroll"><table className="oracle-tbl">
+                  <thead><tr><th>信号</th><th>数据</th><th>价格在说什么</th></tr></thead>
+                  <tbody>{ly.rows.map((rw: any, ri: number) => (
+                    <tr key={ri}><td><Rich html={rw.sig} /></td><td className="odata"><Rich html={rw.data} /></td><td><Rich html={rw.meaning} /></td></tr>
+                  ))}</tbody>
+                </table></div>
+              </div>
+            ))}
+            <div className="oracle-analysis">
+              <div className="oracle-an"><h5>共鸣信号</h5><Rich html={r.resonance} /></div>
+              <div className="oracle-an"><h5>关键背离</h5><Rich html={r.divergence} /></div>
+              <div className="oracle-an"><h5>时间分层</h5><Rich html={r.time} /></div>
+            </div>
+            <h4 className="oracle-h4">概率估计</h4>
+            <div className="table-scroll oracle-tscroll"><table className="oracle-tbl oracle-prob">
+              <thead><tr><th>情景</th><th>概率</th><th>依据</th></tr></thead>
+              <tbody>{r.probRows.map((pr: any, pi: number) => (
+                <tr key={pi}><td><Rich html={pr[0]} /></td><td className="oprob"><Rich html={pr[1]} /></td><td><Rich html={pr[2]} /></td></tr>
+              ))}</tbody>
+            </table></div>
+            <p className="oracle-path"><strong>{r.path}</strong></p>
+            <p className="oracle-logic"><Rich html={r.logic} /></p>
+            <div className="oracle-concl"><span className="oracle-concl-tag">结论</span><Rich html={r.conclusion} /></div>
+            <div className="oracle-grid2">
+              <div className="oracle-box"><h5>子结论</h5><table className="oracle-mini"><tbody>
+                {r.subs.map((sb: any, si: number) => <tr key={si}><td><Rich html={sb[0]} /></td><td><Rich html={sb[1]} /></td><td className="oconf"><Rich html={sb[2]} /></td></tr>)}
+              </tbody></table></div>
+              <div className="oracle-box"><h5>风险情景</h5>
+                <p className="oracle-risk up"><strong>上行风险：</strong><Rich html={r.upside} /></p>
+                <p className="oracle-risk down"><strong>下行风险：</strong><Rich html={r.downside} /></p>
+              </div>
+            </div>
+            <h5 className="oracle-h5">需要监测的信号</h5>
+            <div className="table-scroll oracle-tscroll"><table className="oracle-tbl">
+              <thead><tr><th>信号</th><th>当前值</th><th>触发阈值</th><th>含义</th></tr></thead>
+              <tbody>{r.watch.map((wt: any, wi: number) => (
+                <tr key={wi}><td><Rich html={wt[0]} /></td><td className="odata"><Rich html={wt[1]} /></td><td className="othr"><Rich html={wt[2]} /></td><td><Rich html={wt[3]} /></td></tr>
+              ))}</tbody>
+            </table></div>
+            <p className="oracle-source"><Rich html={r.source} /></p>
+          </div> : null}
+        </div>
+      ))}
+    </>
+  )
+}
+
 function NewsItem({ it, m7 = false, id }: { it: any; m7?: boolean; id?: string }) {
   const fields: [string, string, string?][] = m7
     ? [['最新行情', it.quote], ['重要动态', it.news], ['解读', it.read]]
@@ -360,6 +436,10 @@ export default function App() {
     for (const it of D.mag7) all.push({
       value: `it-m7-${it.idx}`, label: it.title.replace(/<[^>]+>/g, ''), description: `第 ${it.idx} 家 · 美股七姐妹`,
     })
+    if (D.oracle && D.oracle.reports) for (const r of D.oracle.reports) all.push({
+      value: 'oracle', label: String(r.title).replace(/<[^>]+>/g, ''),
+      description: `数字先知 · ${String(r.subtitle).replace(/<[^>]+>/g, '')}`,
+    })
     D.cal.forEach((it: any, i: number) => all.push({
       value: `cal-${i}`, label: String(it.name).replace(/<[^>]+>/g, ''),
       description: `经济日历 · ${String(it.time).replace(/<[^>]+>/g, '')}`,
@@ -387,7 +467,7 @@ export default function App() {
   /* 【滚动同步导航】当前浏览到哪个板块，顶部导航就高亮哪个；两端一致。
      用 scroll + rAF 节流，取最后一个顶部越过导航线的板块，长页稳定不抖。 */
   useEffect(() => {
-    const ids = ['special', 'market', 'ai', 'tech', 'fin', 'geo', 'm7', 'cal']
+    const ids = ['special', 'market', 'ai', 'tech', 'fin', 'geo', 'm7', 'oracle', 'cal']
     let ticking = false
     const sync = () => {
       ticking = false
@@ -436,10 +516,10 @@ export default function App() {
     { value: 'special', label: '热点特辑' }, { value: 'market', label: '行情面板' }, { value: 'ai', label: 'AI 板块' },
     { value: 'tech', label: '科技板块' }, { value: 'fin', label: '金融与市场' },
     { value: 'geo', label: '地缘政治' }, { value: 'm7', label: '美股七姐妹' },
-    { value: 'cal', label: '经济日历' },
+    { value: 'oracle', label: '数字先知' }, { value: 'cal', label: '经济日历' },
   ]
   /* 【导航·当前板块名】精简显示：序号 + 名称；滚动时随 tab 动态更新 */
-  const tabNums: Record<string, string> = { special: '◆', market: '①', ai: '②', tech: '③', fin: '④', geo: '⑤', m7: '⑥', cal: '⑦' }
+  const tabNums: Record<string, string> = { special: '◆', market: '①', ai: '②', tech: '③', fin: '④', geo: '⑤', m7: '⑥', oracle: '⑦', cal: '⑧' }
   const currentTab = tabs.find(t => t.value === tab) ?? tabs[0]
   /* 板块聚焦条：当前板块自动居中。tab 变化或展开时把选中项滚到容器中间，
      移动端可手动左右滑动查看其它板块。 */
@@ -621,11 +701,21 @@ export default function App() {
             </div>
           </section>
 
+          {/* 【数字先知】新增板块：基于 digital-oracle 方法论的交易数据概率报告 */}
+          <section className="block" id="oracle">
+            <div className="glass-card css-panel block-card">
+              <div className="block-hd">
+                <span className="block-num">⑦</span><h2>数字先知 <small> · 市场定价概率</small></h2><span className="badge-cn">3 报告</span>
+              </div>
+              <OracleSection />
+            </div>
+          </section>
+
           {/* 【经济日历】玻璃大卡内表格，行可定位 */}
           <section className="block" id="cal">
             <div className="glass-card css-panel block-card">
               <div className="block-hd">
-                <span className="block-num">⑦</span><h2>美国关键经济数据日历</h2><span className="badge-cn">15 项</span>
+                <span className="block-num">⑧</span><h2>美国关键经济数据日历</h2><span className="badge-cn">15 项</span>
               </div>
               <div className="card table-scroll cal-scroll">
                 <table className="cal">
