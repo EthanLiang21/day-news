@@ -55,16 +55,6 @@
 | 技术 / 开源项目 | 本项目中的用途 | 官网 | GitHub / 来源 |
 |---|---|---|---|
 | **Liquid Glass UI**（liquid-glass skill，WebGL2 真实折射玻璃组件） | 全站玻璃按钮、卡片、标签、搜索、切换条等；`src/components/liquid-glass/` 逐字复制 | https://liquidglass.onemorethink.dev | [bilalgursen/liquid-glass](https://github.com/bilalgursen/liquid-glass) |
-| **UI SDK**（`@ui-sdk/core` / `@ui-sdk/react`） | 玻璃组件依赖的底层 SDK | https://ui-sdk.dev | [vercel-labs/ui](https://github.com/vercel-labs/ui) |
-| **React** | UI 框架（19.x） | https://react.dev | [react/react](https://github.com/react/react) |
-| **Vite** | 构建工具，产出 `base='./'` 单文件产物（双击可开） | https://vite.dev | [vitejs/vite](https://github.com/vitejs/vite) |
-| **Tailwind CSS** | 样式工具链（v4） | https://tailwindcss.com | [tailwindlabs/tailwindcss](https://github.com/tailwindlabs/tailwindcss) |
-| **TypeScript** | 类型系统 | https://www.typescriptlang.org | [microsoft/TypeScript](https://github.com/microsoft/TypeScript) |
-| **@vitejs/plugin-react** | Vite 的 React 插件 | — | [vitejs/vite-plugin-react](https://github.com/vitejs/vite-plugin-react) |
-| **@tailwindcss/vite** | Tailwind CSS 的 Vite 集成 | https://tailwindcss.com | [tailwindlabs/tailwindcss](https://github.com/tailwindlabs/tailwindcss) |
-| **cn** | className 合并工具 | — | [shadcn-ui/cn](https://github.com/shadcn-ui/cn) |
-
-> 说明：玻璃组件及其引擎、着色器版权归原作者所有，本项目按官方「复制文件即归你所有」的规矩逐字引入，未改动引擎与着色器；其余依赖均遵循各自开源许可证。
 
 ---
 
