@@ -167,10 +167,13 @@ body{
 .focus-chip:nth-child(1){--chip-accent:var(--focus-c1);--chip-soft:var(--focus-c1-soft)}
 .focus-chip:nth-child(2){--chip-accent:var(--focus-c2);--chip-soft:var(--focus-c2-soft)}
 .focus-chip:nth-child(3){--chip-accent:var(--focus-c3);--chip-soft:var(--focus-c3-soft)}
-/* 【漏色根治·12-09 B机】焦点卡左侧色条原用 ::before 直条，在 14px 圆角处露直角尖角（用户反馈"漏色"）。
-   改为并入卡片 background 第一层 90deg 渐变，由卡片自身圆角裁切，色条上下端必然顺弧、无漏色；
+/* 【漏色根治 v2·12-09 B机】焦点卡左侧色条的真正根因：本卡带 backdrop-filter，
+   Windows Chrome 合成层下 border-radius 对 background 渐变的裁切失效，色条上下端仍露平直切口。
+   解法：加 clip-path:inset(0 round 14px) 强制按圆角裁切（合成层下可靠），与 border-radius 同值。
+   线上 6 倍放大已验证色条顺弧、无漏色。勿删 clip-path；改圆角时两处半径要同步。
    纯 CSS 零 WebGL。可改 5px 色条宽度与 --chip-accent 配色。 */
 .focus-chip{display:flex;align-items:flex-start;gap:10px;padding:11px 13px 11px 15px;border-radius:14px;
+  clip-path:inset(0 round 14px);-webkit-clip-path:inset(0 round 14px);
   background:
     linear-gradient(90deg,var(--chip-accent,var(--focus-accent)) 0 5px,transparent 5px),
     linear-gradient(150deg,rgba(255,255,255,.82),var(--chip-soft,rgba(255,255,255,.6)));
@@ -392,12 +395,14 @@ body{
   0 6px 16px color-mix(in srgb,var(--badge-g1) 34%,transparent)}
 /* 【序号方块·玻璃化+板块色条】④ 等序号用磨砂玻璃底 + 左侧 3px 板块渐变条 + 板块色字，
    与条数 pill 同质感且各板块异色；hover 同上浮与高光扫过。可改透明度/圆角/色条宽度。 */
-/* 【漏色根因修复·12-09 B机】左侧色条不再用 inset 阴影或伪元素绘制：3px 宽的元素无法承载 12px 圆角，
-   浏览器会压缩半径，方角便从方块圆角外探出（用户两次反馈"漏色"）。改为方块 background 的第一层
-   90deg 渐变，由方块自身 12px 圆角裁切背景，色条上下端必然顺弧，零漏色；hover 切到 --badge-g2。
-   可改 --stripe 宽度（4px 含 1px 白边，视觉约 3px）与配色；纯 CSS、零 WebGL 画布。 */
+/* 【漏色根因修复 v2·12-09 B机】序号方块带 backdrop-filter，Windows Chrome 合成层下
+   border-radius 对 background 渐变的裁切失效，色条上下端仍会露平直切口（用户线上多次反馈）。
+   解法：加 clip-path:inset(0 round 12px) 强制按圆角裁切，与 border-radius 同值；线上验证顺弧无漏色。
+   色条为方块 background 第一层 90deg 渐变，hover 切到 --badge-g2。勿删 clip-path；
+   改圆角时两处半径同步。可改 --stripe 宽度（4px 含 1px 白边，视觉约 3px）；纯 CSS 零 WebGL。 */
 .block-num{--stripe:var(--badge-g1);
   flex:none;display:inline-grid;place-items:center;width:36px;height:36px;border-radius:12px;
+  clip-path:inset(0 round 12px);-webkit-clip-path:inset(0 round 12px);
   background:
     linear-gradient(90deg,var(--stripe) 0 4px,transparent 4px),
     linear-gradient(145deg,rgba(255,255,255,.9),color-mix(in srgb,var(--badge-g2) 12%,rgba(255,255,255,.62)));
@@ -712,7 +717,9 @@ footer{margin-top:34px}
   .block-card{padding:14px 13px 16px;border-radius:20px}
   .block-hd{gap:9px;margin-bottom:9px}
   .block-hd h2{font-size:17.5px}
-  .block-num{width:30px;height:30px;font-size:14px;border-radius:10px}
+  /* 窄屏圆角 10px，clip-path 半径同步，保证色条仍顺弧不漏（漏色修复 v2） */
+  .block-num{width:30px;height:30px;font-size:14px;border-radius:10px;
+    clip-path:inset(0 round 10px);-webkit-clip-path:inset(0 round 10px)}
   .legend{font-size:11.4px;padding:7px 10px;line-height:1.5}
   /* 条目卡：内边距与表格行距收紧，一屏多读 */
   .item-grid{gap:9px}

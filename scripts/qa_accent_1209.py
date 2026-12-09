@@ -21,6 +21,9 @@ window.addEventListener('load',function(){setTimeout(function(){
   /* 【漏色根治 QA】焦点卡色条并入 background 第一层；::before 已空，改测首层渐变是否三卡互异 */
   chipBeforeContent:before?before.content:null,
   chipBgs:chips.map(function(c){return getComputedStyle(c).backgroundImage}),
+  /* 【漏色根治 v2 QA】backdrop-filter 合成层下必须靠 clip-path 强制裁切色条，断言两处半径同步 */
+  chipClip:(chips[0]?getComputedStyle(chips[0]).clipPath:null),
+  numClip:(function(){var e=d.querySelector('.block-num');return e?getComputedStyle(e).clipPath:null})(),
   tagColors:chips.map(function(c){var t=c.querySelector('.focus-tag');return t?getComputedStyle(t).color:null}),
   moon:d.querySelectorAll('.celestial-moon').length,
   stars:d.querySelectorAll('.star').length,
@@ -83,6 +86,7 @@ try:
               and 'gradient' in (d['badgeBg'] or '')
               and d['numBgLayers'] >= 2 and d['numBefore'] in (None,'none','normal')
               and d['chipBgLayers'] >= 2 and d['chipBefore'] in (None,'none','normal')
+              and '14px' in (d['chipClip'] or '') and '12px' in (d['numClip'] or '')
               and 'gradient' in (d['badgeAfter'] or '') and 'transform' in (d['badgeTransition'] or ''))
         print('ACCENT_QA ' + ('PASS' if ok else 'FAIL'))
 finally:
