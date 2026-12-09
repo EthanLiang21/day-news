@@ -204,7 +204,8 @@ function NewsItem({ it, m7 = false, id }: { it: any; m7?: boolean; id?: string }
     <ItemCard id={id} brand={brand}>
       <div className="ih">
         {brand
-          ? <span className="m7-logo"><BrandLogo kind={brand} size={40} /></span>
+          /* 【品牌徽章·12-09 B机】给徽章挂 data-brand，CSS 按品牌上玻璃光环色；可改映射色，勿删属性 */
+          ? <span className="m7-logo" data-brand={brand}><BrandLogo kind={brand} size={40} /></span>
           : <span className="idx">{it.idx}</span>}
         <h4><Rich html={it.title} />{it.tag ? <span className="tag">{it.tag}</span> : null}</h4>
       </div>

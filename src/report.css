@@ -38,7 +38,13 @@ body{
   /* 显式实底色：玻璃引擎 surfaceColorOf 沿祖先找第一个 painted background，
      纯渐变 backgroundColor 是透明会漏判，这里给实底让玻璃稳定判浅色。 */
   background-color:var(--bg1);
-  background-image:linear-gradient(165deg,var(--bg1),var(--bg2) 55%,var(--bg1));
+  /* 【科技感底纹·12-09 B机】极淡靛蓝数据网格（44px 间距）叠在原渐变上，静态不动画；
+     backgroundColor 仍是实底不影响玻璃引擎取色。可改网格色/间距，勿删最后一层渐变。 */
+  background-image:
+    linear-gradient(rgba(99,102,241,.04) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(99,102,241,.04) 1px,transparent 1px),
+    linear-gradient(165deg,var(--bg1),var(--bg2) 55%,var(--bg1));
+  background-size:44px 44px,44px 44px,auto;
   background-attachment:fixed;
 }
 
@@ -125,7 +131,10 @@ body{
 .css-panel{
   background:linear-gradient(150deg,rgba(255,255,255,.74),rgba(255,255,255,.62));
   border:1px solid rgba(255,255,255,.88);
-  box-shadow:0 10px 30px rgba(30,58,138,.07),inset 0 1px 0 rgba(255,255,255,.7);
+  /* 【玻璃质感增强·12-09 B机】加一层内顶高光 + 内底冷影，强化折射边缘；纯 CSS 零 WebGL 画布。
+     可改高光/阴影透明度；勿叠加 0 0 Npx 强光晕（用户红线）。 */
+  box-shadow:0 10px 30px rgba(30,58,138,.07),
+    inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(99,102,241,.1);
   -webkit-backdrop-filter:blur(14px) saturate(1.35);backdrop-filter:blur(14px) saturate(1.35);
   border-radius:16px}
 .css-panel.block-card{border-radius:30px;padding:22px 24px 26px}
@@ -447,8 +456,25 @@ table.fxmatrix td:hover{background:rgba(199,210,254,.85)!important;border-radius
   -webkit-backdrop-filter:blur(12px) saturate(1.6);backdrop-filter:blur(12px) saturate(1.6);
   transition:transform .2s var(--spring),box-shadow .2s}
 .m7-logo svg{width:40px;height:40px;display:block}
+/* 【七姐妹品牌光环·12-09 B机】每枚徽章按品牌色做柔和内晕 + 同色描边，玻璃质感与辨识度兼得；
+   纯 CSS、无发光晕（不用 0 0 Npx）、不新增画布。可改各品牌 --brand 色值与内晕透明度。 */
+.m7-logo[data-brand]{--brand:#6366f1}
+.m7-logo[data-brand=aapl]{--brand:#334155}
+.m7-logo[data-brand=msft]{--brand:#2563eb}
+.m7-logo[data-brand=googl]{--brand:#ea4335}
+.m7-logo[data-brand=amzn]{--brand:#ff9900}
+.m7-logo[data-brand=nvda]{--brand:#76b900}
+.m7-logo[data-brand=meta]{--brand:#0866ff}
+.m7-logo[data-brand=tsla]{--brand:#cc0000}
+.m7-logo[data-brand]{border-color:rgba(255,255,255,.98);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,1),inset 0 -1px 0 rgba(148,163,184,.25),
+    inset 0 0 0 1px color-mix(in srgb,var(--brand) 26%,transparent),
+    inset 0 6px 14px color-mix(in srgb,var(--brand) 12%,transparent),
+    0 8px 20px rgba(30,58,138,.16)}
 .m7-branded:hover .m7-logo{transform:translateY(-2px) scale(1.06);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,1),inset 0 -1px 0 rgba(148,163,184,.25),0 12px 26px rgba(30,58,138,.24)}
+  box-shadow:inset 0 1px 0 rgba(255,255,255,1),inset 0 -1px 0 rgba(148,163,184,.25),
+    inset 0 0 0 1px color-mix(in srgb,var(--brand) 42%,transparent),
+    0 12px 26px rgba(30,58,138,.24)}
 
 /* ---------- 走势图（玻璃卡 + 玻璃切表） ---------- */
 .charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px;margin:14px 0}
