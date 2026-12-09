@@ -742,6 +742,8 @@ export default function App() {
               <div className="block-hd">
                 <span className="block-num">⑧</span><h2>美国关键经济数据日历</h2><span className="badge-cn">15 项</span>
               </div>
+              {/* 【经济日历表格】深色玻璃表头 + 横向滚动容器；sticky 表头实底避免滚动时上一段文字露出（漏字）。
+                  改视觉只动 report.css 的 table.cal 系列，数据与列结构不动。 */}
               <div className="card table-scroll cal-scroll">
                 <table className="cal">
                   <thead><tr><th>数据</th><th>公布时间（美东/北京）</th><th>前值</th><th>预期</th><th>公布值</th><th>口径说明</th><th>对经济与市场影响</th><th>来源</th></tr></thead>
