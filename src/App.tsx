@@ -745,9 +745,10 @@ export default function App() {
           <section className="block" id="cal">
             <div className="glass-card css-panel block-card">
               <div className="block-hd">
-                <span className="block-num">⑧</span><h2>美国关键经济数据日历</h2><span className="badge-cn">15 项</span>
+                {/* 【本期修正·12-09 B机】项数从数据读取，避免 16 行数据仍写死「15 项」的口径不一致；可随每期数据自动更新 */}
+                <span className="block-num">⑧</span><h2>美国关键经济数据日历</h2><span className="badge-cn">{D.cal.length} 项</span>
               </div>
-              {/* 【经济日历表格】深色玻璃表头 + 横向滚动容器；sticky 表头实底避免滚动时上一段文字露出（漏字）。
+              {/* 【经济日历表格】浅色玻璃表头 + 横向滚动容器（已取消内部滚动与 sticky，避免滚动漏字）。
                   改视觉只动 report.css 的 table.cal 系列，数据与列结构不动。 */}
               <div className="card table-scroll cal-scroll">
                 <table className="cal">
