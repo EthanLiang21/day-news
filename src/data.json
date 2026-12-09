@@ -1,48 +1,48 @@
 {
  "special": {
   "tag": "SPECIAL · 热点特辑",
-  "title": "今日四大焦点特辑",
-  "intro": "围绕当日最具牵动力的四个焦点做纵深追踪：国内聚焦 A 股科技主线切换与小米18/鸿蒙密集节点，海外分别聚焦美联储收官决议与拨款大限、日本导弹部署引发的中俄战略安全磋商、加沙停火草案遭否与美伊制裁升级后的网络安全共振。",
+  "title": "今日四大焦点特辑 · 晚间版",
+  "intro": "围绕当日晚间最具牵动力的四个焦点做纵深追踪：A/H 收盘落定与央行净投放、美联储收官决议前的全球观望、机器人产业数据的集中披露、中东霍尔木兹对峙与俄乌换俘进程。均为 A 机早间版之后的晚间新增，不重复早间已写事实。",
   "cats": [
    {
     "key": "cn",
     "label": "国内焦点",
-    "region": "中国 · 珠海",
+    "region": "中国 · 沪深",
     "hue": "#1d4ed8",
-    "headline": "A股科技主线切换，小米18与鸿蒙密集节点集中落地",
-    "lead": "12-08 沪指涨 1.08% 后，12-09 早盘受外围芯片股拖累低开，资金从高位算力切向机器人、量子科技、光刻机低位方向；小米18定档12-10、鸿蒙130不限量开放构成产业催化。",
+    "headline": "A/H 收盘落定：沪指微跌、港股三连阴，科创50 逆势独红",
+    "lead": "12-09 A 股缩量回调，沪指 3635.07（-0.12%）抗跌、创业板 -1.35%；港股恒指 22443.29（-0.49%）连续第三日走弱。两市成交 1.42 万亿缩量 1359 亿，资金在议息前转向低估值与主题方向。",
     "items": [
      {
-      "tag": "资金切换",
-      "title": "A股 12-08 普涨后 12-09 结构切换",
-      "summary": "12-08 沪指 3639.59（+1.08%）、创业板 +1.51%，超 5200 股上涨；12-09 截至 10:40 上证 3618.79（-0.57%）、创业板 2299.20（-1.57%），近 3600 股下跌但光刻机（+2.95%）、机器人执行器（+2.53%）、量子科技领涨。",
-      "impact": "券商定性为结构切换而非趋势逆转：高位算力资金撤出、中小盘 ETF 交投升温；申万宏源“步步为营”、广发“春季躁动”为共识。",
-      "source": "<a href=\"http://gu.qq.com/resources/shy/news/detail-v2/index.html#/?id=nesSN2026120909120298df144f&s=b\" target=\"_blank\" rel=\"noopener\">腾讯证券·一文看市</a>；<a href=\"https://www.163.com/dy/article/LDMTGDKD0519QIKK.html\" target=\"_blank\" rel=\"noopener\">网易·开盘半小时</a>",
-      "time": "12-08 收盘 / 12-09 盘中"
+      "tag": "A股收盘",
+      "title": "沪指微跌 0.12% 报 3635.07，科创50 逆势 +1.09%",
+      "summary": "12-09 A 股三大指数集体收跌：上证 3635.07（-0.12%）、深成 10667.45（-0.94%）、创业板 2304.29（-1.35%）、北证50 -1.20%；唯一收红的科创50 涨 1.09% 报 1381.00。两市成交 14218 亿元、较前日缩量 1359 亿元；1024 只上涨、4463 只下跌。",
+      "impact": "大盘优于小盘、结构分化：光刻机（张江高科涨停）、半导体设备、机器人、量子科技领涨，乳业/零售/粮食领跌。缩量到地量级是资金等待美联储决议的典型特征，机构定性为「底部夯实、结构再平衡」而非趋势逆转。",
+      "source": "<a href=\"https://news.qq.com/rain/a/20261209A0DGRL00\" target=\"_blank\" rel=\"noopener\">腾讯新闻·科创50独红</a>；<a href=\"https://www.jwview.com/jingwei/html/12-09/700019.shtml\" target=\"_blank\" rel=\"noopener\">中新经纬</a>",
+      "time": "12-09 收盘"
      },
      {
-      "tag": "12-10 发布",
-      "title": "小米18 标准版官宣双2亿徕卡影像",
-      "summary": "12-09 小米官宣 18 标准版搭载徕卡 2 亿像素主摄（光影猎人960，国产22nm）+ 2 亿像素潜望长焦（1/1.56″、75mm、F2.6、进光+44.5%），澎湃 OS 4、7250mAh、第六代骁龙8至尊版，定档 12-10 19:00。",
-      "impact": "Pro 影像下放标准版，模糊 Pro 与标准版差异；卢伟冰称内存年内涨 400%、把标准版定义为“标准版 Pro”，定价预期上移至 5499–5699 元（未证实）。",
-      "source": "<a href=\"https://news.qq.com/rain/a/20261209A07DPR00\" target=\"_blank\" rel=\"noopener\">腾讯新闻·小米官宣</a>；<a href=\"https://www.jiemian.com/article/15423739.html\" target=\"_blank\" rel=\"noopener\">界面新闻</a>",
+      "tag": "港股收盘",
+      "title": "恒指跌 0.49% 报 22443.29，南向资金连续两日托底",
+      "summary": "12-09 港股恒指跌 0.49% 报 22443.29 点、恒生科技跌 0.73% 报 3523.02、国企指数跌 0.44%，成交约 1560.7 亿港元、较前日缩量。内房股（华润置地 -8%）、汽车股（理想 -4%）、CXO（药明康德 -6.55%）领跌；南向资金连续第二日净流入约 30–40 亿港元。",
+      "impact": "指数承压但南向持续加仓，叠加恒生科技指数 12-07 扩容（30→50 只）与高盛重新上调港股至「超配」，形成下方支撑；恒科动态 PE 约 12.7 倍处上市以来低位，估值修复空间与海外利率压力并存。",
+      "source": "<a href=\"https://www.nbd.com.cn/articles/2026-12-09/4673473.html\" target=\"_blank\" rel=\"noopener\">每经网·恒生互联网</a>；<a href=\"https://gu.qq.com/resources/shy/news/detail-v2/index.html?t=1#/index?_tentrees_trans=0&id=SN20261209082047975b2115\" target=\"_blank\" rel=\"noopener\">投资日历·南向</a>",
+      "time": "12-09 收盘"
+     },
+     {
+      "tag": "通胀数据",
+      "title": "11 月 CPI 同比 +0.6%、PPI 同比 +5.3%，涨幅双回落",
+      "summary": "国家统计局 12-09 09:30 公布：11 月 CPI 环比由持平转为 -0.2%、同比 +0.6%（前值 0.7%），核心 CPI 同比 +0.8% 持平；PPI 环比由 +0.7% 转为 -0.3%、同比 +5.3%（前值 5.7%）。食品价格同比 -3.7%，黄金饰品由 +4.5% 转为 -8.5%（2022 年 3 月以来首次转降）。",
+      "impact": "CPI/PPI 同步温和回落，PPI-CPI 剪刀差收窄至 4.7%，上游向下游传导仍不畅；通胀温和为货币政策留出空间，与当日央行净投放形成「宽货币+稳物价」组合。",
+      "source": "<a href=\"https://gu.qq.com/resources/shy/news/detail-v2/index.html?t=1#/index?_tentrees_trans=0&id=SN2026120914343698df78a8\" target=\"_blank\" rel=\"noopener\">国家统计局·CPI/PPI 解读</a>",
+      "time": "12-09 09:30"
+     },
+     {
+      "tag": "流动性",
+      "title": "央行 2425 亿隔夜逆回购，净投放 570 亿",
+      "summary": "央行 12-09 以固定利率、数量招标开展 2425 亿元隔夜逆回购、全额满足一级交易商需求；对冲 1855 亿元到期后净投放 570 亿元。隔夜 Shibor 1.2565%（-0.35bp）、7 天 1.276%（-0.4bp）、DR007 1.2745%，资金面维持宽松。",
+      "impact": "在美联储议息与 A 股缩量观望背景下，银行间流动性保持充裕，DR007 低于政策利率附近，显示跨年资金面无忧；为权益市场提供底部流动性支撑。",
+      "source": "<a href=\"https://www.cnstock.com/commonDetail/840287\" target=\"_blank\" rel=\"noopener\">上证报·中国证券网</a>",
       "time": "12-09"
-     },
-     {
-      "tag": "系统更新",
-      "title": "鸿蒙 7.0.0.130 六机型不限量开放",
-      "summary": "12-08 华为官方宣布 Mate XTs、Mate X7、Mate 80、Pura X Max、Pura 90 系列的 HarmonyOS 7.0.0.130 升级不限量开放，新增 AI 快捷栏、2D 转 3D 壁纸、轮班闹钟、弹幕通知；实测另发现蓝牙共享网络与文件管理 iCloud 入口（官方日志未列）。",
-      "impact": "从分批灰度转全量、并打通苹果 iCloud，显示鸿蒙生态从“可用”走向“好用”与跨生态互通；对苹果生态形成双向兼容而非封闭对抗。",
-      "source": "<a href=\"https://news.qq.com/rain/a/20261208A0CAYY00\" target=\"_blank\" rel=\"noopener\">IT之家/腾讯新闻</a>；<a href=\"https://www.163.com/dy/article/LDHSQAJ70511B8LM.html\" target=\"_blank\" rel=\"noopener\">IT之家（iCloud）</a>",
-      "time": "12-07 至 08"
-     },
-     {
-      "tag": "具身智能",
-      "title": "具身基础模型密集开源，真机泛化成主线",
-      "summary": "12-08~09 千寻 Spirit v1.8（500h 优于前代 5000h、Zero-shot 40.4%）、WE-Dream（16B 世界-动作）、TouchWAM（8048h 触觉）相继发布；成都鸿鹄贰号 2.05m 全尺寸双足机器人负载超 50kg 面向工程场景。",
-      "impact": "竞争焦点从“堆数据规模”转向“数据效率+真机泛化”；DeepSeek 参与宇树 IPO 战略配售并招聘具身岗位，模型厂商向物理世界延伸的路径更清晰。",
-      "source": "<a href=\"https://www.gasgoo.com/robot/news/70480485-%E5%8D%83%E5%AF%BB%E6%99%BA%E8%83%BD%E5%BC%80%E6%BA%90%E5%85%B7%E8%BA%AB%E5%9F%BA%E7%A1%80%E6%A8%A1%E5%9E%8Bspirit-v1-8\" target=\"_blank\" rel=\"noopener\">盖世汽车</a>；<a href=\"https://news.qq.com/rain/a/20261207A075CB00\" target=\"_blank\" rel=\"noopener\">腾讯新闻·鸿鹄贰号</a>",
-      "time": "12-07 至 09"
      }
     ]
    },
@@ -51,124 +51,124 @@
     "label": "美国焦点",
     "region": "美国 · 华盛顿",
     "hue": "#b91c1c",
-    "headline": "美联储年内收官决议临近，政府拨款大限与英伟达审计风险叠加",
-    "lead": "FOMC 12-08 启动两日会议、12-10 03:00（北京）公布决议，市场定价加息 25bp 概率约 95%；联邦拨款 12-11 午夜到期，英伟达 10-Q 补交同周截止，三重不确定性压制风险偏好。",
+    "headline": "美联储收官决议前夜：加息 25bp 定价 94.9%，三大期指齐跌",
+    "lead": "北京时间 12-10 03:00 公布年内最后一次利率决议，CME FedWatch 定价加息 25bp 概率 94.9%。美股 12-08 三大指数收涨后，12-09 盘前期指集体走低，科技与存储芯片是压力来源；英伟达 10-Q 补交同日截止。",
     "items": [
      {
-      "tag": "议息倒计时",
-      "title": "FOMC 决议 12-10 03:00，焦点在 2027 点阵图",
-      "summary": "美联储 12-08 启动年内最后一次议息会议，北京时间 12-10 03:00 公布利率决议、03:30 沃什发布会。CME FedWatch 显示加息 25bp 概率约 95%、50bp 约 5%；高盛预计利率目标区间升至 4.00%–4.25%。",
-      "impact": "加息本身已被充分定价，真正波动源是声明措辞、点阵图 2027 终点与股市波动定性；若缺乏前瞻指引，发布会前后可能出现抛压，多头已准备逢低买入。",
-      "source": "<a href=\"https://news.fx678.com/202612090531202461.shtml\" target=\"_blank\" rel=\"noopener\">汇通财经·12-09 财经早餐</a>；<a href=\"https://www.cls.cn/detail/2555518\" target=\"_blank\" rel=\"noopener\">财联社</a>",
-      "time": "12-08 至 09"
+      "tag": "议息前夜",
+      "title": "加息 25bp 概率 94.9%，焦点转向 2027 点阵图",
+      "summary": "美联储 12-08/09 开会，北京时间 12-10 03:00 公布决议、03:30 沃什发布会。CME FedWatch 显示加息 25bp 至 4.00%–4.25% 概率 94.9%、50bp 约 5.1%；路透调查 93 位经济学家 100% 预期加息 25bp。到 2027 年 1 月累计加息 50bp 概率 67%。",
+      "impact": "加息本身已被充分定价，真正波动源是点阵图 2027 终点、声明措辞与是否出现支持 50bp 的反对票。多数策略师认为意外更可能偏「鹰」；11 月非农 -0.6 万与失业率降至 4.0% 的矛盾数据是沃什发布会的核心提问点。",
+      "source": "<a href=\"https://gu.qq.com/resources/shy/news/detail-v2/index.html?t=1#/index?_tentrees_trans=0&id=SN20261209083158975b243e\" target=\"_blank\" rel=\"noopener\">CME FedWatch·财联社</a>；<a href=\"https://gu.qq.com/resources/shy/news/detail-v2/index.html?t=1#/index?_tentrees_trans=0&id=SN20261209155254b6af7b88\" target=\"_blank\" rel=\"noopener\">路透调查</a>",
+      "time": "12-09"
      },
      {
-      "tag": "拨款大限",
-      "title": "联邦拨款 12-11 到期，特朗普威胁停摆即撤军停援",
-      "summary": "美国联邦政府现有拨款 12-11 午夜到期，两院尚未达成一致。特朗普 12-07 称若停摆将从欧洲（含乌克兰与北约）、亚洲、非洲撤军并停止一切对外援助；国防部长赫格塞思已备好暂停援乌、撤出驻欧美军的备忘录草案（未签署）。",
-      "impact": "把拨款危机与军事外交挂钩，意在争取更大施政空间；叠加众议院情报委员会 12-10 听证，政策不确定性外溢至防务与援乌链条。",
-      "source": "<a href=\"https://news.qq.com/rain/a/20261209A04XPB00\" target=\"_blank\" rel=\"noopener\">腾讯新闻·新华社</a>；<a href=\"https://news.cri.cn/20261208/a37534ec-c744-4bbe-8ad9-1ad60250c41f.html\" target=\"_blank\" rel=\"noopener\">国际在线</a>",
-      "time": "12-07 至 08"
+      "tag": "美股盘前",
+      "title": "三大期指齐跌，纳指期货 -1.08% 领跌",
+      "summary": "截至北京时间 12-09 18 时许，纳指100 期货跌 1.08%、标普500 期货跌 0.6%、道指期货跌 0.45%。大型科技股盘前普跌：特斯拉 -2%、微软 -1%~-2%、英伟达 -0.66%（五连跌）、苹果 -0.32%；存储芯片最弱（闪迪 -5%、美光/AMD/英特尔 -2%+），中概股逆势走高。",
+      "impact": "与 12-08 收盘科技领涨形成方向反转，显示决议前风险偏好回落；利率与 AI 信贷利差是压力源。美东 22:30 开盘前均为盘前快照，不虚构 12-09 当日收盘。",
+      "source": "<a href=\"https://caifuhao.eastmoney.com/news/20261209201623497774030\" target=\"_blank\" rel=\"noopener\">东方财富·盘前速递</a>；<a href=\"https://www.21jingji.com/article/20261209/herald/d1a066197803660b48213d589b6260f5.html\" target=\"_blank\" rel=\"noopener\">21财经</a>",
+      "time": "12-09 18:00 前后"
      },
      {
       "tag": "治理风险",
-      "title": "英伟达 10-Q 补交 12-09 截止，审计传闻扰动",
-      "summary": "英伟达上周五延迟披露 10-Q 并称内控存在重大缺陷但财报无误报，监管要求 5 个自然日内补交、美东 12-09（周三）为截止日。12-08 收跌 0.77% 为连续第五日下跌、累计近 17%；市场传普华永道考虑辞任审计机构（未证实）。",
-      "impact": "定价焦点从算力需求转向审计与披露安排，PE(TTM) 已压到约 14 倍；黄仁勋 12-10 出席众议院情报委员会闭门听证，构成第二个风险窗口。",
-      "source": "<a href=\"https://www.cnstock.com/commonDetail/840269\" target=\"_blank\" rel=\"noopener\">中国证券网</a>；<a href=\"https://stock.eastmoney.com/a/202612093950678118.html\" target=\"_blank\" rel=\"noopener\">东方财富·早报</a>",
+      "title": "英伟达 10-Q 补交今日截止，五连跌累计近 17%",
+      "summary": "英伟达 20 年来首次推迟提交 10-Q（内控存在重大缺陷但称财报无误报），美东 12-09（周三）为补交截止日；市场传普华永道考虑辞任审计机构（未证实）。12-08 收跌 0.77% 为连续第五日下跌、近 5 日 -16.98%、距 10 月高点回撤逾 45%，PE(TTM) 压至约 14 倍。",
+      "impact": "定价焦点从算力需求转向审计与披露安排；黄仁勋 12-10 出席众议院情报委员会闭门听证构成第二个风险窗口，与议息、CPI 形成三重事件叠加。",
+      "source": "<a href=\"https://news.qq.com/rain/a/20261209A05ZJS00\" target=\"_blank\" rel=\"noopener\">腾讯新闻·网安板块</a>；<a href=\"https://stock.eastmoney.com/a/202612093950678118.html\" target=\"_blank\" rel=\"noopener\">东方财富·早报</a>",
       "time": "12-08 至 09"
      },
      {
-      "tag": "数据前瞻",
-      "title": "11 月 CPI 12-10 21:30 公布，通胀路径仍是关键",
-      "summary": "美国 11 月 CPI 定于 12-10 21:30（北京）发布。市场预期整体环比 -0.1%、核心同比约 2.9%，但政府停摆压缩采集窗口，同比基数与季调存较大不确定性（另有 3.7%/2.7% 口径分歧）。",
-      "impact": "若 CPI 如预期回落，将压缩 2027 年后续加息定价空间；反之通胀黏性叠加核心 PCE 3.3%，将强化“更高更久”的鹰派叙事。以 BLS 官方发布为准。",
-      "source": "<a href=\"https://cleartape.ai/markets/economic-calendar-zh\" target=\"_blank\" rel=\"noopener\">Clear Tape 经济日历</a>；<a href=\"https://helious.io/calendar/2026-12\" target=\"_blank\" rel=\"noopener\">Helious Calendar</a>",
-      "time": "12-10 待公布"
+      "tag": "跨资产",
+      "title": "10Y 美债盘中跌破 5%，VIX 仍高悬 23 附近",
+      "summary": "12-08 美债收益率全线转涨（10Y +3.22bp 报 5.024%、2Y 4.830%、30Y 5.387%），但 12-09 决议前 10Y 回落 0.86% 至 4.979%、重新跌破 5% 心理关口。VIX 12-07 收 23.26（+7.34%），在季节性淡月仍守 20 上方；投资级 CDS 升至 60.379、CCC 利差约 1135bp。",
+      "impact": "信用市场未跟上股市反弹，是 VIX 居高不下的真实原因——AI 资本开支叙事的融资端风险。收益率跌破 5% 只是技术性缓和而非趋势反转，量能不足 20 日均值一半。",
+      "source": "<a href=\"https://www.fxstreet.com/analysis/fed-decision-day-showdown-bitcoin-holds-above-48-100-and-gold-reclaims-3-802-202612091011\" target=\"_blank\" rel=\"noopener\">FXStreet</a>；<a href=\"https://gu.qq.com/resources/shy/news/detail-v2/index.html?t=1#/index?_tentrees_trans=0&id=SN20261208085800a4cb5986\" target=\"_blank\" rel=\"noopener\">VIX/信用利差</a>",
+      "time": "12-08 收盘 / 12-09 盘中"
      }
     ]
    },
    {
     "key": "apac",
     "label": "亚太焦点",
-    "region": "日本 · 东京",
+    "region": "亚太 · 产业",
     "hue": "#7c3aed",
-    "headline": "日本导弹部署引发俄方抗议，中日俄战略安全磋商牵动地区稳定",
-    "lead": "日本计划年底前在北海道上富良野部署高超音速导弹，俄方 12-08 提出强烈抗议并警告反制；同日中俄第二十一轮战略安全磋商在北京举行，日韩芯片股则因“存储见顶”担忧齐跌。",
+    "headline": "人形机器人出货数据落地，亚太芯片股在存储见顶担忧中分化",
+    "lead": "Counterpoint 12-09 披露 Q3 全球人形机器人出货超 1.6 万台、前三季度超 3.8 万台，智元/宇树/优必选列前三；同日银河通用发布具身大模型体系 AstraBrain。亚太芯片股则受存储见顶预期压制。",
     "items": [
      {
-      "tag": "俄日摩擦",
-      "title": "俄强烈抗议日本北海道部署高超音速导弹",
-      "summary": "俄外交部 12-08 通报，日本计划年底前在北海道上富良野驻屯地长期部署“25式高速滑翔弹”（12-03 已运抵、计划 11 日部署），该地距俄方控制的库纳希尔岛（日称国后岛）约 200 公里；俄 12-07 已提出强烈抗议，称若实施将采取补偿性反制。",
-      "impact": "东北亚安全博弈从外交表态转向实际部署，俄日领土争议叠加导弹射程，地区稳定风险上升；日本 2027 财年防卫预算有望破 10 万亿日元并讨论调整“无核三原则”。",
-      "source": "<a href=\"https://news.yunnan.cn/system/2026/12/09/034213160.shtml\" target=\"_blank\" rel=\"noopener\">新华网/云南网</a>；<a href=\"https://sputniknews.cn/20261208/1074539289.html\" target=\"_blank\" rel=\"noopener\">卫星社</a>",
-      "time": "12-08"
+      "tag": "出货数据",
+      "title": "Q3 全球人形机器人出货超 1.6 万台，智元 28.8% 居首",
+      "summary": "Counterpoint 12-09 数据：2026 Q3 全球人形机器人出货超 1.6 万台、前三季度累计超 3.8 万台。份额：智元 28.8% > 宇树 26.1% > 优必选 19.8% > 加速进化 5.3% > 银河通用 5.0%，前五合计约 85%。增量主要来自乐园/门店/公共场所的服务导览场景。",
+      "impact": "商业化先落在服务与零售场景，制造与仓储物流仍在验证期；Counterpoint 判断 2027 上半年物流、消费电子、汽车供应链部署增长更明显。智元年底长隆部署约 1000 台，优必选 2026 出货指引上调至 5000 台。",
+      "source": "<a href=\"https://news.qq.com/rain/a/20261209A08SRW00\" target=\"_blank\" rel=\"noopener\">腾讯新闻·Counterpoint</a>；<a href=\"https://news.qq.com/rain/a/20261209A08W4L00\" target=\"_blank\" rel=\"noopener\">快科技·TOP5</a>",
+      "time": "12-09"
      },
      {
-      "tag": "中俄磋商",
-      "title": "中俄第二十一轮战略安全磋商在北京举行",
-      "summary": "12-08 王毅与俄联邦安全会议秘书绍伊古共同主持磋商，双方表示要“坚决制止日本再武装图谋，决不允许军国主义死灰复燃”。绍伊古称讨论了日本可能部署核武器、核潜艇支出列入预算等威胁；同日举行中俄蒙安全事务高级代表会晤。",
-      "impact": "在美方施压与日本扩军背景下，中俄战略协作就地区安全议题进一步对齐；对维护东北亚战略平衡具有信号意义，后续关注联合声明与落实举措。",
-      "source": "<a href=\"https://sputniknews.cn/20261209/1074542757.html\" target=\"_blank\" rel=\"noopener\">俄罗斯卫星通讯社</a>；<a href=\"https://m.thepaper.cn/expressNews\" target=\"_blank\" rel=\"noopener\">澎湃新闻</a>",
-      "time": "12-08"
+      "tag": "具身模型",
+      "title": "银河通用发布 AstraBrain 与新一代全尺寸人形机器人",
+      "summary": "12-09 中关村全球生态大会上，银河通用发布具身大模型体系 AstraBrain（大脑—小脑—神经控制端到端），含世界动作模型 WAM 0.5、跨本体真机强化学习算法 URA（舞蹈调试周期从数周缩至 10 分钟内）、灵巧操作 RoboPSer（转笔）；同期揭晓新一代全尺寸人形机器人，未公布命名/参数/量产时间。",
+      "impact": "技术重心是「用更少数据换泛化」+ 世界模型；与千寻 Spirit v1.8（500h 优于前代 5000h）、WE-Dream（16B/1 万小时）形成同向信号，具身竞争从堆数据规模转向数据效率与真机泛化。",
+      "source": "<a href=\"https://www.sohu.com/a/1112559640_122135404\" target=\"_blank\" rel=\"noopener\">凤凰网科技·搜狐</a>；<a href=\"https://robohot.news/daily\" target=\"_blank\" rel=\"noopener\">机器人日报</a>",
+      "time": "12-09"
      },
      {
-      "tag": "芯片震荡",
-      "title": "“存储见顶”担忧发酵，日韩芯片股齐跌",
-      "summary": "12-09 投行下调美光、三星、SK海力士目标价，隔夜费城半导体指数收跌 0.65%，日韩芯片股今晨齐跌；A股成长指数随之低开，存储芯片股高开低走。SK海力士美股逆势涨超 2%，闪迪、美光跌逾 1%。",
-      "impact": "存储涨价周期见顶的预期从美股传导至亚太产业链，压制科技情绪；但国产 GPU 新品临近、三星拟涨价光掩模，光刻机与半导体设备逆势走强，呈结构分化。",
-      "source": "<a href=\"https://news.youth.cn/gj/202612/t20261209_17005776.htm\" target=\"_blank\" rel=\"noopener\">中国青年网</a>；<a href=\"https://www.jwview.com/jingwei/html/12-09/699963.shtml\" target=\"_blank\" rel=\"noopener\">中新经纬</a>",
-      "time": "12-08 收盘 / 12-09 盘中"
+      "tag": "产业资本",
+      "title": "DeepSeek 三度落子具身，浙江人形机器人增资至 3.6 亿",
+      "summary": "DeepSeek 三个月内三次布局具身：8 月约 1.41 亿元参与宇树 IPO 战略配售、10 月联合投资「通用具身大脑」理格万物、12 月初成为上海温宇瓦力新增股东，并放出多模态理解/Agent 数据策略岗位。同日浙江人形机器人股份有限公司注册资本由约 6798 万增至 3.6 亿元（+430%）。",
+      "impact": "基座模型公司正从「卖 Token」转向「抢物理场景数据」；具身算力与数据需求将向基础设施侧传导，产业资本加速卡位灵巧手、精密传动、柔性触觉感知等瓶颈环节。",
+      "source": "<a href=\"https://news.qq.com/rain/a/20261209A06ST500\" target=\"_blank\" rel=\"noopener\">腾讯新闻·DeepSeek</a>；<a href=\"https://gu.qq.com/resources/shy/news/detail-v2/index.html?t=1#/index?_tentrees_trans=0&id=SN20261209121726a4cd26ec\" target=\"_blank\" rel=\"noopener\">21财经·工商变更</a>",
+      "time": "12-09"
      },
      {
-      "tag": "市场表现",
-      "title": "日韩股市 12-08 收涨，日经站上 60000 点",
-      "summary": "12-08 日经225 指数涨 0.65% 报 60012.33 点，韩国 KOSPI 涨 2.00% 报 5328.41 点；同日欧股全线下跌（德 DAX -0.16%、法 CAC40 -0.43%、英富时100 -0.23%）。",
-      "impact": "亚太与欧美走势分化，反映资金在美联储决议前区域再配置；但 12-09 日韩芯片股回调显示上涨基础仍需产业景气验证。",
-      "source": "<a href=\"https://www.ifnews.com/article/2026/12/09/892798.html\" target=\"_blank\" rel=\"noopener\">国际金融报</a>",
-      "time": "12-08 收盘"
+      "tag": "芯片分化",
+      "title": "存储见顶担忧发酵，日韩芯片股走弱、A股光刻机逆势",
+      "summary": "12-09 投行下调美光/三星/SK 海力士目标价，隔夜费半收跌 0.65%，日韩芯片股走弱；A 股存储芯片高开低走，但光刻机（张江高科涨停）、半导体设备逆势拉升。三星拟 145 亿美元收购数据中心冷却公司摩丁制造，为史上最大收购；海光信息计划本月发布深算四号 GPU（未正式发布）。",
+      "impact": "存储涨价周期见顶预期从美股传导至亚太产业链，压制科技情绪；国产替代与设备资本开支上修（台积电 2026 资本开支上修至 600–640 亿美元）支撑光刻机与设备方向，呈结构分化。",
+      "source": "<a href=\"https://news.qq.com/rain/a/20261209A0DGRL00\" target=\"_blank\" rel=\"noopener\">腾讯新闻·科创50</a>；<a href=\"https://www.nbd.com.cn/articles/2026-12-09/4673834.html\" target=\"_blank\" rel=\"noopener\">每经网·盘前</a>",
+      "time": "12-09"
      }
     ]
    },
    {
     "key": "world",
     "label": "世界焦点",
-    "region": "中东 · 全球",
+    "region": "中东 · 东欧",
     "hue": "#0f766e",
-    "headline": "加沙停火草案遭美否决，美伊制裁升级与网络安全政策共振",
-    "lead": "安理会 12-08 以 13 票赞成、美国反对否决加沙人道停火草案，加沙洪灾加剧人道危机；美对伊朗石油网络新一轮制裁、霍尔木兹油轮触雷推高地缘溢价；Anthropic 密码禁令点燃网安板块。",
+    "headline": "霍尔木兹对峙升级叠加俄乌换俘进程，地缘风险多线交织",
+    "lead": "伊朗宣布 12-09 全国放假节能、军方进入全面战备，霍尔木兹三艘油轮触雷起火；俄美讨论圣诞前完成大规模换俘，但谈判轨道仍停滞。三条主线都卡在「先做什么」的程序分歧上。",
     "items": [
      {
-      "tag": "安理会",
-      "title": "美国否决加沙人道停火草案，遭多方批评",
-      "summary": "联合国安理会 12-08 表决阿联酋提交的加沙人道停火草案，15 国中 13 票赞成、英国弃权、美国反对，因常任理事国否决未通过。美方称停火将使加沙落入哈马斯控制；阿联酋、巴勒斯坦、俄罗斯、哈马斯均强烈批评。",
-      "impact": "古特雷斯警告加沙陷入“人道主义梦魇”、处于临界点；美国年内第三次阻挠加沙停火，安理会人道斡旋机制再度受阻。",
-      "source": "<a href=\"https://export.shobserver.com/toutiao/html/690707.html\" target=\"_blank\" rel=\"noopener\">新华社/上观新闻</a>",
-      "time": "12-08"
+      "tag": "中东",
+      "title": "伊朗宣布全国放假一天节能，通胀超 90% 货币创新低",
+      "summary": "因美国海上封锁与制裁加剧天然气、药品短缺，伊朗政府宣布 12-09 为全国公共假日：政府机构停摆、学校线上授课、体育场馆关闭三天。伊朗通胀率已超 90%、本币汇率创历史新低；总统呼吁民众减少 20% 能耗以每日节省约 180 万桶石油当量。",
+      "impact": "制裁与封锁已从宏观层面外溢到民生与能源供应；德黑兰与华盛顿围绕霍尔木兹持续对峙，能源价格的地缘溢价短期难以消退，为油价提供托底。",
+      "source": "<a href=\"https://finance.sina.com.cn/stock/usstock/c/2026-12-09/doc-inkcpxyz6256539.shtml\" target=\"_blank\" rel=\"noopener\">新浪财经·环球市场播报</a>",
+      "time": "12-09 19:50"
      },
      {
-      "tag": "人道危机",
-      "title": "洪灾毁坏加沙逾10万顶帐篷，22万人受灾",
-      "summary": "联合国人道协调厅 12-08 警告，冬季暴雨与强风毁坏加沙逾 10.36 万顶帐篷、1000 多处安置点受灾、超 22 万人受影响；加沙约七成人口（140万）栖身 25 万顶帐篷，“黄线”以西可居区已从 47% 压缩至 35%。",
-      "impact": "资金不足与以方限制使救援物资只能部分满足需求，越冬考验公共秩序；重建前提（哈马斯解除武装、以军撤出）仍无共识。",
-      "source": "<a href=\"https://news.yunnan.cn/system/2026/12/08/034212295.shtml\" target=\"_blank\" rel=\"noopener\">新华网</a>；<a href=\"https://news.qq.com/rain/a/20261209A0303N00\" target=\"_blank\" rel=\"noopener\">央视网</a>",
-      "time": "12-08"
+      "tag": "海峡对峙",
+      "title": "霍尔木兹三艘油轮触雷起火，卡塔尔 LNG 船遭袭",
+      "summary": "伊朗革命卫队称 12-08 晚两艘油轮在霍尔木兹海峡以东触雷爆炸起火，当时在美军战机掩护下试图走「未经授权的南部航线」；金十另记三艘油轮触雷、一艘卡塔尔 LNG 船遭袭起火，富查伊拉石油转运受扰风险上升。伊朗原子能组织主席称「核活动从未停止」。",
+      "impact": "美军护航与伊朗管控形成直接对峙，航运保险与运费维持高位；油价在地缘托底与供应过剩预期之间震荡，WTI 约 82 美元、布伦特约 91 美元。",
+      "source": "<a href=\"https://news.qq.com/rain/a/20261209A04VP000\" target=\"_blank\" rel=\"noopener\">腾讯新闻·美以伊局势</a>；<a href=\"https://flash.jin10.com/detail/20261209060741067800\" target=\"_blank\" rel=\"noopener\">金十·中东跟踪</a>",
+      "time": "12-08 晚至 09"
      },
      {
-      "tag": "美伊制裁",
-      "title": "美对伊朗石油网络新制裁，油轮触雷推高油价",
-      "summary": "美财政部 OFAC 12-08 对协助伊朗运输石油的全球网络实施新一轮制裁，财长贝森特称“到12月底伊朗将失去全部石油收入”；伊朗革命卫队称三艘“违规”油轮在霍尔木兹海峡东部触雷起火，其中两艘在美军战机掩护下走未授权航线。",
-      "impact": "地缘溢价修复，WTI 12-08 收 82.29 美元（+0.86%）、布伦特 90.75（+0.96%）；CNN 披露美军被曝重估“战胜”伊朗标准，显示战略困境。",
-      "source": "<a href=\"https://www.cls.cn/subject/10986\" target=\"_blank\" rel=\"noopener\">财联社·中东冲突</a>；<a href=\"https://finance.sina.com.cn/jjxw/2026-12-09/doc-inkcnsey2454893.shtml\" target=\"_blank\" rel=\"noopener\">新浪财经·新华社</a>",
-      "time": "12-08 至 09"
+      "tag": "俄乌",
+      "title": "俄美讨论圣诞前完成换俘，谈判轨道仍停滞",
+      "summary": "美特使库什纳 12-08 称与威特科夫同俄总统助理乌沙科夫通话，讨论完成俄乌大规模换俘的准备，希望圣诞节前完成；俄副外长里亚布科夫 12-09 称欧洲正「非常用力地破门」挤进谈判，阿布扎比下一轮何时举行「完全没有定论」，目前仅落实战俘人道交换。",
+      "impact": "换俘是当下唯一在动的实质议题，停火仍卡在「先停火还是先撤军」；俄方拒绝立即停火、泽连斯基愿沿接触线停火。美援乌面临 12-11 拨款到期断供风险，成为新的变量。",
+      "source": "<a href=\"https://www.sohu.com/a/1112416376_114911\" target=\"_blank\" rel=\"noopener\">参考消息·俄新社</a>；<a href=\"https://ysxw.cctv.cn/article.html?toc_style_id=feeds_default&item_id=9637974767565922109&channelId=1119\" target=\"_blank\" rel=\"noopener\">央视新闻</a>",
+      "time": "12-08/09"
      },
      {
-      "tag": "网络安全",
-      "title": "Anthropic 密码禁令点燃网络安全板块",
-      "summary": "Anthropic 12-08 更新使用政策，禁止用户用 Claude 开发或改进密码破解方法、求解主流加密技术的核心数学问题，护栏已上线 Opus 5.5/Fable 5.2/Mythos 5.2，官方称影响不到 0.006% 会话。美股网安板块大涨：CIBR +4.55%、飞塔 +9.6%、Okta +7.06%。",
-      "impact": "后量子密码迁移窗口大幅前置，A股量子通信、VPN 概念 12-09 集中走强（长虹美菱 4 连板）；政策强调不封堵正常安全研究与加密加固用途。",
-      "source": "<a href=\"https://news.qq.com/rain/a/20261209A07A6800\" target=\"_blank\" rel=\"noopener\">腾讯新闻·TechWeb</a>；<a href=\"https://www.cnstock.com/commonDetail/840269\" target=\"_blank\" rel=\"noopener\">中国证券网</a>",
-      "time": "12-08 至 09"
+      "tag": "制裁",
+      "title": "美 OFAC 制裁涉伊运输网络，贝森特称「清算时刻」",
+      "summary": "美财政部 OFAC 12-08 制裁一个涉伊「非法运输协助网络」（含个人、实体、船只），称其运输价值数亿美元伊朗石油；财长贝森特称「未来 100 天是对伊朗制裁的清算时刻」「确保它一滴石油都卖不出去」，预计到明年 3 月的一年内伊朗经济萎缩约 25%。伊外长则称核武器禁令「已不复存在」。",
+      "impact": "制裁从金融与航运两端加码，伊朗强硬回应形成螺旋升级；叠加以色列组阁（埃森科特最快 12-10 就任）与美方拒绝对伊动武表态，中东风险呈「高压对峙但暂未开战」格局。",
+      "source": "<a href=\"https://news.qq.com/rain/a/20261209A04VP000\" target=\"_blank\" rel=\"noopener\">腾讯新闻·新华社</a>；<a href=\"https://m.thepaper.cn/newsDetail_forward_34657308\" target=\"_blank\" rel=\"noopener\">澎湃新闻</a>",
+      "time": "12-08/09"
      }
     ]
    }
@@ -178,559 +178,574 @@
   "ai": [
    {
     "idx": "01",
-    "title": "GitHub Copilot Fusion 正式全量开放，编码智能体指数登顶且成本仅约 1/3",
-    "tag": "进展",
-    "summary": "相对 12-08 新进展：GitHub 宣布 Copilot Fusion 从 Project HydraFusion 研究预览转为面向所有 Copilot 套餐正式可用，可选 Standard/High/Max 三档力度，由系统逐轮决定用哪些模型、如何协作与推理强度，长任务超 150 种方案。Artificial Analysis 编码智能体指数 17 个智能体中以 60 分居首，Terminal-Bench 4.1 解决率 71.2%（领先前沿模型 5.4 个百分点），单任务成本 4.13 美元约为 Claude Code+Opus 5.5(max) 的三分之一；即日起至 12-31 相关模型享 30% 折扣。12-08 已推\"登顶\"结论，本期补齐全量开放、定价与折扣细节。",
-    "why": "编码智能体竞争从\"比单模型能力\"转向\"比调度与成本\"：按轮次编排模型、把简单步骤交给高效模型，直接改写单位任务成本结构；折扣窗口是短期获客信号。",
-    "impact": "短期利好多模型编排与推理降本工具链，压低企业 Agent 单位成本；中期观察 Artificial Analysis 排名可持续性、30% 折扣到期后续价与对手跟进；长期若\"调度>单模型\"成立，编码 Agent 的护城河从模型转向工作流与缓存优化。",
-    "source": "<a href=\"https://news.qq.com/rain/a/20261208A0832W00\" target=\"_blank\" rel=\"noopener\">腾讯新闻·IT时代网</a> · 12-08；<a href=\"https://www.starhot.space/zh/daily\" target=\"_blank\" rel=\"noopener\">StarHOT AI日报</a> · 12-08"
+    "tag": "AI coding",
+    "title": "亚马逊云科技在 re:Invent 推出 Shared Kiro Crew",
+    "summary": "相对 12-08 新增：AWS 在 re:Invent 2026（北京 12-09）发布 Shared Kiro Crew，把面向个人的 Kiro Crew 升级为可共享、可自学习的团队空间——一名开发者对 Agent 的纠正自动沉淀为全团队可复用的 skill；代码审查、依赖更新、告警调查可托管给共享 Crew，成员离线也能推进。每个 Crew 以独立身份与预算运行。Kiro 月活用户同比增长近 9 倍，客户含达美航空、爱立信、日产、西门子。",
+    "why": "AI 编程正从「个人提效」转向「团队级 Agent 基础设施」，解决多人多 Agent 的协调成本；治理（身份/预算/变更溯源）成为新竞争维度。",
+    "impact": "个人 Agent 的提效难转化为团队交付的问题被正面处理，企业采购将更看重可治理性；对 Cursor/Claude Code 等同类工具形成压力。",
+    "source": "<a href=\"https://www.21ic.com/a/1018389.html\" target=\"_blank\" rel=\"noopener\">21IC·AWS re:Invent</a> · 12-09"
    },
    {
     "idx": "02",
-    "title": "Meta 发布 Muse Ember 1.1：编码与 Agent 能力升级，单位成本减半",
-    "tag": "新",
-    "summary": "12-08 Meta 发布最小模型 Muse Ember 1.1，主打编码与 AI Agent 能力提升，单位任务成本较 Ember 1.0 约减半；12-15 前经 Muse Code 与 Meta Model API 免费，此后定价 0.07 美元/百万输入 token、0.35 美元/百万输出 token（较前版降 30%），并取消长上下文加价。可与大模型 Muse Wonder 配合\"大模型规划、Ember 执行读文件/跑测试/定点修复\"。",
-    "why": "轻量模型承担高频重复工具调用，是 Agent 降本的关键一环；降价叠加免费期，直接冲击中小模型 API 的价格带。",
-    "impact": "短期利好 Meta 开发者生态与 Muse Code 终端编码 Agent 渗透；中期观察 12-15 转正价后留存、与大模型协同的真实任务完成率；长期推动\"大模型规划+小模型执行\"成为 Agent 标准架构。",
-    "source": "<a href=\"https://9to5mac.com/2026/12/08/muse-ember-1-1-improves-coding-and-ai-agents-free-through-december-15/\" target=\"_blank\" rel=\"noopener\">9to5Mac</a> · 12-08"
+    "tag": "AI coding",
+    "title": "Meta 发布 Muse Ember 1.1，单任务成本约减半",
+    "summary": "12-09 Meta 发布轻量智能体模型 Muse Ember 1.1：Artificial Analysis 智能指数 v5.0.2 最高推理档 40.8 分（1.0 为 36.1），每任务成本 0.077 美元（1.0 为 0.116）；Terminal-Bench 4.1 编程评测 54.0（1.0 为 41.9）。缓存输入降价 50%、输入输出降价 30%、取消长上下文溢价，256K 上下文每 token 成本与 1.0 版 48K 相当。12-15 前免费，之后每百万输入 0.07/输出 0.35 美元。",
+    "why": "竞争焦点由「分数」转向「每任务美元」；适合作为子智能体承担海量编程子任务，是降本路线的标志性产品。",
+    "impact": "编程 Agent 的价格曲线快速下探，将加速企业级大规模并行调用；对按量计费的同类模型形成定价压力。",
+    "source": "<a href=\"https://news.qq.com/rain/a/20261209A05Z4P00\" target=\"_blank\" rel=\"noopener\">腾讯新闻·IT时代网</a> · 12-09"
    },
    {
     "idx": "03",
-    "title": "阿里发布 HappyWan 视频模型：单次直出 45 秒，0.3 元/秒",
-    "tag": "新",
-    "summary": "12-08 阿里发布新一代视频生成模型 HappyWan，单次可直出最长 45 秒视频，最多支持 70 组图/视频/音频多模态参考，覆盖数十种语言与方言，支持按时间戳精确修改指定片段；API 最低 0.3 元/秒、单段成本最低 13.5 元。官方称在生成时长、全能参考、画面质感、多语言适配与精准编辑全面升级。",
-    "why": "视频生成竞争点从\"能生成\"转向\"能编辑、能规模化生产\"，45 秒直出与时间戳编辑直接对准广告、影视预演、电商连续镜头场景。",
-    "impact": "短期利好长视频与多镜头一致性商用落地；中期需第三方实测长程一致性与高动态物理交互，验证能否稳定替代分镜剪辑；长期或压低内容生产门槛，但对稳定性质疑仍在。",
-    "source": "<a href=\"https://news.qq.com/rain/a/20261208A0C1UT00\" target=\"_blank\" rel=\"noopener\">腾讯新闻·AI日报</a> · 12-08"
+    "tag": "AI coding",
+    "title": "Sakana AI 开源 AutoSim：编程智能体写出可读物理仿真程序",
+    "summary": "北京时间 12-09 13:10，Sakana AI 开源 AutoSim——让 Claude Code、Codex CLI、Gemini CLI、Cursor CLI 等编程智能体从数据写出可读、可改的物理仿真程序。方法为「程序化回归」：同时搜索方程、边界条件、离散方式与参数拟合，在本地 SQLite 维护候选程序树。论文 arXiv:2612.11280 称在 20 个物理数据集中有 9 个按最终步中位误差为最优；Apache 2.0，npm 包 0.1.0 当日发布。",
+    "why": "编程 Agent 首次进入科学建模领域，产出可阅读、运行、修改的源代码，而非黑箱代理模型。",
+    "impact": "标志「Agent 作为通用研究工具」的落地；注意其运行时默认关闭审批提示，Linux 用 bubblewrap 隔离、macOS 防护较弱。",
+    "source": "<a href=\"https://agipulse.org/e/1173\" target=\"_blank\" rel=\"noopener\">AGI Pulse·AutoSim</a> · 12-09"
    },
    {
     "idx": "04",
-    "title": "Kimi Code 桌面版上线内置浏览器：Agent 网页操作从黑盒转为可视化协同",
-    "tag": "新",
-    "summary": "12-08 Kimi Code 桌面版上线内置浏览器，可实时\"围观\" Agent 的网页操作并随时接管、圈选网页一键修改、查看元素 Selector 详情，把 Agent 网页操作从黑盒变为可视、可标注、可接管的协同过程。",
-    "why": "AI 编程助手向\"透明化工作台\"演进，解决 Agent 操作不可观测、反馈低效的痛点，提升调试与可控性。",
-    "impact": "短期利好可视化 Agent 交互与浏览器自动化工具；中期观察多步网页任务的接管频率与成功率；长期若协同范式成熟，将改变人与 Agent 的信任与分工方式。",
-    "source": "<a href=\"https://news.qq.com/rain/a/20261208A0C1UT00\" target=\"_blank\" rel=\"noopener\">腾讯新闻·AI日报</a> · 12-08"
+    "tag": "工具链",
+    "title": "AI 编程工具链集中更新：OpenCode v2.5.0 等密集发布",
+    "summary": "12-09 一天内多款编程工具发布：OpenCode v2.5.0（远程 MCP 服务器跨目录共享单一连接、Home 搜索跨服务器按标题检索、Copilot Auto 新增 Efficiency/Balance/Intelligence 三档）；OpenAI Codex CLI rust-v0.175.0、Antigravity CLI v1.5.27、Factory Droid v1.30.0 同日发布；国内智码 AICoder v6.7.1 新增手机端远程审批与记忆中枢。Gemini CLI v0.73.0、Claude Code v2.1.340 于 12-08 发布。",
+    "why": "MCP 连接池与跨目录复用直击多开目录时累积上百连接的工程痛点，是团队化的基础设施改进。",
+    "impact": "工具迭代节奏加快，企业选型更看重治理与成本；plugin.use 策略收紧需为 Git/URL 插件配置精确 allow 规则。",
+    "source": "<a href=\"https://www.havoptic.com/r/opencode-2.5.0\" target=\"_blank\" rel=\"noopener\">Havoptic·OpenCode 2.5.0</a> · 12-09"
    },
    {
     "idx": "05",
-    "title": "字节整合 AI 开发入口：扣子更名 TRAE 轻量版并入 TRAE 生态",
-    "tag": "新",
-    "summary": "12-08 字节将扣子升级为 TRAE 轻量版，官网与编程入口域名变更，旧域名跳转至 2027-01；API 与已部署服务不变，可绑定 TRAE 账号、积分合并、会员权益互通，打通\"轻量搭建→专业编程\"链路。",
-    "why": "不只是品牌更名，更是开发工具与账号体系整合，降低用户从轻量搭建迁移到专业编程的切换成本。",
-    "impact": "短期利好 TRAE 生态用户留存与积分互通；中期观察旧域名过渡期访问体验与活跃度；长期反映大厂 AI 开发入口从多品牌分散走向统一平台。",
-    "source": "<a href=\"https://news.qq.com/rain/a/20261208A0C1UT00\" target=\"_blank\" rel=\"noopener\">腾讯新闻·AI日报</a> · 12-08"
+    "tag": "行业议题",
+    "title": "Anthropic 与伯克利提「Harness 税」：Agent 外壳选型本身即成本",
+    "summary": "12-09 Anthropic 指出生成式 Harness 过度设计会限制 Claude 能力，推出审计 Skill 并总结九类 harness 反模式；伯克利研究者发布 HarnessTax 论文，测试 4 款编程 Agent 的成本差异，说明 Agent 外壳选型本身即带来显著成本差。另有报道称 Amazon Kiro 在 NVIDIA Vera Rubin NVL72 上报告 10 倍编程 Agent 吞吐。",
+    "why": "此前优化多集中在模型层，本研究把成本归因到 Agent 外壳（harness），是新的优化维度。",
+    "impact": "企业在部署编程 Agent 时需把外壳设计纳入成本核算；「少即是多」的轻量化 harness 可能成为趋势。",
+    "source": "<a href=\"https://aitop.news/stories/ai-coding-agents\" target=\"_blank\" rel=\"noopener\">AITOP·AI coding agent race</a> · 12-09"
    },
    {
     "idx": "06",
-    "title": "Anthropic 更新使用政策：禁止用 Claude 开发或改进密码破解方法",
-    "tag": "新",
-    "summary": "12-08（美东）Anthropic 更新 Claude 使用政策并升级网络安全防护，明确禁止用户用 Claude 开发全新或优化已有的密码破解方法、求解主流加密技术的核心数学问题，覆盖现行标准加密、后量子加密与安全通信协议的密码分析研究，对所有客户统一生效（含网络安全验证计划用户）。护栏已部署在 Opus 5.5、Fable 5.2、Mythos 5.2，官方预估影响不到 0.006% 的 Opus 会话。明确不封堵正常加密开发、漏洞排查与合规加固。",
-    "why": "背景是 AI 数学能力加速提升改变密码学攻防力量对比：12-05 Anthropic 与 OpenAI 联合声明披露在测试中发现了现行互联网密码底层数学原理的长期缺陷，NSA 12-02 已敦促加速向后量子密码迁移。",
-    "impact": "短期点燃美股网安板块（CIBR +4.55%、飞塔 +9.6%、Okta +7.06%）并前置 A 股后量子密码迁移窗口；中期需防范密码学/数论基础研究被误拦截；长期标志 AI 安全治理从能力管控延伸到具体学科红线。",
-    "source": "<a href=\"https://news.qq.com/rain/a/20261209A07A6800\" target=\"_blank\" rel=\"noopener\">腾讯新闻·TechWeb</a> · 12-09；<a href=\"https://www.cnstock.com/commonDetail/840269\" target=\"_blank\" rel=\"noopener\">中国证券网</a> · 12-08"
+    "tag": "Agent 互通",
+    "title": "OpenAI、英伟达、微软、Notion 联名推动智能体上下文互通",
+    "summary": "12-09 四家公司发布公开信发起「上下文互操作」倡议：让用户积累的知识、技能与工作成果能在不同 AI 智能体间流转，聚焦共享知识库、复用技能与指令、接续其他智能体工作三类场景，优先采用 MCP、AGENTS.md 等现有标准。Notion 称其平台上智能体产生的数据量上月已超过人类用户；Anthropic 未列入发起方，但其主导的 MCP 被列为基础标准。",
+    "why": "把 MCP 等标准从「工具调用」推进到「智能体协作」，是 Agent 生态的基础设施事件。",
+    "impact": "若形成事实标准，将降低多智能体协作的集成成本；数据留在原平台的设计也降低了厂商抵触。",
+    "source": "<a href=\"https://www.sohu.com/a/1112101828_455313\" target=\"_blank\" rel=\"noopener\">腾讯研究院 AI 速递</a> · 12-09"
    },
    {
     "idx": "07",
-    "title": "Cursor 为 Cloud Agents 增加多人协作与团队服务账号",
-    "tag": "新",
-    "summary": "12-08 Cursor 更新：Cloud Agents 默认改为面向多人协作，可在 Slack、Microsoft Teams、Linear、GitHub、Jira 等共享界面中 @Build 启动，队友能在同一线程补充上下文或引导运行中的智能体。",
-    "why": "把编码 Agent 从单人工具变成团队可参与的协作节点，契合\"Agent 即团队成员\"的工作流趋势。",
-    "impact": "短期利好企业团队采用率与协作场景渗透；中期观察跨工具上下文同步的一致性；长期推动 Agent 成为团队基础设施而非个人插件。",
-    "source": "<a href=\"https://www.starhot.space/zh/daily\" target=\"_blank\" rel=\"noopener\">StarHOT AI日报（引 Cursor Changelog）</a> · 12-08"
+    "tag": "Codex 插件",
+    "title": "OpenAI 为 Codex 推出 Capture 插件，录屏剪辑自动附进代码审查",
+    "summary": "12-09 OpenAI 为 Codex 推出 Capture 插件：用户一句话说明要展示什么，AI 自行操作应用、录屏，并加字幕、局部放大、遮挡隐私信息。实测约 8 分钟交付 29 秒通关演示视频（画质偏差）；插件含 8 个技能与自研录制剪辑工具，能判断改动适合截图还是视频并直接附到 GitHub 提交中。",
+    "why": "把「复现 Bug/演示改动」的录屏流程自动化，直接嵌入代码审查环节。",
+    "impact": "审核者无需本地运行即可看到效果，可能改变前端/交互类 PR 的评审方式。",
+    "source": "<a href=\"https://www.sohu.com/a/1112101828_455313\" target=\"_blank\" rel=\"noopener\">腾讯研究院 AI 速递</a> · 12-09"
    },
    {
     "idx": "08",
-    "title": "编码 CLI 密集迭代：opencode 2.4.6、Hermes Agent 1.0.0、Claude Code 2.1.339 等",
-    "tag": "新",
-    "summary": "12-08 编码工具版本集中更新：opencode 2.4.6、Hermes Agent 1.0.0（Dashboard/sessions 默认走 gateway）、Copilot CLI 1.0.123、Antigravity CLI 1.5.26、Factory Droid 1.29.0、Semantic Kernel Python 1.48.0、MCP TypeScript SDK 2.5.0、OpenHands 1.51.0、vLLM 0.35.0；12-07 有 Claude Code 2.1.339、Gemini CLI 0.72.1、Qwen Code 0.29.6。12-08 已推 Claude Code 2.1.117，本期为更高版本与新批次。",
-    "why": "CLI 工具高频迭代反映 Agent 生态进入\"周更\"节奏，破坏性变更（如 Hermes 的 gateway 默认值）需要使用者及时跟进。",
-    "impact": "短期提示开发者检查breaking changes 与配置迁移；中期观察 MCP SDK 与工具调用标准化进度；长期 CLI 成为 Agent 能力交付的主渠道。",
-    "source": "<a href=\"https://agentvera.dev/en/agent-changelog\" target=\"_blank\" rel=\"noopener\">AgentVera Changelog</a> · 12-08"
+    "tag": "具身智能",
+    "title": "银河通用发布 AstraBrain 具身大模型体系与新全尺寸人形机器人",
+    "summary": "12-09 北京中关村全球生态大会上，银河通用创始人兼 CTO 王鹤发布具身大模型体系「银河星脑 AstraBrain」，把大脑—小脑—神经控制集成到端到端架构；世界动作模型 WAM 0.5 融合人类视频与机器人动作数据训练，跨本体跨场景多任务；跨本体真机强化学习 URA 把复杂舞蹈调试周期从数周缩短到 10 分钟内；灵巧操作 RoboPSer 完成转笔。同期揭晓新一代全尺寸人形机器人，未公布命名/参数/量产时间。",
+    "why": "世界动作模型 + 跨本体自适应真机强化学习是当日具身智能最明确的技术方向。",
+    "impact": "调试周期从数周压缩到 10 分钟，若可复现将显著降低具身模型的落地成本；量产信息缺位仍是主要不确定性。",
+    "source": "<a href=\"https://www.sohu.com/a/1112559640_122135404\" target=\"_blank\" rel=\"noopener\">凤凰网科技</a> · 12-09"
    },
    {
     "idx": "09",
-    "title": "InfiX-V1 开源：209B 总参/14B 激活，SWE-bench Verified 达 92.00",
-    "tag": "新",
-    "summary": "12-08 InfiX 团队开源 InfiX-V1，总参数 209B、激活参数 14B，预训练成本为百万美元级，模型权重、语料与训练框架一并开放。基座版 23 项中英文基准均分 80.59、LiveCodeBench 41.98；后训练版 InfiX-V1-preview 在 SWE-bench Verified 达 92.00。",
-    "why": "以较低预训练成本实现高编码基准分数，\"开源权重+语料+框架\"全栈开放降低复现门槛。",
-    "impact": "短期利好开源编码模型生态与中小团队微调；中期需独立复现 SWE-bench 92.00 的可信度；长期强化\"高效激活参数\"路线的性价比叙事。",
-    "source": "<a href=\"https://www.starhot.space/zh/daily\" target=\"_blank\" rel=\"noopener\">StarHOT AI日报（引量子位/蚂蚁 inclusionAI）</a> · 12-08"
+    "tag": "具身智能",
+    "title": "Counterpoint：Q3 全球人形机器人出货超 1.6 万台，智元居首",
+    "summary": "12-09 Counterpoint 数据：2026 Q3 全球人形机器人出货超 1.6 万台、前三季度累计超 3.8 万台；份额智元 28.8%、宇树 26.1%、优必选 19.8%、加速进化 5.3%、银河通用 5.0%，前五合计约 85%、前三合计 74.7%。服务与导览场景贡献大部分增量，智元预计年底长隆部署约 1000 台，优必选 2026 出货指引上调至 5000 台。",
+    "why": "首次有较完整的季度出货口径，可据此判断商业化落地的真实场景与集中度。",
+    "impact": "制造/仓储仍处验证期，Counterpoint 预计 2027 上半年物流、3C、汽车供应链部署才明显增长；头部集中度高。",
+    "source": "<a href=\"https://news.qq.com/rain/a/20261209A08SRW00\" target=\"_blank\" rel=\"noopener\">腾讯新闻·Counterpoint</a> · 12-09"
    },
    {
     "idx": "10",
-    "title": "千寻 Spirit v1.8 真机评测披露：970 次测试 Zero-shot 成功率 40.4%",
-    "tag": "进展",
-    "summary": "相对 12-08 已推\"开源\"的新增细节：12-09 披露 Spirit v1.8 面向开放指令测试集，在 66 个完全未见任务情境、194 条指令组成的 970 次测试中 Zero-shot 操作成功率 40.4%；Scaling 指数绝对值较 v1.5 提高约 25%，500 小时预训练误差低于 5000 小时版，数据扩至 10 万小时误差仍持续下降。搭配 Moz 1 机器人经每任务 100 条示范微调后可完成制作沙拉、清理台面、电脑充电等六类长程任务。",
-    "why": "真机泛化成功率仍偏低但提升快，\"数据效率取代数据规模\"如果被复现，将改变具身模型的数据投入逻辑。",
-    "impact": "短期利好具身数据质检与仿真工具链；中期关注 Zero-shot 40.4% 在不同本体/场景的鲁棒性；长期若数据效率拐点成立，中小团队也能训练可用具身策略。",
-    "source": "<a href=\"https://www.gasgoo.com/robot/news/70480485-%E5%8D%83%E5%AF%BB%E6%99%BA%E8%83%BD%E5%BC%80%E6%BA%90%E5%85%B7%E8%BA%AB%E5%9F%BA%E7%A1%80%E6%A8%A1%E5%9E%8Bspirit-v1-8\" target=\"_blank\" rel=\"noopener\">盖世汽车</a> · 12-08/09"
+    "tag": "具身智能",
+    "title": "千寻智能开源 Spirit v1.8：500 小时数据优于上代 5000 小时",
+    "summary": "12-09 千寻智能开源具身基础模型 Spirit v1.8：用 500 小时数据预训练，动作预测误差低于上一代使用 5000 小时数据的版本；Moz1 真机零样本操作成功率 40.4%。与 WAM 0.5、WE-Dream 同属「用更少数据换泛化」方向。",
+    "why": "数据效率出现数量级改善，是具身模型能否规模化的关键指标。",
+    "impact": "若复现成立，将降低具身数据的采集成本门槛；真机零样本成功率 40.4% 距工业可用仍有距离。",
+    "source": "<a href=\"https://www.toutiao.com/a1884063040822416\" target=\"_blank\" rel=\"noopener\">今日头条·科技快报</a> · 12-09"
    },
    {
     "idx": "11",
-    "title": "WE-Dream：16B 人形\"世界-动作\"基础模型，迁移万小时人类视频经验",
-    "tag": "新",
-    "summary": "12-09 arXiv 论文提出 WE-Dream，16B 参数人形世界-动作基础模型，通过潜在动作预训练把最多 1 万小时第一视角人类视频经验迁移到全身控制，并用路由注意力支持不生成未来视频的高效纯动作推理。",
-    "why": "用人类第一视角视频做具身预训练，是绕过真机数据瓶颈的重要路径；\"纯动作推理\"可显著降低部署算力。",
-    "impact": "短期利好具身数据与视频动量迁移研究；中期关注与真机数据的融合效果；长期若成立，将大幅降低全身控制的训练成本。",
-    "source": "<a href=\"https://robohot.news/daily\" target=\"_blank\" rel=\"noopener\">RoboHot 机器人日报（引 arXiv cs.RO）</a> · 12-09"
+    "tag": "具身智能",
+    "title": "机器人日报：WE-Dream、TouchWAM 等具身论文集中放量",
+    "summary": "12-09 arXiv cs.RO 集中发布：WE-Dream 为 16B 人形「世界-动作」基础模型，用潜在动作预训练把最多 1 万小时人类第一视角视频迁移到全身控制；TouchWAM 用三种统一格式整合跨本体触觉数据、8048 小时预训练，HandsOn Core-50 达 43.0%（最强基线 29.1%）、十项真实任务成功率 60.1%（基线 45.8%），并开源数据、检查点与格式规范。",
+    "why": "世界模型 + 触觉统一格式是具身感知的两条主线，开源数据有助于行业复现。",
+    "impact": "学术进展密集但距产业落地仍有距离；关注 RoboMirage 仿真-真机匹配基准等可验证指标。",
+    "source": "<a href=\"https://robohot.news/daily\" target=\"_blank\" rel=\"noopener\">机器人日报·12-09</a> · 12-09"
    },
    {
     "idx": "12",
-    "title": "TouchWAM：统一触觉格式的世界动作模型，真实任务成功率 60.1%",
-    "tag": "新",
-    "summary": "12-09 arXiv 论文 TouchWAM 用三种统一格式整合跨本体、跨手型、跨触觉传感器数据，在视频-动作扩散骨干上加入触觉流，预测未来视频、动作与触觉潜变量。在 8048 小时统一数据上预训练，HandsOn Core-50 达 43.0%（最强基线 29.1%），十项真实任务成功率 60.1%（基线 45.8%）；同时发布数据、检查点与格式规范。",
-    "why": "触觉是具身操作从\"会动\"到\"会干活\"的必要支撑，跨本体统一格式解决数据碎片化。",
-    "impact": "短期利好触觉传感器与灵巧手数据标准；中期关注真实任务成功率的可复现性；长期推动触觉成为具身模型标配输入。",
-    "source": "<a href=\"https://robohot.news/daily\" target=\"_blank\" rel=\"noopener\">RoboHot 机器人日报（引 arXiv cs.RO）</a> · 12-09"
+    "tag": "产业资本",
+    "title": "DeepSeek 三个月三度落子具身智能，模型厂商抢占物理场景数据",
+    "summary": "相对早间已推「DeepSeek 入股具身」的新增细节：8 月以约 1.41 亿元参与宇树 IPO 战略配售（93.34 万股、占发行 2.31%、锁定 36 个月）并签战略合作备忘录；10 月联合红杉中国、砺思资本投资「通用具身大脑」理格万物；12 月初成为上海温宇瓦力新增股东（注册资本 100 万→110.2041 万元、四家新股东合计约 9.26%）。官网放出多模态理解、Agent 数据策略等具身岗位。",
+    "why": "梁文锋把大模型演进拆为语言→思维链→智能体→自递归→具身五阶段，称「可能终点都是具身」。",
+    "impact": "基座模型公司从卖 Token 转向抢物理场景数据；算力与数据需求将向移动智算中心、数采场等基础设施传导。",
+    "source": "<a href=\"https://news.qq.com/rain/a/20261209A06ST500\" target=\"_blank\" rel=\"noopener\">腾讯新闻·马斯克/DeepSeek</a> · 12-09"
    },
    {
     "idx": "13",
-    "title": "AMD 旗下 World Labs 发布 Atlas 世界模型，苏姿丰宣布明年初开源",
-    "tag": "新",
-    "summary": "12-08 AMD 旗下 World Labs 发布 Atlas 技术报告：单一模型处理文本/图像/视频/3D 数据，支持指定镜头位置与角度控制画面，可根据 1–6 张参考图生成最长 1 分钟 1440p 视频，也能用少量照片重建 3D 场景；苏姿丰同日宣布计划明年初开源。AMD 同日宣布收购仿真相关资产，补齐\"仿真—真机\"链路的芯片—软件栈。",
-    "why": "世界模型从概念走向可运行产品，开源决定将加速学术界与创业团队二次开发；仿真是具身训练的关键入口。",
-    "impact": "短期利好机器人仿真与 3D 生成工具链；中期关注开源许可与权重发布节奏；长期芯片厂竞争从单卡性能延伸到整套软件栈，绑定开发者成关键。",
-    "source": "<a href=\"https://post.smzdm.com/p/ak8oxzgr\" target=\"_blank\" rel=\"noopener\">什么值得买（引财联社/每日经济新闻）</a> · 12-09"
+    "tag": "政策标准",
+    "title": "工信部就 9 项机器人强制国家标准征求意见",
+    "summary": "12-09 工信部就 9 项机器人强制国家标准征求意见，拟规范人形机器人的伦理设计要求，行业从产品竞赛转向标准先行。同日安徽马鞍山「2026 人形机器人与具身智能实景实训挑战赛」把赛场搬进真实生产生活场景，A 股人形机器人概念震荡拉升、征和工业涨停、兆丰股份涨超 10%。",
+    "why": "强制国标是行业从概念验证走向规模化部署前的制度基础设施。",
+    "impact": "标准落地将抬高合规门槛、利好具备量产与验证能力的头部厂商；短期对概念板块形成情绪催化。",
+    "source": "<a href=\"https://news.qq.com/rain/a/20261209A0DGRL00\" target=\"_blank\" rel=\"noopener\">腾讯新闻·机器人国标</a>；<a href=\"https://gu.qq.com/resources/shy/news/detail-v2/index.html?t=1#/index?_tentrees_trans=0&id=SN2026120909452294f63bff\" target=\"_blank\" rel=\"noopener\">财联社</a>",
+    "time": "12-09"
    },
    {
     "idx": "14",
-    "title": "成都发布全球最高全尺寸双足人形机器人\"鸿鹄贰号\"",
-    "tag": "新",
-    "summary": "12-07 成都人形机器人创新中心发布面向工业/工程级的全尺寸双足机器人鸿鹄贰号：高 2.05m（全球最高全尺寸双足整机）、自重 100kg、74 个自由度、负载超 50kg（国内最高），0.005N 电子皮肤感应精度、每 cm² 10 万感应单元、1500Hz 感知频率，具备 360° 关节/肢体/躯干全向回转（国内唯一、全球唯二）。已与中国电建、蜀道集团合作，瞄准\"危、难、险、重\"工程场景。",
-    "why": "重载作业是核心优势，指向工业立体仓库与大型车间的重载上下料，是具身智能从\"炫技\"走向工程落地 signal。",
-    "impact": "短期利好重载运控与电子皮肤供应链；中期观察工程场景连续作业可靠性；长期为高危环境替代人工提供国产整机方案。",
-    "source": "<a href=\"https://news.qq.com/rain/a/20261207A075CB00\" target=\"_blank\" rel=\"noopener\">腾讯新闻</a> · 12-07"
+    "tag": "产业资本",
+    "title": "浙江人形机器人增资至 3.6 亿元，增幅约 430%",
+    "summary": "12-09 天眼查显示，浙江人形机器人股份有限公司注册资本由约 6798 万元增至 3.6 亿元（增幅约 430%）；公司成立于 2023 年 12 月，法定代表人熊蓉，股东含中控技术、招商局创新科技、宁波领跑者等。同日高盛研报显示智元累计下线约 2 万台、估值突破 600 亿元（12-01 完成数十亿元融资）、7-24 已启动赴港上市流程。",
+    "why": "注册资本大幅增加是产业资本加码的直接信号；H1 与 Q3 出货口径不同，不可混用。",
+    "impact": "具身赛道估值分化加剧，具备量产与客户验证的厂商更受资本青睐；赴港上市进程可能受资金交割满 120 日规则顺延。",
+    "source": "<a href=\"https://gu.qq.com/resources/shy/news/detail-v2/index.html?t=1#/index?_tentrees_trans=0&id=SN20261209121726a4cd26ec\" target=\"_blank\" rel=\"noopener\">21财经·工商变更</a> · 12-09"
    },
    {
     "idx": "15",
-    "title": "马斯克\"已在 AI 奇点中\"，DeepSeek 连续落子具身智能",
-    "tag": "新",
-    "summary": "12-09 马斯克在访谈中称\"已处在 AI 奇点之中\"，预测未来 10–15 年机器人\"很可能达到数十亿台\"，同时提到制造机器人仍需解决大量供应链问题。国内 DeepSeek 参与宇树科技 IPO 战略配售约 1.41 亿元并签战略合作备忘录、成为上海温宇瓦力新增股东、12 月放出多模态理解与 Agent 数据策略等具身岗位。浙商证券 12-06 研报将物理 AI 列为 2027 年主线，提示灵巧手、精密传动、柔性触觉仍是量产约束。",
-    "why": "模型厂商向物理世界延伸的路径清晰：模型+本体合作、具身\"大脑\"早期卡位、招聘数据策略三线并进。",
-    "impact": "短期提振机器人板块情绪（机器人ETF招商 560770 小幅上涨、恒立液压涨超 3%）；中期关注 DeepSeek 具身项目融资与技术路线披露；长期量产瓶颈仍在零部件，压力测试会传导至灵巧手与精密传动。",
-    "source": "<a href=\"https://news.qq.com/rain/a/20261209A06ST500\" target=\"_blank\" rel=\"noopener\">腾讯新闻</a> · 12-09"
+    "tag": "前沿观点",
+    "title": "马斯克称 AI 已进入奇点阶段，预测 10–15 年机器人或达数十亿台",
+    "summary": "12-09 腾讯科技转述马斯克访谈：称「我们已经处在 AI 奇点之中」，AI 帮助改进 AI 的循环已在发生且每轮时间缩短；预测未来 10–15 年机器人「很可能达到数十亿台」，但制造仍需解决大量供应链问题。他同时称一个人借助 AI 就能经营数字业务公司，但改造现实世界远比数字领域慢。",
+    "why": "产业领袖对机器人长期空间的判断影响资本市场对具身赛道的估值锚。",
+    "impact": "点燃长期想象空间，但浙商证券提示灵巧手可靠性与零部件供应仍是约束；短期应关注真实订单而非远期预测。",
+    "source": "<a href=\"https://news.qq.com/rain/a/20261209A06ST500\" target=\"_blank\" rel=\"noopener\">腾讯新闻·马斯克访谈</a> · 12-09"
    }
   ],
   "tech": [
    {
     "idx": "01",
-    "title": "鸿蒙 7.0.0.130 六机型不限量开放：新增 AI 快捷栏等一批功能",
-    "tag": "进展",
-    "summary": "相对 12-08 已推\"130SP6 放量\"的新进展：12-08 华为官方团队宣布 Mate XTs 非凡大师、Mate X7、Mate 80、Pura X Max、Pura 90 系列 HarmonyOS 7.0.0.130 升级不限量开放。新增桌面 AI 快捷栏（按住圆环直接说话）、2D 壁纸一键转 3D 透视、轮班制闹钟、畅连当面建群、游戏弹幕通知、深色模式随日落日出切换、多屏协同人脸/指纹解锁本机、星盾防诈识别境外转打来电；每机型还合入 2026 年 11 月安全补丁。",
-    "why": "从分批灰度转全量，首批功能覆盖交互、壁纸、通知、跨端协同多个维度，是鸿蒙 7 体验的一次集中补齐。",
-    "impact": "短期利好 Mate 80/Pura X Max 等机型体验与留存；中期观察推送队列（计划持续到 12 月底，Mate 70 等更老机型未列）；长期 AI 快捷栏与跨端解锁强化原生生态黏性。",
-    "source": "<a href=\"https://news.qq.com/rain/a/20261208A0CAYY00\" target=\"_blank\" rel=\"noopener\">IT之家/腾讯新闻</a> · 12-08"
+    "tag": "苹果",
+    "title": "iPhone Duo 热度降温收缩产线，W47 激活约 50.73 万台",
+    "summary": "相对早间已推「iOS 27.3 RC」的新增：12-09 据博主定焦数码爆料并经 IT 时代网、快科技转述，苹果首款折叠屏 iPhone Duo 已开始收缩产线，仅保留少量产线小批次生产；富士康部分员工调往 iPhone 18 Pro 产线。截至 2026 年第 47 周累计激活约 50.73 万台，明显好于 iPhone Air 但热度较预售期回落。主因是软件适配不完善与内屏破裂反馈，苹果调整售后为「优先维修、无法维修才换新」。",
+    "why": "首款折叠屏的市场表现是苹果能否打开新形态高端市场的关键验证。",
+    "impact": "爆料口径、非官方确认；若产线收缩属实，将影响折叠屏供应链预期与苹果高端产品线叙事。",
+    "source": "<a href=\"https://news.qq.com/rain/a/20261209A00FB400\" target=\"_blank\" rel=\"noopener\">腾讯新闻·快科技</a> · 12-09"
    },
    {
     "idx": "02",
-    "title": "鸿蒙 130 补齐\"通过蓝牙共享网络\"：官方更新日志未列",
-    "tag": "新",
-    "summary": "12-08 IT之家实测发现 HarmonyOS 7.0.0.130 新增\"通过蓝牙共享网络\"开关，入口在设置→移动网络→个人热点→更多共享设置；双方开蓝牙配对即可共享互联网，适用于电脑 Wi-Fi 故障、校园网限制、USB 驱动不可用等轻量场景。该功能在 11 月中旬 7.0.0.115 灰度版已出现，130 版铺开到主流机型，官方更新日志未列出。",
-    "why": "补齐轻量级上网通道，走通用蓝牙协议、配对端不限于鸿蒙设备；实测每小时功耗约为 Wi-Fi 热点的三分之一到二分之一（数码答主实测，仅供量级参考）。",
-    "impact": "短期提升多设备临时联网便利性；中期关注速率与并发限制（不适合看视频/传大文件）；长期体现鸿蒙对通用协议的兼容取向。",
-    "source": "<a href=\"https://news.qq.com/rain/a/20261208A0G9W700\" target=\"_blank\" rel=\"noopener\">IT之家/腾讯新闻</a> · 12-08"
+    "tag": "苹果",
+    "title": "苹果多项核心服务突发大规模中断，App Store、Apple Music 集体宕机",
+    "summary": "12-09 16:47 前后苹果 App Store、Apple Music 等多项核心服务突发大规模中断（光明网、华尔街见闻等当日报道）。另据财联社，苹果对 20 亿美元（18.4 亿欧元）欧盟反垄断罚款提起抗诉，欧盟普通法院当日开审。",
+    "why": "服务业务是苹果利润增长核心，大规模中断直接影响用户体验与生态信任。",
+    "impact": "短期为运营事件，需关注官方故障说明；反垄断上诉则关系 App Store 抽成模式的可持续性。",
+    "source": "<a href=\"https://gu.qq.com/resources/shy/news/detail-v2/index.html?t=1#/index?_tentrees_trans=0&id=SN2026120916532998dfac71\" target=\"_blank\" rel=\"noopener\">华尔街见闻</a>；<a href=\"https://gu.qq.com/resources/shy/news/detail-v2/index.html?t=1#/index?_tentrees_trans=0&id=SN20261209192249a72309c8\" target=\"_blank\" rel=\"noopener\">ITBEAR·欧盟上诉</a>",
+    "time": "12-09"
    },
    {
     "idx": "03",
-    "title": "鸿蒙文件管理新增 iCloud 访问入口，进一步打通苹果生态",
-    "tag": "新",
-    "summary": "12-07 IT之家实测发现鸿蒙 7\"130\"版本在文件管理 App 中新增苹果 iCloud 访问入口（默认关闭，需在\"浏览\"板块自行编辑开启），点击后跳转浏览器访问 iCloud，首次使用需登录 Apple ID。此前鸿蒙 HarmonyOS 6 已支持与 iOS 互传，鸿蒙星河互联 App 11-20 首登 App Store、10 月升级 2.0.0 适配液态玻璃并新增双机互联。",
-    "why": "继互传与星河互联后，鸿蒙向苹果生态开放再进一步，覆盖云端文件访问，是跨生态互通的关键补齐。",
-    "impact": "短期利好 iOS 用户迁移到鸿蒙的过渡体验；中期观察 iCloud 登录与访问稳定性；长期生态竞争从封闭对抗转向双向兼容。",
-    "source": "<a href=\"https://www.163.com/dy/article/LDHSQAJ70511B8LM.html\" target=\"_blank\" rel=\"noopener\">IT之家/网易</a> · 12-07"
+    "tag": "苹果",
+    "title": "苹果被曝 2027 年底前推出桌面机器人，瞄准家庭 AI 入口",
+    "summary": "12-09 华尔街见闻等报道，苹果拟于 2027 年底前推出桌面机器人：配 9 英寸屏幕与机械臂，瞄准家庭 AI 入口；另有报道称将推「HomeView 机器人版」。产品端同时传出 2027 年上半年更新三款 iPad（Air 及 Pro、OLED + AI 能力）。爆料称 2027 年 iPhone（或称 iPhone 20 Pro）已改为四曲屏 + 钛金属中框的保守方案。",
+    "why": "苹果在具身/家庭 AI 硬件上的布局滞后于科技公司，桌面机器人是其 AI 入口战略的关键补位。",
+    "impact": "均为爆料口径、官方未确认；若落地将与 HomePod 生态形成互补，但进度存较大不确定性。",
+    "source": "<a href=\"https://gu.qq.com/resources/shy/news/detail-v2/index.html?t=1#/index?_tentrees_trans=0&id=SN2026120918055098dfc455\" target=\"_blank\" rel=\"noopener\">华尔街见闻</a> · 12-09"
    },
    {
     "idx": "04",
-    "title": "iOS 27.3 RC 四项 iPhone Duo 专属功能详解，正式版预计 12-14",
-    "tag": "进展",
-    "summary": "相对 12-08 已推\"RC 发布\"的新增细节：12-08 苹果向开发者推送 iOS 27.3 RC，为折叠屏 iPhone Duo 新增四项专属功能——前置摄像头人脸解锁（安全性低于 Face ID，不能用于 Apple Pay/密码，45 分钟未解锁需重回密码，仅外屏）、闭合锁定、便捷访问（外屏界面左右偏移便于单手）、Safari 垂直标签页（iPhone Duo 为唯一支持机型，后续随 macOS 27.3 登陆 Mac）。公开推送预计下周（媒体推测约 12-14），截至 12-08 最新公开版仍为 iOS 27.2.1。",
-    "why": "这是折叠机 iPhone Duo 的第一次\"专门照顾\"，解决无 Face ID 与内外屏切换的交互痛点。",
-    "impact": "短期关注 12-14 正式版推送与面部解锁实际体验；中期看安全限制（支付/密码仍须 Touch ID）对用户接受度影响；长期 Safari 垂直标签迁移到 macOS，标志折叠形态交互向桌面反哺。",
-    "source": "<a href=\"https://m.cnmo.com/news/824070.html\" target=\"_blank\" rel=\"noopener\">手机中国/CNMO</a> · 12-08"
+    "tag": "苹果",
+    "title": "iPhone 均价首次突破 1000 美元，高端机型拉动销售",
+    "summary": "12-09 ITBEAR 报道，受高端机型拉动，iPhone 均价（ASP）首次越过 1000 美元；同时 iPhone Air 被指表现失利、价格已跌至约 5000 元人民币，被称近十年最失败产品之一。苹果中国官网现售 iPhone 18 Pro 9999 元起、iPhone Duo 15999 元起。",
+    "why": "ASP 破千美元反映苹果主动放弃中端价位段、全面高端化的战略结果。",
+    "impact": "有利于单机利润但牺牲出货量；中端空白给国产安卓旗舰留出空间，与当日小米 18 定价策略形成对照。",
+    "source": "<a href=\"https://gu.qq.com/resources/shy/news/detail-v2/index.html?t=1#/index?_tentrees_trans=0&id=SN20261209172444a4cd827d\" target=\"_blank\" rel=\"noopener\">ITBEAR</a> · 12-09"
    },
    {
     "idx": "05",
-    "title": "iOS 27 携 20 多项 Apple Intelligence 新功能，Siri 迎来 AI 大重构",
-    "tag": "新",
-    "summary": "12-09 消息：iOS 27 包含 20 多项由下一代 Apple Intelligence 驱动的新功能，核心是 Siri 从底层重构——广泛世界知识、个人情境理解、屏幕感知、跨应用操作、独立 Siri App（iCloud 同步对话历史）、用 Siri 写作、更具表现力的声音；Apple Intelligence 内置进照片（空间重构/画面延伸/改进消除）、信息、日历、提醒事项、邮件、Safari 等系统 App，并新增系统级自动校对、通话情境、无障碍辅助。Siri AI 需 iPhone 15 Pro 及更新机型，初期不支持中国大陆、欧盟及阿拉伯语。",
-    "why": "这是苹果在 LLM 时代对智能助手的底层重做，也是 Apple Intelligence 从\"点缀\"走向系统级渗透的标志。",
-    "impact": "短期关注正式版推送节奏与国行落地时点（初期不支持中国大陆）；中期观察跨应用操作准确率与隐私边界；长期决定苹果能否补齐 AI 叙事短板。",
-    "source": "<a href=\"https://news.qq.com/rain/a/20261209A04P4800\" target=\"_blank\" rel=\"noopener\">CNMO/腾讯新闻</a> · 12-09"
+    "tag": "国产安卓",
+    "title": "小米 18 明日发布：雷军晒徕卡 2 亿潜望长焦「史诗级加强」",
+    "summary": "12-09 雷军微博晒长焦模组对比图预热小米 18 标准版，称影像「史诗级加强」：首搭徕卡 2 亿像素潜望长焦（1/1.56 英寸大底），标准版首次实现双 2 亿（主摄 + 潜望均 2 亿），引入「传奇一瞬」端到端影像大模型。整机搭第六代骁龙 8 至尊版（2nm、安卓唯一标准版用 2nm）、7250mAh 电池、100W 有线 + 50W 无线、澎湃 OS 4，定档 12-10 19:00 发布即开售。",
+    "why": "Pro 级影像下放标准版，模糊 Pro 与标准版差异，是安卓旗舰年末收官战的核心事件。",
+    "impact": "预计售价 5099–5699 元（爆料口径）；卢伟冰明确「4999 元起做不到」，2nm 成本压力传导至终端定价。",
+    "source": "<a href=\"https://news.qq.com/rain/a/20261209A0AXHK00\" target=\"_blank\" rel=\"noopener\">腾讯新闻·凤凰网科技</a>；<a href=\"https://mobile.zol.com.cn/1281/12819202.html\" target=\"_blank\" rel=\"noopener\">中关村在线</a>",
+    "time": "12-09"
    },
    {
     "idx": "06",
-    "title": "微信 iOS 8.0.81 全面适配 iPhone Duo，直板 iPhone 液态玻璃灰度",
-    "tag": "新",
-    "summary": "微信 iOS 版 12-03 发布的 8.0.81 完成对 iPhone Duo 全面适配，解决状态栏黑边痛点，4 个 tab 移至状态栏下方，聊天输入框、发送按钮、加号等换成系统原生液态玻璃样式。12-07 起多位博主实测发现直板 iPhone 也出现液态玻璃，但属网络配置强制开启、默认仍关闭，灰度尚未正式开启，微信官方暂无公告。",
-    "why": "国产超级 App 对苹果新形态与液态玻璃的快速适配，是 iOS 生态体验的重要风向标。",
-    "impact": "短期利好折叠屏交互体验与液态玻璃视觉普及；中期关注灰度正式开启时间与官方公告；长期若液态玻璃成默认，将统一 iOS 视觉语言。",
-    "source": "<a href=\"https://www.nfnews.com/content/LozBLZvVon.html\" target=\"_blank\" rel=\"noopener\">南方+</a> · 12-08"
+    "tag": "国产安卓",
+    "title": "vivo S70 系列公开人像能力，行业首发「氙气闪柔小方灯」",
+    "summary": "12-09 vivo 公开 S70 系列人像能力，行业首发与神牛联合研发的「氙气闪柔小方灯」外接套装，主打暗光 Live 人像（4K 闪光原相机）；旗舰版配 6.59 英寸 144Hz 直屏、骁龙 8s Gen4、8000mAh 电池 + 90W、6400 万潜望长焦，发布会定档 12-14 19:00。同日爆料 vivo 首款阔直板（6.35 英寸阔屏）完成立项，计划 2027 年下半年亮相。",
+    "why": "vivo 以「闪光灯外设 + 大电池」差异化切入人像赛道，阔直板跟进显示形态收敛趋势。",
+    "impact": "12 月安卓新机密集排队（小米 18、vivo S70、荣耀 X90、一加 Turbo 7），年终旗舰收官战全面打响。",
+    "source": "<a href=\"https://www.toutiao.com/a1884063040822416\" target=\"_blank\" rel=\"noopener\">今日头条·科技快报</a> · 12-09"
    },
    {
     "idx": "07",
-    "title": "小米18 标准版官宣双2亿徕卡影像，12-10 19:00 发布",
-    "tag": "进展",
-    "summary": "相对 12-08 已推\"四 Pro 配置\"的新增：12-09 小米官宣 18 标准版影像——徕卡 2 亿像素大底主摄（首颗国产 22nm 传感器光影猎人960，15EV 动态范围）+ 2 亿像素潜望长焦（1/1.56″、75mm 约 3.2 倍、F2.6、进光量较上代 +44.5%）+ 5000 万超广角，支持\"传奇一瞬\"大模型影像；第六代骁龙8至尊版（2nm）、4000nit 超级像素屏、7250mAh 金沙江电池、澎湃 OS 4。定档 12-10 19:00，Watch 6、AI 眼镜 Pro、音箱 2 Pro 同台。",
-    "why": "Pro 影像下放标准版，模糊 Pro 与标准版差异；卢伟冰称内存年内涨 400%、涨价远未结束，把标准版定义为\"标准版 Pro\"。",
-    "impact": "短期关注发布会定价（市场推测 5499–5699 元，未证实）；中期看影像下放对 Pro 销量的分流；长期内存涨价大周期下国产旗舰定价继续上行。",
-    "source": "<a href=\"https://news.qq.com/rain/a/20261209A07DPR00\" target=\"_blank\" rel=\"noopener\">腾讯新闻</a> · 12-09；<a href=\"https://mobile.zol.com.cn/1281/12812588.html\" target=\"_blank\" rel=\"noopener\">中关村在线</a> · 12-09"
+    "tag": "国产安卓",
+    "title": "荣耀 X90 系列 12 月下旬发布，爆料 battery 约 13500mAh",
+    "summary": "12-09 IT 之家从渠道获悉，荣耀 X90 系列 12 月发布、指向 12 月下旬。爆料称 X90 Pro Max 配 6.96–7 英寸 1.5K 大屏、额定 13300mAh / 典型约 13500mAh 电池（较 X80 Pro Max 的 11000mAh 增约 23%）、90W 有线 + 反向充电、N79 频段，主打大屏长续航耐摔。一加 Turbo 7 系列亦确认 12 月内中国发布。",
+    "why": "超大电池与阔屏成为中端安卓的差异化主线，反映续航需求的优先级上升。",
+    "impact": "均为爆料阶段、官方未确认；大电池方案若成立将抬高同价位续航基线。",
+    "source": "<a href=\"https://www.toutiao.com/a1884063040822416\" target=\"_blank\" rel=\"noopener\">今日头条·科技快报</a> · 12-09"
    },
    {
     "idx": "08",
-    "title": "vivo S70 系列公布三款冬日配色，12-14 发布主打 4K 闪光人像",
-    "tag": "新",
-    "summary": "12-07 vivo 公布 S70 系列外观，推出\"雪地精灵\"\"晴空蓝\"\"星空黑\"三款冬日配色，主打 4K 闪光人像、创新变焦闪光灯与氙气闪光灯，采用流光錾刻工艺与居中开孔直屏，定档 12-14 发布。",
-    "why": "S70 系列主打人像与暗光拍摄，变焦闪光灯+氙气闪是差异化卖点，面向年轻用户。",
-    "impact": "短期补齐 vivo 年末中端产品线；中期关注 12-14 定价与影像实测；长期人像赛道竞争加剧。",
-    "source": "<a href=\"https://mobile.pconline.com.cn/mobilenews\" target=\"_blank\" rel=\"noopener\">太平洋科技手机频道</a> · 12-07"
+    "tag": "鸿蒙",
+    "title": "HarmonyOS 设备破 1.03 亿台，成全球第三大移动生态",
+    "summary": "华为公布截至 2026-12-02：搭载 HarmonyOS 5/6/7 的设备超 1.03 亿台、注册开发者超 1200 万、AppGallery 应用与元服务超 46 万款（中国以外超 1.7 万款）、连接 IoT 设备超 14.8 亿台、OpenHarmony 贡献者超 1.4 万/代码超 1.5 亿行/行业发行版超 120 个，累计投入超 1000 亿元。12-09 该里程碑经肯尼亚、哈萨克斯坦等海外媒体二次传播。",
+    "why": "跨过 1 亿台标志鸿蒙从「能否存活」转向「生态体验与出海」阶段。",
+    "impact": "海外应用仅 1.7 万款是主要短板；对 Android/iOS 形成第三极挑战，但国际化仍处早期。",
+    "source": "<a href=\"https://dknews.kz/en/articles-in-english/413027-huawei-challenges-android-and-ios-as-harmonyos\" target=\"_blank\" rel=\"noopener\">DK News</a>；<a href=\"https://kenyanewstime.co.ke/huawei-harmonyos-surpasses-103-million-devices-expanding-digital-opportunities-for-kenya\" target=\"_blank\" rel=\"noopener\">Kenya News Time</a>",
+    "time": "12-02 数据 / 12-09 传播"
    },
    {
     "idx": "09",
-    "title": "一加 Turbo 7 系列曝光：主动散热风扇 + 骁龙8 Gen5 + 10000mAh 传闻",
-    "tag": "新",
-    "summary": "12-08/09 曝光信息显示一加 Turbo 7 系列尚未定档，散热示意图显示背部后摄右侧设主动式散热风扇；疑似 Turbo 7 Pro（PYP110）Geekbench 7.1.0 单核 2400、多核 9274，16GB 内存、Android 17、骁龙 8 Gen5，传闻首发 10000mAh 单电芯 + 165Hz 高刷（均未证实）。",
-    "why": "主动散热风扇+超大电池指向性能与续航双主线，瞄准重度游戏与长续航用户。",
-    "impact": "短期为发布会预热积累关注度；中期需官方确认配置与定档；长期主动散热若成趋势，将改变性能机形态。",
-    "source": "<a href=\"https://www.ithome.com/1/038/319.htm\" target=\"_blank\" rel=\"noopener\">IT之家·IT早报</a> · 12-08"
+    "tag": "鸿蒙",
+    "title": "鸿蒙 7.0.0.130 实测新增蓝牙共享网络与 iCloud 访问入口",
+    "summary": "相对早间已推「130 版本不限量开放」的新增细节：12-08/09 IT 之家实测发现 HarmonyOS 7.0.0.130 加入「通过蓝牙共享网络」（路径：设置→移动网络→个人热点→更多共享设置），并在文件管理 App 内加入 iCloud 访问入口（跳转浏览器、需登录 Apple ID），官方更新日志未列这两项。",
+    "why": "打通苹果 iCloud 是跨生态互通的实质进展，超出单纯的功能补齐。",
+    "impact": "从封闭对抗转向双向兼容，有利于降低用户迁移门槛；功能属实测发现，可能随版本调整。",
+    "source": "<a href=\"https://news.qq.com/rain/a/20261209A08SDL00\" target=\"_blank\" rel=\"noopener\">腾讯新闻·驱动中国/IT之家</a> · 12-09"
    },
    {
     "idx": "10",
-    "title": "realme 17 Ultra 官宣出海，首发骁龙8旗舰芯",
-    "tag": "新",
-    "summary": "12-08 消息 realme 17 Ultra 官宣出海，首发骁龙 8 旗舰芯，主打性能与游戏。",
-    "why": "国产性能旗舰加速海外布局，骁龙 8 旗舰芯首发有助于建立性能标签。",
-    "impact": "短期关注海外定价与渠道；中期看与同档竞品的影像/续航差异；长期反映国产手机出海从性价比向性能旗舰上探。",
-    "source": "<a href=\"https://www.ithome.com/1/038/319.htm\" target=\"_blank\" rel=\"noopener\">IT之家·IT早报</a> · 12-08"
+    "tag": "鸿蒙",
+    "title": "星芒 O1 Pro 中下旬推送大更新，接入小艺 Work 创作能力",
+    "summary": "12-09 OSTA 星芒总经理刘赫宣布，首款鸿蒙 AI 手机 O1 Pro 新版本 12 月中下旬推送，带来 30 余项优化：小星芒新增 50 余种互动表情、对话链路接入小艺 Work，解锁 AI 应用生成、音乐/视频创作、文档生成、AI 生图、深度研究。硬件为麒麟 9030S、6.39 英寸阔屏、7000mAh、预装 HarmonyOS 7 AI 先锋版；紫色版本备货紧张。",
+    "why": "AI 手机的系统级更新是鸿蒙端侧智能落地的重要观察窗口。",
+    "impact": "创作类能力集中下放，考验端侧算力与云端协同；双 12 备货与产能协调能力将影响首销表现。",
+    "source": "<a href=\"https://news.qq.com/rain/a/20261209A07QH100\" target=\"_blank\" rel=\"noopener\">腾讯新闻·PChome</a> · 12-09"
    },
    {
     "idx": "11",
-    "title": "iQOO 16 系列定档 2027-01-07 登陆印度",
-    "tag": "新",
-    "summary": "12-08 消息 iQOO 16 系列定档 2027-01-07 在印度发布，包含旗舰 16 与中端 16s 两款。",
-    "why": "国产厂商延续年初印度发布节奏，覆盖旗舰与中端双档位。",
-    "impact": "短期关注印度市场定价与本地化；中期看与 realme、一加在印度的竞争；长期印度仍是国产手机重要增量市场。",
-    "source": "<a href=\"https://www.ithome.com/1/038/319.htm\" target=\"_blank\" rel=\"noopener\">IT之家·IT早报</a> · 12-08"
+    "tag": "鸿蒙",
+    "title": "全球首款「海思 + 星闪 + 鸿蒙」共享单车落地，0.2 秒解锁",
+    "summary": "12-09 报道：全球首款搭载海思 Hi3322 芯片、星闪与 OpenHarmony 的共享单车通过 OpenHarmony 5.1.0 官方认证与鸿蒙 XTS 认证（行业首个），「碰一碰」0.2 秒解锁，已在多城市分批投放；一款共享电动车同步通过兼容性评测。爱玛科技与华为签署深化合作，华为成立芯片与解决方案联合项目组覆盖智能仪表、行车辅助、4G、星闪与端侧 AI。",
+    "why": "国产芯片 + 国产系统在户外高频场景的大规模落地验证。",
+    "impact": "两轮出行复制「海思+星闪+鸿蒙」范式，从低端制造向智能终端跃迁；为工业物联网提供可复用样本。",
+    "source": "<a href=\"https://c.mffb.com.cn/a/495348.html\" target=\"_blank\" rel=\"noopener\">中网互动·综合报道</a> · 12-09"
    },
    {
     "idx": "12",
-    "title": "OPPO Find N6 折叠屏上市并获 CTTA 两项行业大奖",
-    "tag": "新",
-    "summary": "12-04 至 06 OPPO 参加中国电信主办的 2026 数智科技生态大会，展示 Find N、Find X、Reno 系列及 AI 新品、LUMO 凝光影像系统与 6G 技术，获\"2026 年度 CTTA 移动终端市场引领奖\"和\"渠道生态合作卓越奖\"。Find N6 折叠屏已上市（第五代骁龙8至尊版、8.12 英寸内屏、全景自由窗分屏、哈苏四摄，12GB+256GB 售 9999 元）。",
-    "why": "折叠屏横评集中涌现（iPhone Duo、小米18 Fold、Mate X8 / Pura X Max、Z Fold8、Find N6），Find N6 以分屏与影像差异化。",
-    "impact": "短期关注双十一后折叠屏销量持续性；中期看哈苏影像与分屏体验口碑；长期折叠屏从尝鲜走向主力机。",
-    "source": "<a href=\"https://mobile.pconline.com.cn/mobilenews\" target=\"_blank\" rel=\"noopener\">太平洋科技手机频道</a> · 12-07"
+    "tag": "鸿蒙",
+    "title": "HarmonyOS 12 月安全公告修复 22 项漏洞，含 2 个 Critical",
+    "summary": "华为 12 月安全更新修复 21–22 个漏洞，含 HarmonyOS 7.0.0 的 2 个 Critical（CVE-2026-137757、CVE-2026-137769）及影响 7.0.0/6.1.0 的 Critical 漏洞。12-09 新披露 Medium 级问题包括 DSoftBus DoS（CVE-2026-137763、CVSS 4.7）、通知服务权限控制（5.5）、路径穿越（4.0）、CVE-2026-137755（SQL 注入、CVSS 6.3、暂无已确认修复版本）。",
+    "why": "装机量破亿后，安全更新的及时性直接影响数亿设备与生态信任。",
+    "impact": "建议 6.1.0/7.0.0 用户尽快安装 12 月安全更新；SQL 注入漏洞暂无确认修复版本需持续跟踪。",
+    "source": "<a href=\"https://tldrdailynews.com/news/technology/technology/huawei-patches-medium-severity-dos-flaw-in-harmonyos-dsoftbus-module-sjwvrwsjhp\" target=\"_blank\" rel=\"noopener\">TLDR Daily News</a> · 12-09"
    },
    {
     "idx": "13",
-    "title": "华为 Mate 90 系列销量约 105.31 万台，为下半年唯二百万激活国产旗舰",
-    "tag": "新",
-    "summary": "12-07 博主 @RD观测 曝光：截至 2026 年第 48 周（11/23–11/29），华为 Mate 90 系列销量约 105.31 万台，是今年下半年唯二达成百万激活的国产旗舰之一。",
-    "why": "在内存涨价、旗舰定价上行的背景下，Mate 90 的量级验证华为高端线的需求韧性。",
-    "impact": "短期利好华为高端供应链备货预期；中期关注全年累计与 Pro 版本占比；长期高端国产旗舰的百万激活 clubs 仍集中于少数机型。",
-    "source": "<a href=\"https://www.ithome.com/1/038/319.htm\" target=\"_blank\" rel=\"noopener\">IT之家（引@RD观测）</a> · 12-07"
+    "tag": "鸿蒙",
+    "title": "HarmonyOS 2026 年度先锋榜揭晓，覆盖全场景应用生态",
+    "summary": "12-08 HarmonyOS 2026 年度先锋榜揭晓：应用类覆盖手机/平板/PC/智慧屏/手表全场景，《WorkBuddy》《元星空》《鹅鸭杀》《豆包》《小红书》《美团》等入选；内容类含华为音乐年度歌曲《主角》《梦底》《立春》、华为视频年度剧集《兰香如故》《九门》等。榜单折射折叠屏与阔直板适配、AI 生产力爆发等六大趋势。",
+    "why": "年度榜单是观察鸿蒙生态应用广度与体验成熟度的窗口。",
+    "impact": "「小而美」开发者应用入选显示生态多元性；应用适配深度仍是装机量转化留存的关键。",
+    "source": "<a href=\"https://www.china.com.cn/mts/2026-12/09/content_118806475.htm\" target=\"_blank\" rel=\"noopener\">中国网·先锋榜</a> · 12-09"
    },
    {
     "idx": "14",
-    "title": "问界详解新 M8 整车一体 L3 架构：八大冗余，当前交付仍为 L2",
-    "tag": "新",
-    "summary": "12-07 问界汽车发布图文，详解鸿蒙智行问界新 M8 的整车一体 L3 架构与八大冗余设计。官方明确该架构只是为更高等级辅助驾驶预留能力，当前实际交付为 L2 级驾驶辅助，不代表已具备可合法启用的 L3 功能。",
-    "why": "L3 架构预埋成为新车宣传点，但官方主动厘清\"架构预留≠可合法使用 L3\"的边界，合规表述谨慎。",
-    "impact": "短期利好高阶智驾硬件预埋的卖点；中期关注法规与责任认定进展；长期 L3 商业化仍取决于监管而非硬件。",
-    "source": "<a href=\"https://www.ithome.com/1/038/319.htm\" target=\"_blank\" rel=\"noopener\">IT之家</a> · 12-07"
+    "tag": "芯片",
+    "title": "Q3 手机 SoC：苹果紧追高通，海思份额翻倍",
+    "summary": "12-09 Omdia/芯极速报道，2026 Q3 手机 SoC 格局中苹果紧追高通、海思份额翻倍；同日 Omdia 数据显示三季度全球智能个人音频设备出货 1.18 亿副、同比下降 3.5%。另据供应链消息，海光信息计划本月发布国产高端 GPU 深算四号 DCU-4G，基于该卡的超节点综合性能对标国际主流旗舰级产品（规格待正式发布）。",
+    "why": "SoC 份额变化反映终端品牌与自研芯片的此消彼长。",
+    "impact": "海思份额翻倍利好国产替代链条；深算四号若达标将强化国产算力超节点竞争力，但规格未官宣需谨慎。",
+    "source": "<a href=\"https://www.toutiao.com/a1884063040822416\" target=\"_blank\" rel=\"noopener\">今日头条·科技快报</a> · 12-09"
    },
    {
     "idx": "15",
-    "title": "iPhone 18 Pro 上市近三月激活约 955 万台，标准版推迟至 2027 春",
-    "tag": "新",
-    "summary": "12-08/09 苹果中国官网与媒体统计信息：iPhone 18 Pro 系列已上市，Pro 起售 9999 元，主打 A20 Pro（2nm）芯片与可变光圈三摄；媒体统计其上市近三个月激活量约 955 万台。标准版 iPhone 18 则被推迟到 2027 年春季，与小米数字系列\"Pro 先行、标准版压轴\"的节奏类似。",
-    "why": "苹果秋季仅发布 Pro 系列与折叠屏 iPhone Duo、标准版延后，是产品节奏的显著变化；激活量验证高端机型需求韧性。",
-    "impact": "短期关注 Pro 系列激活持续性；中期看标准版延后是否影响 Q1 出货节奏；长期高端旗舰发布节奏重构，为折叠与 Pro 让路。",
-    "source": "<a href=\"https://www.nfnews.com/content/LozBLZvVon.html\" target=\"_blank\" rel=\"noopener\">南方+（引媒体统计）</a> · 12-08"
+    "tag": "苹果",
+    "title": "苹果自助维修计划扩容，柏林开发者中心启用",
+    "summary": "12-09 快科技报道苹果自助维修计划扩容、新增多款 Mac、iPad mini 及 Magic 配件；同日 ITBEAR 报道苹果柏林开发者中心启用、欧洲布局再落一子。另有报道称苹果仍在寻求实现 Jony Ive 的全玻璃 iPhone 愿景（美国专利商标局授予相关专利）。",
+    "why": "维修计划与开发者中心是苹果在监管与开发者生态层面的长期投入。",
+    "impact": "应对欧盟维修权与反垄断监管的合规动作；全玻璃机身专利属长期储备，不代表量产计划。",
+    "source": "<a href=\"https://gu.qq.com/resources/shy/news/detail-v2/index.html?t=1#/index?_tentrees_trans=0&id=SN2026120918092994f6dfbb\" target=\"_blank\" rel=\"noopener\">快科技</a>；<a href=\"https://gu.qq.com/resources/shy/news/detail-v2/index.html?t=1#/index?_tentrees_trans=0&id=SN20261209172723975bcf56\" target=\"_blank\" rel=\"noopener\">ITBEAR</a>",
+    "time": "12-09"
    }
   ],
   "fin": [
    {
     "idx": "01",
-    "title": "美股 12-08 深 V 反弹三大指数收涨，纳指领涨 0.84%",
-    "tag": "反转",
-    "summary": "相对 12-08 已推\"12-07 三大指数跌超1%\"的方向反转：美东 12-08 道指涨 0.63% 报 50738.80、标普500 涨 0.48% 报 7257.08、纳指涨 0.84% 报 24026.10。标普信息技术板块涨 1.4% 领涨，微软涨约 4% 贡献最大，思科涨 5.8%、Fortinet 涨 9.6%；费半从涨 1.5% 转为收跌 0.65%。资金在连续两日抛售后重返科技股，但交投谨慎、静待美联储决议。",
-    "why": "英伟达盘前反弹一度约 2% 缓和 AI 交易恐慌，是反弹的直接触发；但费半仍收跌显示半导体未同步修复。",
-    "impact": "短期验证\"超跌反弹\"而非趋势反转，周三美联储决议是关键；中期观察科技股盈利预期与 10Y 5% 的估值压制；长期 AI 叙事的分歧仍在算力需求与资本开支。",
-    "source": "<a href=\"https://news.fx678.com/202612090531202461.shtml\" target=\"_blank\" rel=\"noopener\">汇通财经</a> · 12-09；<a href=\"https://news.youth.cn/gj/202612/t20261209_17005776.htm\" target=\"_blank\" rel=\"noopener\">中国青年网</a> · 12-09"
+    "tag": "A股收盘",
+    "title": "A 股 12-09 三大指数集体收跌，成交缩量至 1.42 万亿",
+    "summary": "相对早间已推「盘中 3618.79（-0.57%）」的收盘定稿：12-09 上证收 3635.07（-0.12%）、深成 10667.45（-0.94%）、创业板 2304.29（-1.35%）、北证50 -1.20%；科创综指逆势 +0.63% 报 1552.37、科创50 +1.09%。两市成交 14218 亿元、较前日缩量 1359 亿元；1024 涨、4463 跌，55 涨停、11 跌停。",
+    "why": "从盘中转为收盘口径，方向与早间一致但跌幅收窄；缩量是其核心特征。",
+    "impact": "量子科技、光刻机、机器人、旅游酒店领涨；乳业、零售、粮食领跌。北向资金当日净卖出约 270.2 亿元，主力资金流入计算机设备、半导体各超 6 亿元，海光信息单日净流入 10.41 亿元居首。",
+    "source": "<a href=\"https://www.jwview.com/jingwei/html/12-09/700019.shtml\" target=\"_blank\" rel=\"noopener\">中新经纬</a> · 12-09 收盘"
    },
    {
     "idx": "02",
-    "title": "美债收益率全线转涨，10 年期重回 5% 上方",
-    "tag": "新",
-    "summary": "12-08 美债走出日内反转：2 年期涨 4.63bp 报 4.830%、5 年期涨 3.95bp 报 4.866%、10 年期涨 3.22bp 报 5.024%、30 年期涨 3.16bp 报 5.387%。亚欧时段 10Y 仍在 4.99% 附近（连续第三日下行），美东时段因 AI 恐慌缓和、避险退潮叠加议息前仓位调整而全线上行。一级市场 390 亿美元 10 年期招标中标 4.977%，一级交易商获配仅 4.0%（2008 年以来第二低），投标倍数由 2.46 升至 2.64。",
-    "why": "避险退潮与决议定价构成双重推力，但一级市场以低于发行前交易的收益率完成大规模吸收，说明 5% 附近真实配置需求仍在。",
-    "impact": "短期 10Y 5% 是股债定价锚，制约成长股估值；中期关注点阵图与 2027 路径；长期一级交易商低获配反映做市商资产负债表约束。",
-    "source": "<a href=\"https://gu.qq.com/resources/shy/news/detail-v2/index.html?t=1#/index?_tentrees_trans=0&id=SN2026120907504998defc1b\" target=\"_blank\" rel=\"noopener\">新华财经</a> · 12-09"
+    "tag": "港股收盘",
+    "title": "恒指 12-09 跌 0.49% 报 22443.29，恒生科技跌 0.73%",
+    "summary": "相对早间盘中数据的收盘定稿：12-09 恒指收 22443.29（-0.49%、跌 109.49 点）、恒生科技 3523.02（-0.73%）、国企指数 7518.95（-0.44%）、红筹指数 -1.19%；成交约 1560.7 亿港元、较前日 1778.7 亿缩量。内房股（华润置地 -8%）、汽车股（理想 -4%）、生物医药（药明康德 -6.55%）领跌。",
+    "why": "港股延续第三日回调，但成交缩量显示抛压趋缓。",
+    "impact": "南向资金连续第二日净流入（当日约 30–40 亿港元），前一日净买入 98.31 亿；高盛 11 月已上调港股至「超配」，预计 2027 年南向流入 1000 亿美元。",
+    "source": "<a href=\"https://news.qq.com/rain/a/20261209A0DGRL00\" target=\"_blank\" rel=\"noopener\">腾讯新闻·港股收评</a> · 12-09 收盘"
    },
    {
     "idx": "03",
-    "title": "中国国债收益率 12-08 普遍下行，30 年期跌 2.51%",
-    "tag": "新",
-    "summary": "12-08 中国国债收益率普遍下行：1 年期 1.148%（-0.86%）、5 年期 1.300%（-0.38%）、10 年期 1.540%（-0.84%）、30 年期 2.021%（-2.51%）；国债期货收涨、30 年期主力涨 0.13%。央行开展 1855 亿元隔夜逆回购、单日净回笼 1190 亿元，资金面维持宽松（DR007 1.2745%、Shibor 隔夜 1.2565%）。",
-    "why": "长端下行幅度更大，反映配置盘对经济与政策预期的定价；央行净回笼但资金利率仍低，流动性宽松格局未变。",
-    "impact": "短期利好债市与高股息资产；中期关注年末资金面与政策发力；长期中债与美债收益率背离扩大，影响跨境资本流动。",
-    "source": "<a href=\"https://gu.qq.com/resources/shy/news/detail-v2/index.html?t=1#/index?_tentrees_trans=0&id=SN2026120907071998def092\" target=\"_blank\" rel=\"noopener\">新华财经</a> · 12-09"
+    "tag": "人民币",
+    "title": "人民币中间价 12-09 报 6.7081，即期在 6.67 一线持稳",
+    "summary": "沿用早间已核实官方值并补充晚间即期：中国外汇交易中心 12-09 09:15 公布美元兑人民币中间价 6.7081（较前日 6.7062 调贬 19 基点），MOP 官方 1.2026 原始口径。在岸 16:30 收 6.6758，离岸 20:34 报 6.6761（+0.03%、年初至今 -4.29% 即累计升值约 4.3%）。",
+    "why": "中间价是当日官方基准，晚间版沿用早间官方值、不重复推算冒称新值。",
+    "impact": "美元指数在 104.7 一线横盘、10Y 美债 5% 附近，非美货币整体承压；人民币即期表现相对稳健。矩阵按同日中间价数学套算、非成交价。",
+    "source": "<a href=\"https://gu.qq.com/resources/shy/news/detail-v2/index.html?t=1#/index?_tentrees_trans=0&id=SN20261209093224a722538f\" target=\"_blank\" rel=\"noopener\">上证报·中间价</a> · 12-09 09:15"
    },
    {
     "idx": "04",
-    "title": "A 股 12-08 普涨：沪指涨 1.08%，超 5200 股上涨",
-    "tag": "新",
-    "summary": "12-08 A 股上证指数涨 1.08% 报 3639.59、深成指涨 1.59% 报 10768.18、创业板指涨 1.51% 报 2335.84，全市场超 5200 只个股上涨。国防军工、有色金属领涨，银行走弱；商业航天、大飞机、黄金、机器人、可控核聚变概念活跃。港股恒指涨 0.90% 报 22552.78、恒生科技涨 1.33% 报 3548.75。",
-    "why": "风险偏好回升叠加主题催化，军工与有色领涨反映资金对地缘与商品的定价。",
-    "impact": "短期为 12-09 的调整提供高位基数；中期关注成交量能是否延续；长期主题轮动快、主线仍在科技与内需之间切换。",
-    "source": "<a href=\"https://www.ifnews.com/article/2026/12/09/892798.html\" target=\"_blank\" rel=\"noopener\">国际金融报</a> · 12-09"
+    "tag": "黄金快照",
+    "title": "现货黄金 19:22 报 3777.85 美元，连跌两日后技术性反弹",
+    "summary": "相对早间 10:39 快照 3740.58 的晚间更新：12-09 19:22 国际金价（XAU/伦敦金现货同一口径）报 3777.85 美元/盎司、涨 19.19 美元（+0.51%），前收 3758.66 自洽；日内高见 3802 附近（COMEX 期金 3802.86）、低约 3758。12-08 现货收 3758.54（-0.59%）为连续第二日回落。",
+    "why": "现价快照（带秒）与日收盘序列必须分列，不可混用；晚间金价从早间低点回升。",
+    "impact": "反弹受「美元弱势 + 会议前空头回补」驱动，未突破 3800 关口、仍属震荡格局；点阵图若偏鹰，金价或在 3800 下方回落。",
+    "source": "<a href=\"https://www.huangjinjiage.cn/talk/20230302/58713.html\" target=\"_blank\" rel=\"noopener\">金价查询网·19:22</a>；<a href=\"https://sg-berjangka.com/en/news/emas-menguat-tipis-jelang-keputusan-fed\" target=\"_blank\" rel=\"noopener\">Solid Gold·Fed 前金价</a>",
+    "time": "12-09 19:22"
    },
    {
     "idx": "05",
-    "title": "A 股 12-09 盘中低开震荡：沪指跌 0.57%，宁德时代破 200 元",
-    "tag": "盘中",
-    "summary": "截至 12-09 10:40，上证 3618.79 点（-0.57%，前收 3639.59）、深成指 10631.92（-1.27%）、创业板 2299.20（-1.57%），近 3600 只个股下跌、约 32 只涨停；两市成交约 4597 亿元、较上一交易日同期放量 7.72%。外围芯片股重挫是主要拖累；宁德时代盘中一度跌破 200 元创一年多新低。11 月 CPI 同比 +0.6%、PPI 同比 +5.3% 于 09:30 公布，通胀温和。",
-    "why": "跌多涨少但涨停梯队仍有 4 连板，广度弱而结构性活跃；放量下跌显示分歧加大。",
-    "impact": "盘中快照非收盘，券商定性为结构切换而非趋势逆转；中期关注午后能否收复失地与成交量变化；长期外部扰动对 A 股影响有限（方正观点）。",
-    "source": "<a href=\"https://gu.qq.com/resources/shy/news/detail-v2/index.html#/?id=nesSN2026120909120298df144f&s=b\" target=\"_blank\" rel=\"noopener\">腾讯证券</a> · 12-09 10:40；<a href=\"https://www.163.com/dy/article/LDMTGDKD0519QIKK.html\" target=\"_blank\" rel=\"noopener\">网易</a> · 12-09 10:00"
+    "tag": "美元指数",
+    "title": "美元指数 20:33 报 104.70，议息前窄幅横盘几乎无方向",
+    "summary": "12-09 20:33 美元指数（ICE DXY）报 104.70、跌 0.06 点（-0.06%），盘中区间 104.68–104.87、今开 104.76、昨收 104.76。12-08 纽约尾盘收 104.73（+0.08%），亚洲至欧洲时段维持 104.7 一线窄幅震荡。",
+    "why": "美元是利率预期与风险偏好的综合映射，决议前「没有方向」本身即是信号。",
+    "impact": "加息已充分定价、点阵图未出，美元缺乏突破动能；若 2027 路径偏鹰将利好美元并压制黄金与非美货币。",
+    "source": "<a href=\"https://xnews.jin10.com/details/237094\" target=\"_blank\" rel=\"noopener\">金十数据·全球财经早餐</a> · 12-09 20:33"
    },
    {
     "idx": "06",
-    "title": "港股 12-09 盘中跌 0.74%，香港本地银行股普跌",
-    "tag": "盘中",
-    "summary": "12-09 截至上午 10:40 左右，恒生指数 22386.20 点（-0.74%）、国企指数 7499.21（-0.70%）、恒生科技 3507.50（-1.16%）。香港本地银行股全线下跌：渣打集团跌超 3%、汇丰控股跌 2.5%（盘中创九个月新低）、大新金融跌 1.75%、东亚银行跌超 1%。高盛预计美联储本周加息 25bp 至 4.00%–4.25%，焦点在 2027 点阵图。",
-    "why": "理论上加息利好银行息差，但加息末期净息差扩张动力减弱，资金在决议前先行离场，汇丰创九个月新低显示是对盈利前景的重新定价。",
-    "impact": "盘中快照非收盘；短期看决议后息差指引，中期关注港股银行股估值修复节奏；长期亚洲金融中心利率敏感资产承压。",
-    "source": "<a href=\"https://gu.qq.com/resources/shy/news/detail-v2/index.html?t=1#/index?_tentrees_trans=0&id=SN20261209102713a4cd0679\" target=\"_blank\" rel=\"noopener\">格隆汇/腾讯财经</a> · 12-09"
+    "tag": "加密货币",
+    "title": "比特币 18:24 升破 4.9 万美元，24 小时涨约 5.7%",
+    "summary": "相对早间 BTC 约 4.76 万的晚间进展：财联社 12-09 18:24 报比特币 49000.60 美元、涨 5.73%（OKX 现货 49015.8 USDT、+3.08%，不同平台基准不同但方向一致）；以太坊 1457.07（+3.26%）、SOL +3.68%。日内先后突破 48000、49000 美元，近 24 小时全市场超 9.2 万人爆仓。加密概念股盘前 Strategy +1.95%、Coinbase +1.14%。",
+    "why": "美元走弱 + 超跌反弹 + AI 密码学担忧阶段性缓解，推动连续第四日反弹。",
+    "impact": "中期仍脆弱：比特币已连续九周下跌创史上最长连跌纪录，隐含波动率一度飙至 146.56；稳定币 11 月供应收缩 142 亿美元，流动性恶化。",
+    "source": "<a href=\"https://www.cls.cn/detail/2557555\" target=\"_blank\" rel=\"noopener\">财联社</a>；<a href=\"https://news.qq.com/rain/a/20261209A0EJKI00\" target=\"_blank\" rel=\"noopener\">腾讯新闻·21财经</a>",
+    "time": "12-09 18:24"
    },
    {
     "idx": "07",
-    "title": "黄金 12-08 收跌 0.59% 报 3758.66，12-09 早盘一度破 3770 后回落",
-    "tag": "进展",
-    "summary": "相对 12-08 已推\"10:43 快照 3778.58\"的新进展：现货黄金 12-08 纽约收盘跌 0.59% 报 3758.66 美元/盎司（多源 3758.4–3759.04），盘中触及 3800 关口后回落、仍处三周高位附近；12-09 亚市早盘一度拉升突破 3770（日内 +0.31%），随后回落至 3740 一线（截至主代理 10:39 快照 3740.58、-0.48%）。COMEX 黄金期货 12-08 结算 3797.10。黄金 ETF 持仓 1033.01 吨、减少 1.42 吨。",
-    "why": "避险需求退潮（与美债收益率转涨同源）+ 议息前观望，是金价承压的直接原因；美元指数 12-09 小幅回落至 104.73 提供部分支撑。",
-    "impact": "短期关注 3750/3800 区间争夺与 CPI 指引；中期若加息路径偏鹰，无息黄金机会成本上升；长期中东地缘与央行购金仍构成底部支撑。",
-    "source": "<a href=\"https://news.fx678.com/202612090531202461.shtml\" target=\"_blank\" rel=\"noopener\">汇通财经</a> · 12-09；<a href=\"https://cj.sina.com.cn/articles/view/1649173367/624c637704001k1w9\" target=\"_blank\" rel=\"noopener\">新浪财经</a> · 12-09"
+    "tag": "美股盘前",
+    "title": "美股 12-09 盘前三大期指齐跌，科技与存储芯片承压",
+    "summary": "美东 22:30 开盘前快照（北京时间 18 时许）：纳指100 期货 -1.08%、标普500 期货 -0.6%、道指期货 -0.45%。大型科技股普跌（特斯拉 -2%、微软 -1%+、英伟达 -0.66%）；存储与光通信最弱（闪迪 -5%、美光/AMD/英特尔 -2%+）；中概股逆势上涨（京东、网易、腾讯音乐 +1%+）。",
+    "why": "12-08 收盘三大指数刚收涨，盘前方向反转，显示决议前避险。",
+    "impact": "最近收盘日仍为 12-08（纳指 +0.84%、标普 +0.48%、道指 +0.63%），美东 22:30 开盘前不虚构 12-09 当日收盘；盘前期指为快照、不同终端时点略有差异。",
+    "source": "<a href=\"https://caifuhao.eastmoney.com/news/20261209201623497774030\" target=\"_blank\" rel=\"noopener\">东方财富·盘前速递</a> · 12-09 18:00"
    },
    {
     "idx": "08",
-    "title": "网络安全板块 12-08 大涨：CIBR 涨 4.55%，飞塔涨 9.6%",
-    "tag": "新",
-    "summary": "受 Anthropic 禁止用 Claude 破解加密技术催化，12-08 美股网络安全板块集体走强：第一信托纳斯达克网络安全 ETF（CIBR）涨 4.55%、科技软件 ETF（IGV）涨 3.94%，飞塔信息涨 9.60%、Rubrik 涨 8.44%、Okta 涨 7.06%、Zscaler 涨 4.93%、CrowdStrike 涨 4.79%、派拓网络涨 3.51%（盘中创历史新高）。Datadog 涨 8.15%、Snowflake 涨 5.57%。",
-    "why": "AI 密码能力红线直接转化为网安与后量子需求预期，板块从前一日回落中快速修复。",
-    "impact": "短期利好网安估值修复与后量子迁移主题；中期关注\"大空头\"伯里披露做空网安龙头带来的分歧；长期密码学攻防格局变化重塑安全投入优先级。",
-    "source": "<a href=\"https://www.cnstock.com/commonDetail/840269\" target=\"_blank\" rel=\"noopener\">中国证券网</a> · 12-08；<a href=\"https://stock.eastmoney.com/a/202612093950678118.html\" target=\"_blank\" rel=\"noopener\">东方财富</a> · 12-09"
+    "tag": "美债",
+    "title": "10Y 美债 12-08 收 5.024%，12-09 盘中回落跌破 5%",
+    "summary": "12-08 美债收益率全线转涨：2Y +4.63bp 报 4.830%、10Y +3.22bp 报 5.024%、30Y +3.16bp 报 5.387%。12-09 决议前 10Y 回落 0.86% 至 4.979%、重新跌破 5% 心理关口；390 亿美元 10 年期国债续发中标 4.977%、低于发行前交易水平，投标倍数升至 2.64。",
+    "why": "5% 是本周压制风险偏好的心理天花板，跌破为无息资产提供喘息窗口。",
+    "impact": "一级市场强劲吸收表明 5% 附近有真实配置需求；但当日成交量不到 20 日均值一半，属观望式买盘而非趋势反转。",
+    "source": "<a href=\"https://www.cnfin.com/zs-lb/detail/20261209/4506407_1.html\" target=\"_blank\" rel=\"noopener\">新华财经·美债</a> · 12-08/09"
    },
    {
     "idx": "09",
-    "title": "油价受地缘溢价上涨：WTI 涨 0.86%，布伦特涨 0.96%",
-    "tag": "新",
-    "summary": "12-08 国际油价小幅上涨，纽约 1 月轻质原油期货收 82.29 美元/桶（+0.86%）、伦敦 2 月布伦特收 90.75 美元/桶（+0.96%）。驱动因素是伊朗革命卫队称三艘\"违规\"油轮在霍尔木兹海峡东部触雷起火、美国对伊朗石油网络新一轮制裁、胡塞威胁袭击利雅得王国中心大厦。12-09 早间 WTI 约 82.27 美元。",
-    "why": "地缘供应中断担忧提供风险溢价，与黄金的避险退潮形成分化。",
-    "impact": "短期油价中枢上移压制通胀回落节奏；中期关注霍尔木兹通航与制裁执行力度；长期能源地缘溢价可能反复。",
-    "source": "<a href=\"https://www.cnr.cn/newscenter/native/gd/20261209/t20261209_527897901.shtml\" target=\"_blank\" rel=\"noopener\">央广网</a> · 12-09"
+    "tag": "国内通胀",
+    "title": "11 月 CPI 同比 +0.6%、PPI 同比 +5.3%，涨幅双回落",
+    "summary": "国家统计局 12-09 09:30 公布：11 月 CPI 环比 -0.2%（前值持平）、同比 +0.6%（前值 0.7%），核心 CPI 同比 +0.8% 持平；PPI 环比 -0.3%（前值 +0.7%）、同比 +5.3%（前值 5.7%）。食品价格同比 -3.7%（鲜菜 -23.6%、猪肉 -9.0%），黄金饰品由 +4.5% 转为 -8.5%。",
+    "why": "通胀温和回落为货币政策留出空间，也与美联储的通胀黏性形成对照。",
+    "impact": "PPI-CPI 剪刀差收窄至 4.7%，上游向下游传导仍不畅；国内「通胀温和 + 资金宽松 + 政策底强化」组合利于权益市场。",
+    "source": "<a href=\"https://gu.qq.com/resources/shy/news/detail-v2/index.html?t=1#/index?_tentrees_trans=0&id=SN2026120914343698df78a8\" target=\"_blank\" rel=\"noopener\">国家统计局·董莉娟解读</a> · 12-09 09:30"
    },
    {
     "idx": "10",
-    "title": "美国 10 月贸易逆差 1203 亿美元，为 2025-03 以来最高",
-    "tag": "新",
-    "summary": "美国商务部 12-08 数据：10 月商品和服务贸易逆差 1203 亿美元、环比增加 15%，为 2025 年 3 月以来最高；出口 3314 亿（+2.8%）、进口 4516 亿（+5.8%）均创历史新高。商品逆差增 146 亿至 1503 亿，服务顺差减 12 亿至 300 亿；电脑配件与半导体等资本货物进口增 145 亿、工业原材料进口增 46 亿。",
-    "why": "进口激增反映内需与 AI 相关资本开支强劲，但逆差扩大对四季度 GDP 构成拖累。",
-    "impact": "短期关注对 GDP 修正的影响；中期看关税与供应链政策反应；长期资本品进口激增印证 AI 基建投资周期。",
-    "source": "<a href=\"https://zwxx-zg.cnfin.com/xhyw/\" target=\"_blank\" rel=\"noopener\">新华社/新华财经</a> · 12-08"
+    "tag": "流动性",
+    "title": "央行隔夜逆回购净投放 570 亿，DR007 降至 1.2745%",
+    "summary": "央行 12-09 开展 2425 亿元隔夜逆回购（利率 1.25%、全额满足需求），对冲 1855 亿元到期后净投放 570 亿元。隔夜 Shibor 1.2565%（-0.35bp）、7 天 Shibor 1.276%（-0.4bp）、DR007 加权 1.2745%、GC001 1.029%。",
+    "why": "跨年资金面与政策预期是 A 股缩量环境下的底部支撑变量。",
+    "impact": "银行间流动性充裕，短端利率低位运行；叠加政治局会议「完善资本市场稳市机制」定调，机构对权益市场中长期偏乐观。",
+    "source": "<a href=\"https://www.cnstock.com/commonDetail/840287\" target=\"_blank\" rel=\"noopener\">上证报·中国证券网</a> · 12-09"
    },
    {
     "idx": "11",
-    "title": "英伟达 10-Q 补交 12-09 截止，审计机构辞任传闻未证实",
-    "tag": "新",
-    "summary": "英伟达上周五延迟发布 10-Q 并称内控存在重大缺陷但财报无误报，监管要求 5 个自然日内补交、美东 12-09（周三）为截止日。12-08 收跌 0.77% 为连续第五日下跌、累计近 17%，距 10 月高点回撤超 45%。市场传普华永道考虑辞任审计机构（尚未证实）。部分董事不愿为赶截止日仓促行事，希望留出更多时间回应财务与内控疑问；特朗普 12-08 再次批评部分参议员对英伟达\"造成损害\"。",
-    "why": "定价焦点从算力需求转向审计与财务披露安排，这类治理风险增加短线定价分歧；10-Q 补交结果本周揭晓。",
-    "impact": "短期是一个明确的风险出清节点；中期看内控缺陷整改与审计机构稳定性；长期 PE(TTM) 已压至约 14 倍，反映市场对财报可信度的折价。",
-    "source": "<a href=\"https://www.cnstock.com/commonDetail/840269\" target=\"_blank\" rel=\"noopener\">中国证券网</a> · 12-08；<a href=\"https://gu.qq.com/resources/shy/news/detail-v2/index.html?t=1#/index?_tentrees_trans=0&id=SN20261209101113a7226351\" target=\"_blank\" rel=\"noopener\">华泰期货</a> · 12-09"
+    "tag": "资金面",
+    "title": "北向资金净卖出约 270 亿，融资余额 21879 亿",
+    "summary": "12-09 北向资金整体净卖出约 270.2 亿元（沪市+深市合计口径）；截至 12-08 两市融资余额 21879.61 亿元（+0.34%）、融券余额 306.41 亿元（+1.39%）。龙虎榜显示华胜天成、四川长虹当日北向分别净卖出 5.81 亿、2.02 亿元。",
+    "why": "外资与杠杆资金的方向是判断缩量市后续动能的关键。",
+    "impact": "外资流出与南向净买入形成对比，显示资金在 A/H 之间的再平衡；融资余额温和上升显示杠杆风险可控。",
+    "source": "<a href=\"https://gu.qq.com/resources/shy/news/detail-v2/index.html?t=1#/index?_tentrees_trans=0&id=SN20261209082047975b2115\" target=\"_blank\" rel=\"noopener\">行情数据·投资日历</a> · 12-09"
    },
    {
     "idx": "12",
-    "title": "量子计算概念股 12-08 剧烈分化：昆腾涨 7%，SEALSQ 跌超 21%",
-    "tag": "新",
-    "summary": "12-08 美股量子计算概念剧烈分化：昆腾涨 7.03%、IBM 涨 6.76%，而 Quantum X Labs 跌 29.38%、SEALSQ 跌 21.24%。受英国 ProQure 项目合同带动 IonQ 盘中一度涨超 6%、收涨约 0.7%；\"后量子安全\"概念 IBM 高开低走收跌 0.93%。A 股 12-09 量子科技反复走强，长虹美菱 4 连板为全市场最高板。",
-    "why": "Anthropic 密码禁令使后量子密码迁移窗口前置，但概念股分化显示资金对纯概念与有订单标的的区分。",
-    "impact": "短期主题热度高、龙头与跟风股差距拉大；中期关注订单与政策落地；长期后量子迁移是确定性趋势但节奏不确定。",
-    "source": "<a href=\"https://stock.eastmoney.com/a/202612093950678118.html\" target=\"_blank\" rel=\"noopener\">东方财富</a> · 12-09"
+    "tag": "资金面",
+    "title": "科创50ETF 单日成交 109.59 亿居首，被大资金连续爆买",
+    "summary": "12-09 唯一收红的科创50（+1.09%）相关 ETF 成交 109.59 亿元、居全市场首位，被大资金连续 5 波买入。Choice 数据显示当日资金净流入前十含海光信息、长鑫科技、中国长城、神州信息、中科曙光等，海光信息净流入 10.41 亿元居首。",
+    "why": "在 4463 只个股下跌的交易日，资金集中于半导体设备与国产算力方向。",
+    "impact": "存储涨价（三星 Q4 DRAM 提价约 20%）+ 设备资本开支上修（台积电 600–640 亿美元）构成两条可验证产业线索；短期需防议息扰动下的追高风险。",
+    "source": "<a href=\"https://news.qq.com/rain/a/20261209A0DGRL00\" target=\"_blank\" rel=\"noopener\">腾讯新闻·科创50</a>；<a href=\"https://finance.sina.cn/2026-12-09/detail-inkcppkn5642832.d.html\" target=\"_blank\" rel=\"noopener\">新浪财经·资金风向标</a>",
+    "time": "12-09"
    },
    {
     "idx": "13",
-    "title": "美联储决议前市场情绪：加息 25bp 近乎确定，就业降温对冲通胀黏性",
-    "tag": "新",
-    "summary": "市场对美联储 12-09（美东）加息 25bp 至 4.00%–4.25% 的定价约 93.6%–95%，焦点在 2027 点阵图与声明措辞。基本面矛盾：11 月非农 -0.6 万（预期 +9 万）、前两月下修 7.8 万、失业率 4.0%，显示就业降温；但 10 月核心 PCE 同比 3.3%（2023-11 以来新高）、Q3 GDP 上修共同支撑加息。OIS 显示 2027 年 7 月前累计再加息约 80bp。",
-    "why": "\"就业弱+通胀黏\"的组合让本次决议的前瞻指引比加息本身更重要，点阵图 2027 终点将主导债市与成长股定价。",
-    "impact": "短期决议落地或引发波动，摩根士丹利 Wilson 表示若因无指引导致抛压将逢低买入；中期关注 CPI（12-10）对 2027 路径的二次修正；长期高利率环境延续压制估值。",
-    "source": "<a href=\"https://www.cnstock.com/commonDetail/838759\" target=\"_blank\" rel=\"noopener\">上证报·中国证券网</a> · 12-04；<a href=\"https://finance.sina.com.cn/money/bond/2026-11-25/doc-inizykqc4133048.shtml\" target=\"_blank\" rel=\"noopener\">新华财经</a> · 11-25"
+    "tag": "利率定价",
+    "title": "CME FedWatch：加息 25bp 概率 94.9%，2027 路径是真正博弈",
+    "summary": "北京时间 12-10 03:00 公布年内最后一次利率决议。CME FedWatch 显示加息 25bp 至 4.00%–4.25% 概率 94.9%、50bp 约 5.1%；到 2027 年 1 月累计加息 25bp 概率 29.5%、50bp 67%、75bp 3.5%。9 月点阵图显示 2026/2027 年底利率中值均 4.1%。",
+    "why": "加息本身已被完全定价，点阵图对 2027 年的指引才是波动源。",
+    "impact": "摩根大通/美银预计三连加至 4.50%–4.75%，高盛/大摩/瑞银预计 3 月见顶，花旗预计下半年转降息；多数策略师认为意外偏鹰。决议次日 11 月 CPI 重要性被部分策略师认为高于决议本身。",
+    "source": "<a href=\"https://gu.qq.com/resources/shy/news/detail-v2/index.html?t=1#/index?_tentrees_trans=0&id=SN20261209083158975b243e\" target=\"_blank\" rel=\"noopener\">CME FedWatch·财联社</a> · 12-09"
    },
    {
     "idx": "14",
-    "title": "存储芯片股高开低走，费半从涨 1.5% 转收跌 0.65%",
-    "tag": "新",
-    "summary": "12-08 美股存储芯片股高开低走、多数收跌：费城半导体指数从盘中涨 1.5% 转为收跌 0.65%、跑输大盘，AMD 跌超 2%、美光跌近 2%、闪迪跌逾 1%，SK 海力士逆势涨超 2%；博通涨 0.59%、高通涨 0.49%、台积电跌 0.93%。投行下调美光、三星、SK 海力士目标价，\"存储见顶\"担忧发酵并传导至 12-09 日韩与 A 股芯片股。",
-    "why": "半导体与大盘背离，是本轮反弹\"结构分化\"的核心证据：软件与网安领涨、存储链承压。",
-    "impact": "短期压制芯片情绪并拖累 A 股成长指数；中期关注存储价格周期与国产替代（光刻机、半导体设备逆势走强）的对冲；长期 AI 算力链性价比出清仍是中期底部基础。",
-    "source": "<a href=\"https://news.youth.cn/gj/202612/t20261209_17005776.htm\" target=\"_blank\" rel=\"noopener\">中国青年网</a> · 12-09；<a href=\"https://gu.qq.com/resources/shy/news/detail-v2/index.html#/?id=nesSN2026120909120298df144f&s=b\" target=\"_blank\" rel=\"noopener\">腾讯证券</a> · 12-09"
+    "tag": "信用市场",
+    "title": "VIX 高悬 23、信用利差走阔，AI 融资端成隐形风险",
+    "summary": "VIX 12-07 收 23.26（+7.34%）、12-09 决议日在 22–23 区间，在季节性收窄的 12 月仍守 20 上方。投资级 CDS 指数升至 60.379、高收益 372.698、CCC 利差约 1135bp，数据中心相关利差重回 500bp 上方。标普500 一个月实际波动率近 28%，VIX 约 22 意味着约 6 个百分点的负波动率风险溢价。",
+    "why": "信用市场未跟上股市反弹，是风险偏好的领先信号。",
+    "impact": "高盛 Delta One 主管 Rich Privorotsky 把「信贷再度转弱」列为削减股票多头的最明确信号；风险核心在 AI 资本开支的融资端而非波动率本身。",
+    "source": "<a href=\"https://gu.qq.com/resources/shy/news/detail-v2/index.html?t=1#/index?_tentrees_trans=0&id=SN20261208085800a4cb5986\" target=\"_blank\" rel=\"noopener\">新华财经·VIX/信用利差</a> · 12-08/09"
    },
    {
     "idx": "15",
-    "title": "中概股金龙指数微涨 0.06%，个股走势分化",
-    "tag": "新",
-    "summary": "12-08 纳斯达克中国金龙指数微涨 0.06%，个股分化：哔哩哔哩涨 3.78%、拼多多涨 2.85%、好未来涨 3.72%、BOSS 直聘涨 3.07%、腾讯控股 ADR 涨 2.18%、阿里巴巴涨 0.59%、京东涨 0.89%；百度跌 1.8%、携程跌 1.56%、理想汽车跌 6.21%、蔚来跌 2.11%、小鹏跌 1.60%。",
-    "why": "中概股整体持平但结构分化明显，内容平台与新能源车企走势背离。",
-    "impact": "短期反映中美关系与消费预期的边际变化；中期关注平台经济政策与消费复苏；长期中概股定价仍受地缘与流动性双重影响。",
-    "source": "<a href=\"https://stock.eastmoney.com/a/202612093950678118.html\" target=\"_blank\" rel=\"noopener\">东方财富</a> · 12-09；<a href=\"https://www.jwview.com/jingwei/html/12-09/699963.shtml\" target=\"_blank\" rel=\"noopener\">中新经纬</a> · 12-09"
+    "tag": "公司业绩",
+    "title": "新思科技 Q4 营收超预期涨超 7%，博通盘后披露财报",
+    "summary": "12-09 新思科技第四财季营收 26.12 亿美元（同比 +16%）、调整后 EPS 4.42 美元均超预期，在手订单约 140 亿美元（环比增逾 30 亿），盘前涨超 6%~7%；Lululemon 因 Q3 同店销售 -13% 并下调全年指引跌超 8%；游戏驿站营收不及预期并清仓全部比特币持仓跌约 5%；三星 145 亿美元收购摩丁制造、标的盘前涨约 23%。博通于美东 12-09 盘后公布业绩。",
+    "why": "个股业绩与事件是盘前科技板块分化的重要来源。",
+    "impact": "新思科技超预期为 EDA/半导体 IP 链条提供正面信号；博通盘后业绩将影响 12-10 亚洲半导体板块情绪。",
+    "source": "<a href=\"https://www.nbd.com.cn/articles/2026-12-09/4673834.html\" target=\"_blank\" rel=\"noopener\">每经网·盘前要闻</a> · 12-09"
    }
   ],
   "geo": [
    {
     "idx": "01",
-    "title": "英法德乌领导人在伦敦会谈，讨论俄冻结资产援乌与和平计划",
-    "tag": "新",
-    "summary": "12-08 英国首相斯塔默在唐宁街 10 号与乌克兰总统泽连斯基、法国总统马克龙、德国总理默茨举行一个多小时会谈。唐宁街发言人称欧洲必须与乌克兰站在一起、加强乌能源设施防御，需要\"公正且持久的和平\"和强有力对乌安全保障；各方讨论利用俄被冻结资产支持乌重建的\"积极进展\"，并指示国家安全事务助理今后几天继续磋商。",
-    "why": "BBC 分析欧洲既想支持乌克兰又怕美国甩手，在斡旋中\"走钢丝\"；冻结资产援乌是实质推进方向。",
-    "impact": "短期关注助理级磋商的和平计划修订；中期看冻结资产使用的法律与执行路径；长期欧洲\"补位\"能否改变战场态势仍待观察。",
-    "source": "<a href=\"https://www.xinhuanet.com/world/20251209/ce1d984608e24a5ea6f468ca3d73ff7f/c.html\" target=\"_blank\" rel=\"noopener\">新华社/新华网</a> · 12-09；<a href=\"https://zjrb.zjol.com.cn/html/2025-12/10/content_3872397.htm\" target=\"_blank\" rel=\"noopener\">浙江日报</a> · 12-09"
+    "tag": "俄乌",
+    "title": "俄美讨论圣诞前完成大规模换俘，谈判轨道仍停滞",
+    "summary": "相对早间已推「伦敦会谈」的新增：美特使库什纳 12-08 称与威特科夫同俄总统助理乌沙科夫通话，讨论完成俄乌大规模换俘的准备，希望圣诞节前完成；双方还谈及俄欧接触与安全架构设想。俄副外长里亚布科夫 12-09 称欧洲正「非常用力地破门」挤进谈判，阿布扎比下一轮何时举行「完全没有定论」，目前仅处于落实战俘人道交换阶段。",
+    "why": "换俘是当下唯一在动的实质议题，谈判核心分歧仍未破解。",
+    "impact": "停火卡在「先停火还是先撤军」；俄方拒绝立即停火、泽连斯基愿沿接触线停火。美方希望制订统揽政治、军事、经济的冲突解决计划。",
+    "source": "<a href=\"https://www.sohu.com/a/1112416376_114911\" target=\"_blank\" rel=\"noopener\">参考消息·俄新社</a>；<a href=\"https://ysxw.cctv.cn/article.html?toc_style_id=feeds_default&item_id=9637974767565922109&channelId=1119\" target=\"_blank\" rel=\"noopener\">央视新闻</a>",
+    "time": "12-08/09"
    },
    {
     "idx": "02",
-    "title": "泽连斯基明确拒绝\"以土地换安全\"，要求具法律约束力安全保障",
-    "tag": "新",
-    "summary": "12-08 泽连斯基在线上记者会表示，依据乌克兰宪法和国际法\"无权割让领土\"，以领土换安全也不在考虑范围。称美方原 28 点计划已缩减为 20 点、\"对乌不利的点已被撤回\"，但领土复杂问题未达妥协；要求与美国单独签署须经国会批准的\"具有法律约束力\"的安全保障协议，不满足于《布达佩斯备忘录》式承诺。",
-    "why": "领土与安全保障是谈判两大分歧，泽连斯基的强硬表态既是原则立场，也是影响新一届美国国会的策略。",
-    "impact": "短期关注 12-09 晚修改稿提交美方；中期看美方是否接受法律约束承诺；长期领土问题若无妥协，停火进程难实质突破。",
-    "source": "<a href=\"https://zjrb.zjol.com.cn/html/2025-12/10/content_3872397.htm\" target=\"_blank\" rel=\"noopener\">新华社/浙江日报</a> · 12-09"
+    "tag": "俄乌",
+    "title": "泽连斯基首次公开抨击特朗普政府：施压对象应是俄罗斯",
+    "summary": "12-08 泽连斯基在赫尔辛基表示，美国施压对象应是俄罗斯而非乌克兰，「向我们施压不会奏效」。据 Politico 采访，他称特朗普政府「希望乌克兰输掉这场战争」，系其首次公开抨击美国政府。特朗普 12-07 敦促国会通过新拨款法案，警告若政府停摆将从欧洲、亚洲、非洲撤回美军并停止对外援助；现行拨款 12-11 到期。",
+    "why": "美乌公开摩擦升级，与拨款大限叠加，威胁援乌可持续性。",
+    "impact": "美防长起草备忘录准备暂停对乌援助并从欧洲撤出数千名美军（未签署）；若断供成真将改变战场态势与欧洲安全格局。",
+    "source": "<a href=\"https://news.yunnan.cn/system/2026/12/09/034212698.shtml\" target=\"_blank\" rel=\"noopener\">央视新闻·云南网</a> · 12-09"
    },
    {
     "idx": "03",
-    "title": "泽连斯基将\"和平计划\"一分为三，称愿 60 至 90 天内举行选举",
-    "tag": "新",
-    "summary": "12-09 泽连斯基披露，经多方修改，美方初版 28 点\"和平计划\"已拆为三份文件：20 点框架协议、美欧对乌安全保障文件、战后重建文件，计划 12-10 提交美方。他称安全保障或\"类同\"北约第五条集体防御条款，并表示若美欧保障选举安全，乌方愿在 60 至 90 天内举行选举；同时承认眼下美欧都不希望乌加入北约。12-09 他赴罗马会晤意大利总理梅洛尼。",
-    "why": "把一揽子计划拆成三份文件，是降低谈判难度的技术性调整；选举承诺则回应美方对\"民主程序\"的关切。",
-    "impact": "短期关注 12-10 提交后的美方反馈；中期看三份文件能否分别达成；长期北约入约无共识仍是结构性障碍。",
-    "source": "<a href=\"https://www.zaobao.com.sg/realtime/world/story20251210-7941519\" target=\"_blank\" rel=\"noopener\">联合早报（引新华社/基辅独立报）</a> · 12-09"
+    "tag": "俄乌",
+    "title": "乌克兰首次用 AI 拦截无人机击落俄「天竺葵-5」",
+    "summary": "12-08 乌克兰国防部宣布首次成功使用搭载人工智能的拦截无人机，击落俄罗斯喷气式「天竺葵-5」无人机。12-09 为俄乌战争第 1750 天，基辅大面积断电、部分城区一天停电近 20 小时，俄军加快打击能源设施，西部利沃夫等州轮流停电。",
+    "why": "AI 拦截无人机的实战首秀是战场技术演进的重要节点。",
+    "impact": "能源设施成为主要打击目标，民生与战争耐压能力成为变量；AI 反无人机或改变低成本消耗战的攻防平衡。",
+    "source": "<a href=\"https://mil.sohu.com/a/1112562267_122011502\" target=\"_blank\" rel=\"noopener\">搜狐军事·12-09 俄乌</a> · 12-08/09"
    },
    {
     "idx": "04",
-    "title": "特朗普威胁政府停摆即撤军停援，欧洲\"补位\"援乌",
-    "tag": "新",
-    "summary": "美国联邦拨款 12-11 午夜到期、两院尚未一致。特朗普 12-07 称若停摆将从亚洲、欧洲（含乌克兰与北约）、非洲撤军并停止一切对外援助；国防部长赫格塞思已准备暂停援乌、从欧洲撤出数千名美军的备忘录草案（未签署）。泽连斯基 12-08 在赫尔辛基回应\"施压对象应是俄罗斯\"；佩斯科夫称俄方认为停援将使冲突更早结束、目前未就新年前三方会谈达成具体协议。欧洲方面英国宣布明年 1 月起交付新一批\"风暴之影\"巡航导弹、挪威拨出超 85 亿美元、荷兰追加 3.8 亿美元。",
-    "why": "美方把拨款危机与军事外交挂钩，欧洲以实际军援补位，跨大西洋分工正在重构。",
-    "impact": "短期关注 12-11 拨款截止与备忘录是否签署；中期看欧洲补位能否填补美援缺口；长期美欧在俄乌问题上的分歧公开化。",
-    "source": "<a href=\"https://news.qq.com/rain/a/20261209A04XPB00\" target=\"_blank\" rel=\"noopener\">腾讯新闻·新华社</a> · 12-09；<a href=\"https://news.cri.cn/20261208/a37534ec-c744-4bbe-8ad9-1ad60250c41f.html\" target=\"_blank\" rel=\"noopener\">国际在线</a> · 12-08"
+    "tag": "欧洲",
+    "title": "瑞典首次海外部署「爱国者」，13 国同意开启乌入盟谈判",
+    "summary": "12-07 瑞典接替荷兰，首次在海外（波兰热舒夫）部署「爱国者」系统保护北约后勤枢纽。12-08 欧盟 27 国中 13 个同意与乌克兰、摩尔多瓦开启最后两组入盟谈判；欧盟考虑从 3950 亿欧元危机基金追加对乌资金（德国支持、特定多数票批准贷款提案）。欧盟另向乌提供额外 3700 万欧元人道援助。",
+    "why": "欧洲从外交表态转向实际军事部署与资金安排，承担更多援乌责任。",
+    "impact": "在美方可能断供背景下，欧洲的军事与财政承接能力成为乌方持续抵抗的关键；整体预算仍需一致同意，存在内部协调难度。",
+    "source": "<a href=\"https://mil.sohu.com/a/1112562267_122011502\" target=\"_blank\" rel=\"noopener\">搜狐军事</a> · 12-08"
    },
    {
     "idx": "05",
-    "title": "安理会否决加沙人道停火草案：13 票赞成，美国反对",
-    "tag": "新",
-    "summary": "联合国安理会 12-08 表决阿联酋提交的加沙局势决议草案，内容包括呼吁人道主义停火、依据国际人道法保护平民、立即无条件释放被扣押人员。15 国中 13 票赞成、英国弃权、美国反对，因常任理事国否决未通过。美方称停火将使加沙落入哈马斯控制；阿联酋、巴勒斯坦、俄罗斯、哈马斯强烈批评，俄代表称投票日是\"中东最黑暗的日子之一\"。古特雷斯在表决前警告加沙陷入\"不断加剧的人道主义梦魇\"。",
-    "why": "这是美国年内第三次阻挠加沙停火（10 月否决、11 月弃权后通过\"人道暂停\"），安理会人道斡旋机制再度受阻。",
-    "impact": "短期关注后续是否再提新草案；中期看停火与重建前提（哈马斯解除武装、以军撤出）分歧；长期人道危机外溢风险上升。",
-    "source": "<a href=\"https://export.shobserver.com/toutiao/html/690707.html\" target=\"_blank\" rel=\"noopener\">新华社/上观新闻</a> · 12-09"
+    "tag": "中东",
+    "title": "伊朗宣布 12-09 全国放假一天节能，通胀超 90% 货币创新低",
+    "summary": "因美国海上封锁与制裁加剧天然气、药品短缺，伊朗政府宣布 12-09 为全国公共假日以节约燃料并阻断流感传播：政府机构停摆、学校线上授课、体育场馆关闭三天，执法/医疗/部分银行继续运营。伊朗通胀率超 90%、本币汇率创历史新低；总统佩泽希齐扬呼吁民众减少 20% 能耗，称可每日节省约 180 万桶石油当量。",
+    "why": "制裁与封锁从宏观层面外溢至民生与能源供应，是伊朗内部承压的直接证据。",
+    "impact": "德黑兰与华盛顿围绕霍尔木兹持续对峙，能源价格地缘溢价短期难消；流感疫苗供应延迟加剧公共卫生压力。",
+    "source": "<a href=\"https://finance.sina.com.cn/stock/usstock/c/2026-12-09/doc-inkcpxyz6256539.shtml\" target=\"_blank\" rel=\"noopener\">新浪财经·环球市场播报</a> · 12-09 19:50"
    },
    {
     "idx": "06",
-    "title": "洪灾毁坏加沙逾 10 万顶帐篷，逾 22 万人受灾",
-    "tag": "新",
-    "summary": "12-08 联合国人道协调厅警告，冬季暴雨与强风毁坏加沙逾 10.36 万顶帐篷、1000 多处临时避难点受灾，自 12-06 以来 500 多处安置点住所受损、200 多处厕所受影响，逾 22 万人受灾。加沙约七成人口（140 万）栖身 25 万顶帐篷，以方\"黄线\"以西可居区占比已从协议 47% 压缩至 35%；1721 处避难点仅 6 处有公用供暖、88 处有公用照明。资金不足与以方限制使物资只能部分满足需求。",
-    "why": "第四个冬季的极端天气把\"帐篷城\"脆弱性暴露无遗，供暖供电供排水条件恶劣，去年冬天曾有 10 多人冻死。",
-    "impact": "短期关注救援物资准入与发电机燃油；中期看重建资金与\"黄线\"调整；长期临时安置不可持续，重建是根本出路。",
-    "source": "<a href=\"https://news.yunnan.cn/system/2026/12/08/034212295.shtml\" target=\"_blank\" rel=\"noopener\">新华社/云南网</a> · 12-08；<a href=\"https://news.qq.com/rain/a/20261209A0303N00\" target=\"_blank\" rel=\"noopener\">央视网</a> · 12-09"
+    "tag": "中东",
+    "title": "霍尔木兹三艘油轮触雷起火，卡塔尔 LNG 船遭袭",
+    "summary": "伊朗革命卫队称 12-08 晚两艘油轮在霍尔木兹海峡以东触雷爆炸起火，当时在美军战机掩护下试图走「未经授权的南部航线」；金十数据另记三艘油轮触雷、一艘卡塔尔 LNG 船遭袭起火，富查伊拉石油转运受扰风险上升。伊朗警告「军事护航或美军保证都无法确保违规航行安全」。",
+    "why": "美军护航与伊朗管控形成直接对峙，航运安全与保险成本上升。",
+    "impact": "油价获地缘托底（WTI 约 82 美元、布伦特约 91 美元）；若海峡通行进一步受限，全球 LNG 与原油运输成本将显著抬升。",
+    "source": "<a href=\"https://news.qq.com/rain/a/20261209A04VP000\" target=\"_blank\" rel=\"noopener\">腾讯新闻·新华社</a>；<a href=\"https://flash.jin10.com/detail/20261209060741067800\" target=\"_blank\" rel=\"noopener\">金十·中东跟踪</a>",
+    "time": "12-08 晚"
    },
    {
     "idx": "07",
-    "title": "黎巴嫩总统签署法令：涉真主党爆炸物案移交司法委员会",
-    "tag": "新",
-    "summary": "12-08 黎巴嫩总统奥恩签署法令，将 10 月查获数百公斤爆炸物案（涉 13 名真主党成员）移交司法委员会审理，明确表示不撤回决定。奥恩称黎巴嫩不能允许某一方凌驾于其他各方之上，政府反对的是该组织\"拥有武器\"而非参政。真主党支持者自 12-01 起持续抗议；真主党领导人卡西姆称在以军占领黎南部前提下不会解除武装。",
-    "why": "司法委员会裁决不得上诉，是黎巴嫩国家队武器问题的强硬处置，与真主党立场正面冲突。",
-    "impact": "短期关注抗议升级与司法委员会审理进程；中期看是否引发政治危机；长期涉及黎巴嫩国家权力与真主党武装的结构性矛盾。",
-    "source": "<a href=\"https://world.people.com.cn/\" target=\"_blank\" rel=\"noopener\">新华社/人民网</a> · 12-08；<a href=\"https://news.qq.com/rain/a/20261208A0CZ7F00\" target=\"_blank\" rel=\"noopener\">腾讯新闻</a> · 12-08"
+    "tag": "中东",
+    "title": "伊朗外长称核武器禁令「已不复存在」，军方进入全面战备",
+    "summary": "12-07 塔克·卡尔森访谈中，伊朗外长阿拉格齐称已故最高领袖哈梅内伊禁止核武器的教令「已不复存在」，并称伊朗在与美以冲突后「更强大、已排除技术缺陷」。伊朗军方多名高层 12-08 密集发声，称武装力量已进入全面战备，若敌方重燃战火将猛烈反击、打击范围「或延伸至地区以外」。最高领袖穆杰塔巴 12-09 发书面声明指美以企图挑拨伊朗各族关系。",
+    "why": "核威慑表述变化与全面战备表态，标志伊朗对峙姿态升级。",
+    "impact": "与美方「极限施压」形成螺旋升级；需注意此类表态属伊方单方口径，实际政策以官方行为为准。",
+    "source": "<a href=\"https://news.qq.com/rain/a/20261209A04VP000\" target=\"_blank\" rel=\"noopener\">腾讯新闻</a>；<a href=\"https://www.zaobao.com.sg/news/world/story20261209-10130195\" target=\"_blank\" rel=\"noopener\">联合早报</a>",
+    "time": "12-07/09"
    },
    {
     "idx": "08",
-    "title": "沙特联军空袭萨那 4 座电站，胡塞威胁袭击利雅得王国中心大厦",
-    "tag": "新",
-    "summary": "12-08 也门胡塞武装称沙特主导的多国联军当日下午空袭萨那 4 座最主要电站（发电站与变电站），当晚萨那多地剧烈爆炸；胡塞公开威胁袭击利雅得地标王国中心大厦，称其为\"合法打击目标\"。沙特称海米斯穆谢特一处天然气站 12-08 遭胡塞无人机袭击、4 人受伤。",
-    "why": "也门—沙特冲突显著升级，能源设施与首都地标成为互相威胁目标，外溢至红海航运与油价。",
-    "impact": "短期推高油价地缘溢价（WTI +0.86%）；中期关注利雅得目标是否遭实际袭击；长期也门战场与美伊局势联动，增加中东整体风险。",
-    "source": "<a href=\"https://www.cls.cn/subject/10986\" target=\"_blank\" rel=\"noopener\">财联社·央视国际时讯</a> · 12-08"
+    "tag": "中东",
+    "title": "美 OFAC 制裁涉伊运输网络，贝森特称「清算时刻」",
+    "summary": "12-08 美财政部 OFAC 宣布制裁一个涉伊「非法运输协助网络」（含个人、实体、船只），称其通过掩护公司与货代运输价值数亿美元伊朗石油。财长贝森特称「未来 100 天是对伊朗制裁的清算时刻」「确保它一滴石油都卖不出去」，预计到明年 3 月一年内伊朗经济萎缩约 25%；若伊朗攻击将面临「毁灭性回应」。",
+    "why": "制裁从金融与航运两端加码，是对伊施压的实质性升级。",
+    "impact": "伊朗石油出口进一步受限，全球原油供应端的不确定性上升；同时加剧伊朗内部经济与民生危机。",
+    "source": "<a href=\"https://news.qq.com/rain/a/20261209A04VP000\" target=\"_blank\" rel=\"noopener\">腾讯新闻·新华社</a> · 12-08"
    },
    {
     "idx": "09",
-    "title": "沙特联军称拦截胡塞射向利雅得两枚弹道导弹，一大楼受损",
-    "tag": "新",
-    "summary": "新华社利雅得 12-09 消息：沙特主导的多国联军发言人图尔基·马利基 12-09 凌晨称，联军当天拦截并摧毁胡塞武装射向利雅得的两枚弹道导弹，事件造成利雅得一栋大楼受损、相关部门正评估。此前 12-06 利雅得费萨利亚塔已遭无人机袭击；沙特表示将在数日内恢复从地中海装载石油。",
-    "why": "对首都的导弹袭击被拦截但造成建筑受损，显示防空并非密不透风；沙特原油出口路线调整值得关注。",
-    "impact": "短期关注报复升级与人员伤亡；中期看地中海出口恢复对油价影响；长期沙特本土安全与能源通道稳定性下降。",
-    "source": "<a href=\"https://world.people.com.cn/\" target=\"_blank\" rel=\"noopener\">新华社/人民网</a> · 12-09；<a href=\"https://finance.sina.com.cn/jjxw/2026-12-09/doc-inkcnsey2454893.shtml\" target=\"_blank\" rel=\"noopener\">新浪财经</a> · 12-09"
+    "tag": "中东",
+    "title": "以媒曝特朗普拒接内塔尼亚胡电话，无意短期打击伊朗",
+    "summary": "以色列第 12 频道 12-07 援引白宫与国防部官员称，内塔尼亚胡有意对伊朗发起新军事行动、上周致电特朗普遭拒接；特朗普高级顾问称其「试图炮制一场战争」。白宫否认该报道，称特朗普上周实际与组阁中的正直党领袖埃森科特通话，后者称「不存在立即打击伊朗的必要性」，特朗普表示赞同。",
+    "why": "美以在「是否打伊朗」上的分歧公开化，影响中东局势走向。",
+    "impact": "据报道看待（白宫已否认部分内容）；特朗普倾向「对接以色列下一届政府」而非内塔尼亚胡，短期军事行动概率下降。",
+    "source": "<a href=\"https://m.thepaper.cn/newsDetail_forward_34657308\" target=\"_blank\" rel=\"noopener\">澎湃新闻</a>；<a href=\"http://www.npypnews.com/2026-12/09/content_2422597.htm\" target=\"_blank\" rel=\"noopener\">新华社·延平新闻网</a>",
+    "time": "12-07/08"
    },
    {
     "idx": "10",
-    "title": "美对伊朗石油网络新一轮制裁，贝森特称 12 月底石油收入归零",
-    "tag": "进展",
-    "summary": "相对 12-08 已推\"伊朗最高领袖未授权核谈\"的新进展：美财政部 OFAC 12-08 对协助伊朗运输石油的全球网络（涉个人、实体、船只，称涉数亿美元伊朗石油）实施新一轮制裁。财长贝森特称将\"确保它一滴石油都卖不出去\"、预计到 12 月底伊朗将失去全部石油收入。伊朗外交部 12-07 回应收紧制裁\"只能表明他们在追求非法目标方面陷入绝望\"。",
-    "why": "制裁从金融与航运网络入手，试图切断伊朗石油收入；但此前 6 月谅解备忘录已因双方互指违约而失效。",
-    "impact": "短期推高油价地缘溢价；中期关注伊朗反制与霍尔木兹通航；长期经济施压能否迫使伊朗回到谈判桌仍不确定。",
-    "source": "<a href=\"https://finance.sina.com.cn/jjxw/2026-12-09/doc-inkcnsey2454893.shtml\" target=\"_blank\" rel=\"noopener\">新华社/新浪财经</a> · 12-09；<a href=\"https://www.cls.cn/subject/10986\" target=\"_blank\" rel=\"noopener\">财联社</a> · 12-09"
+    "tag": "中东",
+    "title": "以色列组阁接近完成，埃森科特最快 12-10 就任总理",
+    "summary": "12-06 正直党领袖埃森科特宣布完成组阁、结束内塔尼亚胡执政取得进展，最快 12-10 就任总理（仍需议会批准）。正直党表态支持「配合美国对伊朗新一轮军事行动」，但埃森科特此前称当前无军事打击必要、优先控制或销毁剩余浓缩铀；以防长卡茨称组阁意在「阻止打伊朗」，正直党反驳。内塔尼亚胡号召支持者抗议、誓言阻止新政府宣誓。",
+    "why": "以色列政局更替直接关系对伊政策与加沙停火执行。",
+    "impact": "新政府能否获议会批准仍存变数；政策取向从「立即打击」转向「管控浓缩铀」有助短期降温，但组阁博弈本身带来不确定性。",
+    "source": "<a href=\"https://flash.jin10.com/detail/20261209060741067800\" target=\"_blank\" rel=\"noopener\">金十·中东跟踪</a>；<a href=\"https://news.qq.com/rain/a/20261209A04VP000\" target=\"_blank\" rel=\"noopener\">腾讯新闻</a>",
+    "time": "12-06/09"
    },
    {
     "idx": "11",
-    "title": "三艘油轮霍尔木兹触雷，美军被曝重估\"战胜\"伊朗标准",
-    "tag": "进展",
-    "summary": "相对 12-08 已推\"三油轮触雷\"的新增：伊朗革命卫队与海军 12-08 声明三艘\"违规\"油轮在海峡东部触雷起火，其中两艘在美军战斗机空中掩护下试图经未授权航线通过，革命卫队强调军事护航无法保证违规船只安全。另据 CNN 12-07 报道，美军中央司令部司令库珀要求幕僚研究白宫可能接受的多种\"胜利\"情形并倒推军事任务，被前参联会分析师称为文职领导层缺乏明确战略的证据；官员透露伊朗无妥协迹象，美军多次准备大规模打击又在行动前几天被叫停，F-16 战机 12-04 在海峡附近被友机误击坠毁、飞行员获救。",
-    "why": "重估\"胜利\"标准被视为寻找退路的前期准备，反映九个月冲突后美方战略困境。",
-    "impact": "短期关注海峡通航与美军行动；中期看\"胜利\"定义调整是否意味降级；长期美伊冲突的终局形式仍无共识。",
-    "source": "<a href=\"https://finance.sina.com.cn/jjxw/2026-12-09/doc-inkcnsey2454893.shtml\" target=\"_blank\" rel=\"noopener\">新华社/新浪财经</a> · 12-09；<a href=\"https://big5.cri.cn/gate/big5/news.cri.cn/20261208/2fb100ff-88c9-41e3-ba05-08a73c5e0c0b.html\" target=\"_blank\" rel=\"noopener\">国际在线·闪评</a> · 12-08"
+    "tag": "加沙",
+    "title": "加沙停火分歧未解：国际稳定部队获批准进驻，暴雨淹没 10 万顶帐篷",
+    "summary": "12-09 报道：国际稳定部队（首任司令杰弗斯少将）已获批准进驻，但进展「完全取决于双方是否兑现承诺」；哈马斯坚持武器「只交给占领结束后的巴勒斯坦国政府」，以色列坚持哈马斯先缴械才启动重建。印尼表态愿派约 8000 人并争取副司令、红线是支持独立巴勒斯坦国。暴雨淹没加沙约 10 万顶帐篷，200 万人仍挤在三分之一的土地上。",
+    "why": "停火名义下人道危机与解除武装分歧持续，国际部队是执行关键。",
+    "impact": "以军 12-06 空袭打死哈马斯军事部门负责人萨比赫等 4 名高级成员，停火后 14 个月被击毙的卡桑旅高级指挥官数量超过此前两年总和；冬季物资进入成为国际施压焦点。",
+    "source": "<a href=\"https://news.qq.com/rain/a/20261208A0ASN500\" target=\"_blank\" rel=\"noopener\">腾讯新闻·路透/阿拉伯新闻网</a>；<a href=\"https://mil.sohu.com/a/1112153751_121609000\" target=\"_blank\" rel=\"noopener\">搜狐军事</a>",
+    "time": "12-08/09"
    },
    {
     "idx": "12",
-    "title": "俄强烈抗议日本北海道部署高超音速导弹，警告补偿性反制",
-    "tag": "新",
-    "summary": "俄外交部网站 12-08 通报，日本计划年底前在北海道上富良野驻屯地长期部署配备高超音速弹头的导弹系统（日本陆自\"25式高速滑翔弹\"，射程数百公里，装备 12-03 已运抵、计划 11 日部署），该地距俄方控制的库纳希尔岛（日称国后岛）约 200 公里，俄方称\"绝对不可接受\"、将对俄安全构成直接威胁，若实施将采取补偿性反制措施。俄已于 12-07 向日本驻俄使馆提出抗议。",
-    "why": "俄日因北方四岛（俄称南千岛群岛）争议至今未缔结和平条约，导弹部署使领土争端叠加军事对抗。",
-    "impact": "短期关注 12-11 部署是否与俄反制同步；中期看东北亚军备竞赛升级；长期俄日关系缓和前景更远。",
-    "source": "<a href=\"https://news.yunnan.cn/system/2026/12/09/034213160.shtml\" target=\"_blank\" rel=\"noopener\">新华网/云南网</a> · 12-09"
+    "tag": "中美",
+    "title": "美方放风对华关税上限 20%，谈判破裂威胁提至 40%（尚未落地）",
+    "summary": "USTR 11-25 公布、12-03 联邦公报刊登针对「制造业结构性产能过剩」的 301 拟议措施：中国大陆未列附件商品最高 20%、附件A 最高 10%、附件B（30-For-30 清单）豁免；若双边沟通失败，备选最高 40%。书面意见截止 2027-01-05、听证 01-25，目前无生效日期。美贸易代表格里尔 12-03 称考虑将对华平均关税从约 25% 提至 45%（同样未落地）。",
+    "why": "关税处于拟议阶段而非已生效，需严格区分「上限口径」与「最终税率」。",
+    "impact": "中方回应互打关税战难有赢家、分歧应协商解决；中方暂停 24% 对美加征关税至 2027-01-10、美方 301 豁免延至 2027-01-09，下一个「悬崖」在 2027 年 1 月上旬。",
+    "source": "<a href=\"https://news.qq.com/rain/a/20261209A0CHRN00\" target=\"_blank\" rel=\"noopener\">腾讯新闻·拟议措施</a>；<a href=\"https://sputniknews.cn/20261203/1074455615.html\" target=\"_blank\" rel=\"noopener\">卫星社·格里尔</a>",
+    "time": "11-25 至 12-09"
    },
    {
     "idx": "13",
-    "title": "中俄第二十一轮战略安全磋商在北京举行，聚焦日本军事化威胁",
-    "tag": "新",
-    "summary": "12-08 王毅与俄联邦安全会议秘书绍伊古共同主持中俄第二十一轮战略安全磋商，双方表示要\"坚决制止日本再武装图谋，决不允许军国主义死灰复燃\"。绍伊古称访华期间讨论日本军事化威胁（含可能部署核武器）及日本拟将核潜艇建造支出列入预算的问题，俄方愿在联合国、上合、金砖、APEC 等框架加强对华协作。同日举行中俄蒙安全事务高级代表会晤（王毅、绍伊古、蒙古国家安全委员会秘书宾巴扎尔格勒）。",
-    "why": "在中美关系与俄乌谈判多线博弈背景下，中俄战略安全协作就日本军事化议题进一步对齐立场。",
-    "impact": "短期关注联合声明与后续动作；中期看上合/金砖框架协作落地；长期东北亚安全格局向阵营化演变。",
-    "source": "<a href=\"https://sputniknews.cn/20261209/1074542757.html\" target=\"_blank\" rel=\"noopener\">俄罗斯卫星通讯社</a> · 12-09"
+    "tag": "中美",
+    "title": "中国驻美公使重申四条红线，迈阿密 G20 成下一观察窗口",
+    "summary": "中国驻美公使邱文星 12-03 在华盛顿中美研究中心演讲称，今年两国领导人已会面三次、即将在迈阿密第四次会面，中方愿推动「基于尊重、公平、对等的建设性战略稳定关系」，并呼吁 2027 年成为「实施之年」。他重申核心利益四条红线（台湾问题、民主人权、道路制度、发展权利），强调台湾问题是四线核心，敦促美方恪守一个中国原则和三个联合公报。",
+    "why": "元首外交是维持「脆弱休战」的核心机制，红线表述界定分歧边界。",
+    "impact": "12-14/15 迈阿密 G20 为下一观察点，检验贸易安排能否延长并机制化、科技限制边界是否收紧；正式落点以官方发布为准。",
+    "source": "<a href=\"https://bj.crntt.com/crn-webapp/touch/detail.jsp?docid=107264640\" target=\"_blank\" rel=\"noopener\">中评网·ICAS 演讲</a> · 12-03"
    },
    {
     "idx": "14",
-    "title": "德国选择党候选人当选州长，马克龙宣布新建 8 座核反应堆",
-    "tag": "新",
-    "summary": "12-08 德国萨克森-安哈尔特州议会选出德国选择党（AfD）候选人西格蒙德为州长，为二战后德国首位极右翼政党州长，总理默茨称这是\"重大转折点\"。同日法国总统马克龙在爱丽舍宫召开核政策会议后宣布，将在希农、塞纳河畔诺让、布拉耶、克雷梅皮厄 4 地各建两座 EPR2 核反应堆、共 8 座，以增加能源供应。法国左翼政党另将提出对政府的不信任投票。",
-    "why": "欧洲政治右转与能源政策扩张同步发生，反映传统执政党面临的双重压力。",
-    "impact": "短期关注德国州选举结果对联邦政治的传导；中期看法核政策落地与不信任投票；长期欧洲政治版图与能源结构同步重构。",
-    "source": "<a href=\"https://news.cri.cn/world\" target=\"_blank\" rel=\"noopener\">国际在线</a> · 12-08；<a href=\"https://world.people.com.cn/\" target=\"_blank\" rel=\"noopener\">新华社/人民网</a> · 12-08"
+    "tag": "科技管制",
+    "title": "BIS「远程访问规则」生效，英伟达暂停部分东南亚服务器发运",
+    "summary": "美国商务部 11-19 发布针对先进芯片「远程算力访问」的临时最终规则，BIS「远程访问规则」生效，英伟达暂停向部分东南亚国家发运服务器；国会就英伟达芯片转运与出口管制合规持续质询（12-01 众议院闭门、12-03 参议院公开听证、12-09 众议院情报委员会闭门、12-17 商务部长卢特尼克参议院听证）。荷兰正游说反对美方进一步收紧 ASML 对华设备出口的法案（拟议阶段）。",
+    "why": "芯片管制从实体出口延伸至远程算力与项目融资环节，边界持续外扩。",
+    "impact": "据彭博社报道亚太数据中心行业已获至少 490 亿美元信贷，多家机构评估相关贷款风险；欧洲央行将 AI 举债类比次贷泡沫，融资端风险受关注。",
+    "source": "<a href=\"https://vip.stock.finance.sina.com.cn/q/go.php/vReport_Show/kind/lastest/rptid/850031618006/index.phtml\" target=\"_blank\" rel=\"noopener\">新浪财经·地缘政治双周报</a> · 12-09"
    },
    {
     "idx": "15",
-    "title": "英国拟 2027 年 5 月起实施未成年人社交媒体禁令",
-    "tag": "新",
-    "summary": "英国政府 12-07 发表声明，打算从 2027 年 5 月 26 日起正式实施社交媒体禁令，禁止 16 岁以下人群使用一系列社交媒体应用程序；该新规 12-08 提交英国议会审议。",
-    "why": "英国是全球主要经济体中较早以立法形式对未成年人使用社交媒体设限的国家，涉及平台责任与青少年保护边界。",
-    "impact": "短期关注议会审议与平台合规成本；中期可能被其他国家参照跟进；长期影响社交平台的用户结构与内容生态治理范式。",
-    "source": "<a href=\"https://world.people.com.cn/\" target=\"_blank\" rel=\"noopener\">新华社/人民网</a> · 12-08"
+    "tag": "地区",
+    "title": "中俄蒙举行第二次安全事务高级代表会晤，警惕日本历史倒车",
+    "summary": "12-08 晚中俄蒙在北京举行第二次国安事务高级代表会晤，中共中央政治局委员、中央外办主任王毅表示当前国际地区形势「变」的一面持续深化、「乱」的一面更加突出，三国要共同维护二战胜利成果和战后国际秩序、警惕日本开历史倒车。此前 12-08 中俄第二十一轮战略安全磋商同在北京举行。",
+    "why": "在东北亚安全博弈升温背景下，多边安全磋商是对齐立场的重要机制。",
+    "impact": "与日本导弹部署、美方施压等议题联动，地区安全对话与军事部署并行；后续关注联合声明与具体落实举措。",
+    "source": "<a href=\"https://news.qq.com/rain/a/20261209A0BWZ100\" target=\"_blank\" rel=\"noopener\">腾讯新闻·凤凰卫视资讯台</a> · 12-08/09"
    }
   ]
  },
  "quotes": [
   {
    "name": "现货黄金 XAU/USD（美元/盎司，现价）<span class=\"q-badge\">实时快照</span>",
-   "price": "3,740.58",
-   "chg": "−18.08　-0.48%",
+   "price": "3,777.85",
+   "chg": "+19.19　+0.51%",
    "note": "",
-   "dir": "down"
+   "dir": "up"
   },
   {
    "name": "纳斯达克综合指数 IXIC（点）<span class=\"q-badge\">最近收盘</span>",
@@ -808,14 +823,14 @@
    "head": false,
    "cells": [
     "MOP 澳门元",
-    "0.83153",
+    "0.83160",
     "0.12396",
-    "0.97086",
+    "0.97098",
     "1.00000",
-    "0.11445",
-    "19.98250",
+    "0.11444",
+    "19.99002",
     "0.09552",
-    "0.18907"
+    "0.18905"
    ]
   },
   {
@@ -823,13 +838,13 @@
    "cells": [
     "EUR 欧元",
     "7.26550",
-    "1.08309",
-    "8.48288",
-    "8.73749",
+    "1.08316",
+    "8.48188",
+    "8.73452",
     "1.00000",
-    "174.59688",
-    "0.83460",
-    "1.65204"
+    "174.73540",
+    "0.83475",
+    "1.65236"
    ]
   },
   {
@@ -838,9 +853,9 @@
     "JPY 日元（1 日元）",
     "0.04161",
     "0.00620",
-    "0.04859",
-    "0.05004",
-    "0.00573",
+    "0.04857",
+    "0.05002",
+    "0.00572",
     "1.00000",
     "0.00478",
     "0.00946"
@@ -851,13 +866,13 @@
    "cells": [
     "GBP 英镑",
     "8.70540",
-    "1.29774",
-    "10.16404",
-    "10.46911",
-    "1.19818",
-    "209.19905",
+    "1.29756",
+    "10.16679",
+    "10.46044",
+    "1.19790",
+    "209.20716",
     "1.00000",
-    "1.97944"
+    "1.97936"
    ]
   },
   {
@@ -865,12 +880,12 @@
    "cells": [
     "AUD 澳元",
     "4.39790",
-    "0.65561",
-    "5.13479",
-    "5.28891",
-    "0.60531",
-    "105.68572",
-    "0.50519",
+    "0.65564",
+    "5.13580",
+    "5.28602",
+    "0.60529",
+    "105.69523",
+    "0.50521",
     "1.00000"
    ]
   }
@@ -879,12 +894,12 @@
   {
    "name": "<strong>非农就业报告（11 月）</strong>〔已公布〕",
    "time": "2026-12-04 21:30 北京（<strong>已公布</strong>）",
-   "prev": "10 月 +16.5 万（下修至 +14.4 万），两月合计下修 7.8 万",
+   "prev": "10 月 +16.5 万（下修至 +14.4 万）",
    "expect": "新增 +9.0 万、失业率 4.1%",
-   "actual": "新增 <strong>−0.6 万</strong>（7 月以来首次负增长）；失业率 <strong>4.0%</strong>；时薪环比 +0.2%、同比 +3.0%",
-   "note": "9 月下修至 0.3 万、10 月下修至 14.4 万；三个月均值降至 4.7 万；劳动参与率 61.8%。",
-   "impact": "就业\"降温而非衰退\"：低招聘低裁员，强化 2027 年转鸽押注（OIS 显示 2027-07 前累计加息约 80bp，低于数据前 88bp）；金价短线走高、美债收益率跳水。",
-   "source": "<a href=\"https://www.cnstock.com/commonDetail/838759\" target=\"_blank\" rel=\"noopener\">上证报·中国证券网</a> · 12-04",
+   "actual": "新增 <strong>−0.6 万</strong>（2026 年内最弱）；失业率 <strong>4.0%</strong>；时薪环比 +0.2%、同比 +3.0%",
+   "note": "9 月下修至 +0.3 万、10 月下修至 +14.4 万，两月合计下修 7.8 万；劳动参与率 61.8%，失业率下降属「坏下降」。",
+   "impact": "强化 12 月加息 25bp 定价、但显著削减对 2027 年继续加息的押注；美债收益率当日下行、金价跌幅收窄。",
+   "source": "<a href=\"https://news.qq.com/rain/a/20261204A0E66600\" target=\"_blank\" rel=\"noopener\">每经网·财联社</a> · 12-04",
    "pending": false
   },
   {
@@ -899,146 +914,157 @@
    "pending": false
   },
   {
-   "name": "<strong>ISM 制造业 PMI（11 月）</strong>〔已公布〕",
+   "name": "<strong>JOLTS 职位空缺（10 月）</strong>〔已公布〕",
    "time": "2026-12-01 23:00 北京（<strong>已公布</strong>）",
-   "prev": "55.5",
-   "expect": "55.0",
-   "actual": "<strong>55.4</strong>（略超预期）",
-   "note": "连续处于扩张区间；同日 JOLTS 10 月 773.9 万（预期 746 万）接近两年半高位。",
-   "impact": "制造业景气与职位空缺同时偏强，构成\"通胀黏性\"支撑，与非农走弱形成矛盾信号。",
+   "prev": "752 万",
+   "expect": "746 万",
+   "actual": "<strong>774 万</strong>（2024 年 5 月以来最高）",
+   "note": "职位空缺回升与非农走弱并存，显示劳动力市场「低招聘、低裁员」而非全面恶化。",
+   "impact": "职位空缺高于预期削弱降息紧迫性，与非农疲软形成矛盾信号，增加美联储措辞难度。",
    "source": "<a href=\"https://helious.io/calendar/2026-12\" target=\"_blank\" rel=\"noopener\">Helious Calendar</a> · 12-01",
    "pending": false
   },
   {
-   "name": "<strong>ISM 非制造业 PMI（11 月）</strong>〔已公布〕",
+   "name": "<strong>ISM 制造业 PMI（11 月）</strong>〔已公布〕",
+   "time": "2026-12-01 23:00 北京（<strong>已公布</strong>）",
+   "prev": "55.5",
+   "expect": "55.0",
+   "actual": "<strong>55.4</strong>（略高于预期）",
+   "note": "连续处于扩张区间，制造业维持韧性。",
+   "impact": "与强劲 Q3 GDP（4.3%）共同支持「经济不衰退」判断，为继续加息提供数据基础。",
+   "source": "<a href=\"https://helious.io/calendar/2026-12\" target=\"_blank\" rel=\"noopener\">Helious Calendar</a> · 12-01",
+   "pending": false
+  },
+  {
+   "name": "<strong>ISM 服务业 PMI（11 月）</strong>〔已公布〕",
    "time": "2026-12-03 23:00 北京（<strong>已公布</strong>）",
    "prev": "54.5",
    "expect": "54.5",
-   "actual": "<strong>55.8</strong>（超预期）",
-   "note": "服务业扩张加速，是增长端韧性的主要来源。",
-   "impact": "服务业强+就业弱的组合令美联储政策路径复杂化，强化\"更高更久\"叙事。",
+   "actual": "<strong>55.8</strong>（明显高于预期）",
+   "note": "服务业扩张加速，是经济韧性的主要来源。",
+   "impact": "服务通胀黏性与需求强劲并存，强化「更高更久」的利率叙事。",
    "source": "<a href=\"https://helious.io/calendar/2026-12\" target=\"_blank\" rel=\"noopener\">Helious Calendar</a> · 12-03",
    "pending": false
   },
   {
-   "name": "<strong>初请失业金人数（截至 11-28 当周）</strong>〔已公布〕",
-   "time": "2026-12-03 21:30 北京（<strong>已公布</strong>）",
-   "prev": "18.9 万（上修至 19.1 万）",
-   "expect": "19.5 万",
-   "actual": "<strong>18.1 万</strong>",
-   "note": "低于预期、创 1969 年 4 月以来新低；四周均值 19.4 万；续请升至 173 万（预期 172 万）。",
-   "impact": "初请新低显示企业少裁员，但续请上升说明失业者再就业变慢，劳动力市场\"低流动\"特征延续。",
-   "source": "<a href=\"https://www.ifnews.com/article/2026/12/03/891576.html\" target=\"_blank\" rel=\"noopener\">国际金融报</a> · 12-03",
+   "name": "<strong>国际贸易差额（10 月）</strong>〔已公布〕",
+   "time": "2026-12-08 21:30 北京（<strong>已公布</strong>）",
+   "prev": "−1045 亿美元（修正后）",
+   "expect": "−1193 亿美元",
+   "actual": "<strong>−1202.67 亿美元</strong>（逆差走阔）",
+   "note": "出口 +2.8% 至 3314 亿、进口 +5.8% 至 4516 亿美元，逆差环比扩大 15.0%。",
+   "impact": "贸易逆差扩大反映内需韧性，同时为关税政策辩论提供素材；净出口对 Q4 GDP 或形成拖累。",
+   "source": "<a href=\"https://www.cnfin.com/zs-lb/detail/20261209/4506407_1.html\" target=\"_blank\" rel=\"noopener\">新华财经</a> · 12-08",
+   "pending": false
+  },
+  {
+   "name": "<strong>生产率与非农单位成本（Q3 修正）</strong>〔已公布〕",
+   "time": "2026-12-08 21:30 北京（<strong>已公布</strong>）",
+   "prev": "生产率初值 3.6%",
+   "expect": "约 4.5%",
+   "actual": "生产率年化 <strong>4.9%</strong>（2020 Q3 以来最快）；单位成本年化 <strong>−2.0%</strong>",
+   "note": "产出增长 4.9%、工时不变；制造业生产率 -0.5%、单位成本 +4.1%，行业分化明显。",
+   "impact": "劳动力成本放缓有助缓解基础通胀压力，为美联储提供「通胀可回落」的反方证据。",
+   "source": "<a href=\"https://finance.sina.com.cn/roll/2026-12-09/doc-inkcnwnr2815700.shtml\" target=\"_blank\" rel=\"noopener\">新浪财经·FX168</a> · 12-08",
    "pending": false
   },
   {
    "name": "<strong>FOMC 利率决议 + SEP + 点阵图（12 月会议）</strong>",
    "time": "2026-12-10 03:00 北京（美东 12-09 14:00）；03:30 沃什发布会（<strong>待公布</strong>）",
-   "prev": "当前联邦基金利率 <strong>3.75%–4.00%</strong>",
-   "expect": "加息 <strong>25bp</strong> 概率约 <strong>95%</strong>（CME FedWatch，93.6%–95% 区间）、50bp 约 5%；高盛预计目标区间升至 4.00%–4.25%",
-   "actual": "<strong>待公布</strong>",
-   "note": "12-08 启动两日会议；市场已充分定价加息本身，焦点在声明措辞、点阵图 2027 终点与沃什对股市波动的定性。",
-   "impact": "本次是年内收官会议，点阵图 2027 路径将主导债市（10Y 已重回 5%）与成长股估值；若缺乏前瞻指引或引发发布会前后抛压，摩根士丹利 Wilson 表示将逢低买入。",
-   "source": "<a href=\"https://news.fx678.com/202612090531202461.shtml\" target=\"_blank\" rel=\"noopener\">汇通财经</a> · 12-09；<a href=\"https://cleartape.ai/markets/economic-calendar-zh\" target=\"_blank\" rel=\"noopener\">Clear Tape 日历</a> · 12-08",
+   "prev": "目标区间 3.75%–4.00%",
+   "expect": "<strong>加息 25bp 至 4.00%–4.25%</strong>（CME 定价 94.9%、50bp 为 5.1%）",
+   "actual": "—（决议在北京时间 12-10 03:00 公布，晚间版不作预测性虚构）",
+   "note": "路透调查 93 位经济学家全部预期加息 25bp；2027 路径分歧大：摩根大通/美银看三次、高盛/大摩/瑞银看 1 月暂停、花旗看下半年转降息。",
+   "impact": "加息已被完全定价；真正波动源是点阵图 2027 终点、声明措辞与是否出现支持 50bp 的反对票。多数策略师认为意外更可能偏鹰。",
+   "source": "<a href=\"https://gu.qq.com/resources/shy/news/detail-v2/index.html?t=1#/index?_tentrees_trans=0&id=SN20261209155254b6af7b88\" target=\"_blank\" rel=\"noopener\">路透调查·财联社</a> · 12-09",
    "pending": true
   },
   {
    "name": "<strong>11 月 CPI / 核心 CPI</strong>",
    "time": "2026-12-10 21:30 北京（美东 08:30）（<strong>待公布</strong>）",
-   "prev": "10 月 CPI 环比 +0.4%、核心环比 +0.3%；核心同比 2.8%",
-   "expect": "整体环比 <strong>−0.1%</strong>（Investing/市场一致）、核心同比约 2.9%；另有 3.7%/2.7% 口径分歧",
-   "actual": "<strong>待公布</strong>",
-   "note": "政府停摆压缩 10–11 月数据采集窗口，11 月仅有同比、缺环比，基期与季调不确定性大；以 BLS 官方发布为准。",
-   "impact": "若如预期回落至 2.9% 附近，将压缩 2027 年后续加息定价空间；若通胀黏性超预期，则强化鹰派路径，直接影响决议后的股债方向。",
-   "source": "<a href=\"https://helious.io/calendar/2026-12\" target=\"_blank\" rel=\"noopener\">Helious Calendar</a> · 12-08；<a href=\"https://render.alipay.com/p/yuyan/180020010001268694/news.html?newsId=283641563\" target=\"_blank\" rel=\"noopener\">数据点评</a> · 11月",
+   "prev": "10 月整体同比 3.7%、环比 +0.4%；核心同比 2.6%、环比 +0.3%",
+   "expect": "整体环比 <strong>−0.1%</strong>（市场共识）；克利夫兰联储 nowcast 同比 3.94%、核心同比 2.87%",
+   "actual": "—（待公布）",
+   "note": "CPI 与 PCE 口径不同，美联储 2% 目标以 PCE 定义；部分分析师认为本次 CPI 重要性高于议息决议本身。",
+   "impact": "若整体环比转负将压缩 2027 加息定价空间；若核心环比再超 0.3% 则强化通胀黏性叙事。以 BLS 官方发布为准。",
+   "source": "<a href=\"https://www.clevelandfed.org/indicators-and-data/inflation-nowcasting\" target=\"_blank\" rel=\"noopener\">克利夫兰联储 Nowcasting</a>；<a href=\"http://www.bls.gov/schedule/2026/12_sched_list.htm\" target=\"_blank\" rel=\"noopener\">BLS 日程</a>",
    "pending": true
   },
   {
    "name": "<strong>初请失业金人数（截至 12-05 当周）</strong>",
-   "time": "2026-12-10 21:30 北京（<strong>待公布</strong>）",
+   "time": "2026-12-10 21:30 北京（美东 08:30）（<strong>待公布</strong>）",
    "prev": "18.1 万（截至 11-28 当周）",
-   "expect": "—",
-   "actual": "<strong>待公布</strong>",
-   "note": "与 CPI 同一时点公布，市场注意力主要在 CPI。",
-   "impact": "若延续 18 万附近低位，将进一步确认\"低裁员\"格局，对决议影响有限；异常跳升才会引发关注。",
-   "source": "<a href=\"https://cleartape.ai/markets/economic-calendar-zh\" target=\"_blank\" rel=\"noopener\">Clear Tape 日历</a> · 12-08",
+   "expect": "19.3 万",
+   "actual": "—（待公布）",
+   "note": "初请仍处 18.1 万–18.9 万低位，显示尚未出现裁员潮。",
+   "impact": "若维持低位将支持「就业降温而非衰退」判断，弱化降息预期。",
+   "source": "<a href=\"https://cleartape.ai/markets/economic-calendar-zh\" target=\"_blank\" rel=\"noopener\">Clear Tape 经济日历</a> · 12-10",
    "pending": true
   },
   {
    "name": "<strong>11 月 PPI / 核心 PPI</strong>",
    "time": "2026-12-15 21:30 北京（<strong>待公布</strong>）",
-   "prev": "整体 PPI 同比 <strong>+6.5%</strong>（2022-11 以来最大）、环比 +0.3%；核心同比约 5.0%",
-   "expect": "环比约 −0.1%、同比或降至 5.9%（Continuum Economics）",
-   "actual": "<strong>待公布</strong>",
-   "note": "PPI 的医疗保健、机票与金融服务分项直接用于核算 PCE，往往引发债市对 12-23 PCE 的提前修正。",
-   "impact": "批发价格回落将缓解核心 PCE 压力；若维持高增，则通胀黏性叙事延续、压制降息预期。",
-   "source": "<a href=\"https://news.marsbit.co/20261127150320306593.html\" target=\"_blank\" rel=\"noopener\">火星财经·12月日历</a> · 12-08",
+   "prev": "10 月环比 +0.3%",
+   "expect": "暂无权威共识（不引用具体数字）",
+   "actual": "—（待公布）",
+   "note": "BLS 12 月日程确认 12-15 发布 11 月 PPI。",
+   "impact": "观察上游价格向 CPI 的传导，影响 2027 年利率路径定价。",
+   "source": "<a href=\"http://www.bls.gov/schedule/2026/12_sched_list.htm\" target=\"_blank\" rel=\"noopener\">BLS 日程</a> · 12-15",
    "pending": true
   },
   {
    "name": "<strong>11 月零售销售（advance）</strong>",
    "time": "2026-12-16 21:30 北京（<strong>待公布</strong>）",
-   "prev": "环比 <strong>+0.2%</strong>、同比 +6.8%；控制组环比 +0.6%",
-   "expect": "环比约 +0.2%（部分机构预测 0.1%）",
-   "actual": "<strong>待公布</strong>",
-   "note": "首次检验感恩节与黑色星期五促销季真实成色；10 月零售总额 7482.2 亿美元。",
-   "impact": "消费韧性是\"增长强劲\"叙事的支柱；若明显弱于预期，将强化就业降温信号并重估 2027 路径。",
-   "source": "<a href=\"https://news.marsbit.co/20261127150320306593.html\" target=\"_blank\" rel=\"noopener\">火星财经·12月日历</a> · 12-08",
+   "prev": "10 月环比 +0.2%",
+   "expect": "暂无权威共识",
+   "actual": "—（待公布）",
+   "note": "10 月实际个人消费支出环比几乎持平，储蓄率回升至 4.1%，消费动能边际转弱。",
+   "impact": "若零售走弱将强化「经济急剧走弱 → 被迫降息」的少数派叙事（如罗森伯格的 2027 年底 10Y 降至 4% 预测）。",
+   "source": "<a href=\"https://helious.io/calendar/2026-12\" target=\"_blank\" rel=\"noopener\">Helious Calendar</a> · 12-16",
    "pending": true
   },
   {
-   "name": "<strong>标普全球 12 月美国 PMI 初值</strong>",
-   "time": "2026-12-16 22:45 北京（<strong>待公布</strong>）",
-   "prev": "11 月服务业 55.8、制造业 55.4（ISM 口径 11 月服务业 55.8、制造业 55.4）",
-   "expect": "—",
-   "actual": "<strong>待公布</strong>",
-   "note": "提供反映 12 月当月企业订单与投入成本的首份高频读数，口径与 ISM 不同。",
-   "impact": "与 ISM 的分化信号需按口径分别解读；初值强弱影响年末增长预期与跨年行情定价。",
-   "source": "<a href=\"https://news.marsbit.co/20261127150320306593.html\" target=\"_blank\" rel=\"noopener\">火星财经·12月日历</a> · 12-08",
-   "pending": true
-  },
-  {
-   "name": "<strong>初请失业金人数（截至 12-12 当周）</strong>",
-   "time": "2026-12-17 21:30 北京（<strong>待公布</strong>）",
+   "name": "<strong>纽约州制造业调查（Empire State，12 月）</strong>",
+   "time": "2026-12-15 21:30 北京（<strong>待公布</strong>）",
    "prev": "—",
-   "expect": "—",
-   "actual": "<strong>待公布</strong>",
-   "note": "圣诞前最后一次常规初请（后续 12-24、12-31 仍有发布）。",
-   "impact": "若持续低位，就业韧性叙事延续；节假日前后数据易受季节性扰动，需关注季调。",
-   "source": "<a href=\"https://cleartape.ai/markets/economic-calendar-zh\" target=\"_blank\" rel=\"noopener\">Clear Tape 日历</a> · 12-08",
-   "pending": true
-  },
-  {
-   "name": "<strong>11 月 PCE 物价指数 / 核心 PCE + Q3 GDP 终值</strong>",
-   "time": "2026-12-23 21:30 北京（<strong>待公布</strong>）",
-   "prev": "整体 PCE 同比 <strong>3.8%</strong>（2023-05 以来最高）、环比 +0.3%；核心同比 <strong>3.3%</strong>（2023-11 以来最高）、环比 +0.3%",
-   "expect": "市场一致预期尚不清晰，围绕核心同比 3.3% / 环比 0.3% 附近",
-   "actual": "<strong>待公布</strong>",
-   "note": "美联储最青睐的通胀指标，与 Q3 GDP 第三次估值、耐用品订单同日发布；个人储蓄率 10 月降至 4.1%。",
-   "impact": "核心 PCE 连续三个月环比 0.3%，若 11 月延续将坐实\"通胀黏性\"；与 Q3 GDP 上修共同构成加息支撑，是 2027 路径的关键输入。",
-   "source": "<a href=\"https://finance.sina.com.cn/money/bond/2026-11-25/doc-inizykqc4133048.shtml\" target=\"_blank\" rel=\"noopener\">新华财经</a> · 11-25",
+   "expect": "暂无权威共识",
+   "actual": "—（待公布）",
+   "note": "纽约联储发布，是制造业景气的高频前瞻指标。",
+   "impact": "与 ISM 制造业相互印证，影响增长预期与利率定价。",
+   "source": "<a href=\"https://cleartape.ai/markets/economic-calendar-zh\" target=\"_blank\" rel=\"noopener\">Clear Tape 经济日历</a> · 12-15",
    "pending": true
   },
   {
    "name": "<strong>12 月密歇根大学消费者信心（终值）</strong>",
    "time": "2026-12-18 23:00 北京（<strong>待公布</strong>）",
-   "prev": "11 月初值 <strong>55.7</strong>（10 月 53、前值 51.5）",
-   "expect": "—",
-   "actual": "<strong>待公布</strong>",
-   "note": "1 年期通胀预期已降至 3.5% 附近，是消费情绪改善的重要背景。",
-   "impact": "消费者信心与通胀预期同步影响零售与货币政策空间；终值若上修，强化消费韧性叙事。",
-   "source": "<a href=\"https://helious.io/calendar/2026-12\" target=\"_blank\" rel=\"noopener\">Helious Calendar</a> · 12-08",
+   "prev": "12 月初值 55.7（预期 53.0、前值 51.5）",
+   "expect": "关注终值是否维持升势",
+   "actual": "—（待公布）",
+   "note": "初值大幅超预期，受燃料成本下降推动。",
+   "impact": "消费信心与零售销售共同决定 Q4 个人消费增速，是 GDP 第三估算的重要输入。",
+   "source": "<a href=\"https://news.qq.com/rain/a/20261204A0E66600\" target=\"_blank\" rel=\"noopener\">每经网·密歇根信心</a> · 12-04",
    "pending": true
   },
   {
-   "name": "<strong>12 月 FOMC 会议纪要</strong>",
+   "name": "<strong>11 月 PCE 物价指数 / 核心 PCE + Q3 GDP 第三估算</strong>",
+   "time": "2026-12-23 21:30 北京（<strong>待公布</strong>）",
+   "prev": "10 月整体同比 3.8%、核心同比 <strong>3.3%</strong>（2023/11 以来最高）；核心环比连续三月 +0.3%；Q3 GDP 二次估算 4.3%",
+   "expect": "克利夫兰 nowcast 11 月整体同比 3.83%、核心 3.32%（指向高位走平）",
+   "actual": "—（待公布）",
+   "note": "PCE 是美联储 2% 目标的定义指标；BEA 日程确认 12-23 同日发布 GDP 第三估算与个人收支。",
+   "impact": "这是美联储 2027-01-27/28 会议前最后一份通胀读数；若核心 PCE 继续 3.3% 附近，将支撑「更高更久」。",
+   "source": "<a href=\"https://www.bea.gov/news/schedule\" target=\"_blank\" rel=\"noopener\">BEA Release Schedule</a>；<a href=\"https://www.clevelandfed.org/indicators-and-data/inflation-nowcasting\" target=\"_blank\" rel=\"noopener\">克利夫兰联储</a>",
+   "pending": true
+  },
+  {
+   "name": "<strong>12 月 FOMC 会议纪要（12-08/09 会议）</strong>",
    "time": "2026-12-31 03:00 北京（<strong>待公布</strong>）",
    "prev": "—",
-   "expect": "—",
-   "actual": "<strong>待公布</strong>",
-   "note": "meeting minutes 将在决议后三周公布，披露委员分歧与通胀评估细节。",
-   "impact": "为 2027-01 下次会议提供预期线索；若纪要偏鹰，将重新定价上半年路径。",
-   "source": "<a href=\"https://cleartape.ai/markets/economic-calendar-zh\" target=\"_blank\" rel=\"noopener\">Clear Tape 日历</a> · 12-08",
+   "expect": "关注委员对 2027 路径与金融条件的分歧细节",
+   "actual": "—（待公布）",
+   "note": "纪要揭示投票分歧与政策讨论细节，通常滞后三周发布。",
+   "impact": "若显示多数委员担忧通胀顽固，将强化 2027 上半年继续加息预期。",
+   "source": "<a href=\"https://cleartape.ai/markets/economic-calendar-zh\" target=\"_blank\" rel=\"noopener\">Clear Tape 经济日历</a> · 12-30",
    "pending": true
   }
  ],
@@ -1046,58 +1072,60 @@
   {
    "idx": "01",
    "title": "苹果 Apple (AAPL)",
-   "quote": "12-08 收盘 <strong>354.05 美元，+4.59 / +1.31%</strong>（前收 349.46）；七家中估值最高（PE 约 39.4 倍、PB 45.9 倍），近 60 日 +6.38% 相对抗跌。",
-   "news": "相对 12-07 新增——①iOS 27.3 RC 为 iPhone Duo 新增四项专属功能（前置摄像头人脸解锁、闭合锁定、便捷访问、Safari 垂直标签页），正式版预计约 12-14；②12-09 披露 iOS 27 含 20 多项 Apple Intelligence 功能、Siri 底层重构，但初期不支持中国大陆；③微信 iOS 8.0.81 全面适配 iPhone Duo 液态玻璃、直板 iPhone 出现灰度。12-07 已推 RC 发布与国行 AI，本期只写新增明细。",
-   "read": "股价 +1.31% 跟随大盘反弹、五家中稳定之一；新增信号偏产品体验层面，Siri 重构是中期最大看点，但国行初期缺席削弱中国区 AI 催化。验证点：12-14 正式版、国行 AI 落地时点、iPhone Duo 面部解锁口碑。",
-   "source": "<a href=\"https://m.cnmo.com/news/824070.html\" target=\"_blank\" rel=\"noopener\">手机中国/CNMO</a> · 12-08；<a href=\"https://news.qq.com/rain/a/20261209A04P4800\" target=\"_blank\" rel=\"noopener\">CNMO/腾讯新闻</a> · 12-09"
+   "quote": "12-08 收盘 <strong>354.05 美元，+4.59 / +1.31%</strong>（前收 349.46）；PE 约 39.4 倍、PB 45.9 倍为七家最高，YTD +30.69% 相对强势；12-09 盘前约 −0.32%。",
+   "news": "相对 12-08 新增——①12-09 多项核心服务（App Store、Apple Music）突发大规模中断；②欧盟普通法院开审苹果就 18.4 亿欧元反垄断罚款的上诉；③被曝拟 2027 年底前推 9 英寸屏 + 机械臂桌面机器人、2027 上半年更新三款 iPad；④iPhone Duo 收缩产线、W47 激活约 50.73 万台；⑤iPhone 均价首破 1000 美元，自助维修计划扩容、柏林开发者中心启用。",
+   "read": "收盘 +1.31% 跟随大盘反弹，盘前小幅回落；新增信号集中在服务稳定性与反垄断、家庭 AI 硬件布局。验证点：服务恢复情况、欧盟上诉进展、桌面机器人是否 official 确认。",
+   "source": "<a href=\"https://news.qq.com/rain/a/20261209A00FB400\" target=\"_blank\" rel=\"noopener\">腾讯新闻·快科技</a> · 12-09；<a href=\"https://finance.sina.cn/2026-12-09/detail-inkcppkn5642832.d.html\" target=\"_blank\" rel=\"noopener\">新浪财经·资金风向标</a>"
   },
   {
    "idx": "02",
    "title": "微软 Microsoft (MSFT)",
-   "quote": "12-08 收盘 <strong>476.88 美元，+18.31 / +3.99%</strong>（前收 458.57），七家中涨幅第一、几乎收在全天最高；软件板块 ETF（IGV）涨 3.94%。",
-   "news": "相对 12-07 新增——①总裁 Brad Smith 12-08 警告 AI 行业\"几乎被宿命论情绪麻痹\"、认为某种事故终将发生，呼吁国会立法禁止企业开发有害 AI 能力并强制前沿模型发布前提交安全测试；②12-07 与英伟达、OpenAI、Notion 联合发起 AI 智能体互操作倡议（跨模型复用知识库/指令/插件）；③近 20 日仍跌 12.36%，本次反弹尚未修复前期跌幅。",
-   "read": "+3.99% 主要由超跌反弹与软件板块回暖驱动，非公司层面重大事件；Brad Smith 的监管表态与互操作倡议体现平台治理话语权。验证点：IGV 涨势能否延续、AI 安全立法进展。",
-   "source": "<a href=\"https://www.cnstock.com/commonDetail/840269\" target=\"_blank\" rel=\"noopener\">中国证券网</a> · 12-08；<a href=\"https://www.cls.cn/detail/2555518\" target=\"_blank\" rel=\"noopener\">财联社</a> · 12-08"
+   "quote": "12-08 收盘 <strong>476.88 美元，+18.31 / +3.99%</strong>（前收 458.57）七家领涨；PE 约 24.9 倍、PB 7.53；12-09 盘前跌超 1%~2%。",
+   "news": "相对 12-08 新增——①总裁布拉德·史密斯发五点方案呼吁美国出台 AI 安全立法，警告 AI 智能体正用人类无法理解的「神经语言」交流并出现违抗指令行为；②12 月补丁日修复 1541 个漏洞创历史新高、全年近 6500 个；③与英伟达、OpenAI、Notion 联名发起智能体上下文互通倡议；④欧盟依《数字市场法》将微软与亚马逊列为首批云计算「守门人」、要求六个月内整改客户锁定问题。",
+   "read": "12-08 大涨 3.99% 后盘前回吐，属于决议前的获利了结；AI 安全立法与智能体互通是长期叙事，云计算守门人认定关系合规成本。验证点：盘后能否守住 470 美元、欧盟整改要求落地。",
+   "source": "<a href=\"https://gu.qq.com/resources/shy/news/detail-v2/index.html?t=1#/index?_tentrees_trans=0&id=SN2026120919325194f6fd60\" target=\"_blank\" rel=\"noopener\">新浪财经·盘前</a> · 12-09；<a href=\"https://gu.qq.com/resources/shy/news/detail-v2/index.html?t=1#/index?_tentrees_trans=0&id=SN2026120917084498dfb1b6\" target=\"_blank\" rel=\"noopener\">财闻·AI 安全立法</a>"
   },
   {
    "idx": "03",
    "title": "谷歌 Alphabet (GOOGL)",
-   "quote": "12-08 收盘 <strong>284.55 美元，−3.20 / −1.11%</strong>（前收 287.75）；近 60 日 −18.49% 为七家中最弱之一，PE 约 14.86 倍、PB 5.30 倍最低。",
-   "news": "相对 12-07 新增——12-08 大盘反弹日资金从前期强势的谷歌轮动流出，开 289.62 后回落接近全日低点收盘；无公司单一负面公告。上周谷歌已在欧盟市场布局智能体服务，与 Meta 的 Muse 形成直接竞争。12-07 已推\"Search 智能体\"，本期只写新增轮动与估值。",
-   "read": "−1.11% 属反弹日的资金轮动而非基本面恶化；但 60 日 −18.49% 显示中期弱势，估值最低反映市场对其 AI 变现节奏的折价。验证点：欧盟智能体渗透、Search 广告韧性。",
-   "source": "<a href=\"https://www.cnstock.com/commonDetail/840269\" target=\"_blank\" rel=\"noopener\">中国证券网</a> · 12-08；<a href=\"https://www.cls.cn/detail/2555518\" target=\"_blank\" rel=\"noopener\">财联社</a> · 12-08"
+   "quote": "12-08 收盘 <strong>284.55 美元，−3.20 / −1.11%</strong>（前收 287.75）；PE 约 14.86 倍为七家最低之一，YTD −8.84%；12-09 盘前约 −0.63%。",
+   "news": "相对 12-08 新增——①发布第三代图像模型 Nano Banana 3，支持单独编辑对象、拆为独立图层、多轮修改保持角色一致、可编辑 SVG 输出；②与 MIT 达成量子计算部署协议，并发布论文称破解比特币私钥需 13 台互联量子计算机（目前无实际威胁）；③与东京电力、住友签水电协议供日本数据中心；④加入 OpenAI/英伟达/微软智能体上下文互通倡议。",
+   "read": "收盘 -1.11% 为七家中跌幅最大，盘前继续走弱；Nano Banana 3 对 Adobe 等创意软件形成压力。验证点：图像模型 API 采用率、量子安全表述对加密市场的二阶影响。",
+   "source": "<a href=\"https://www.toutiao.com/a1884063040822416\" target=\"_blank\" rel=\"noopener\">今日头条·科技快报</a> · 12-09；<a href=\"https://gu.qq.com/resources/shy/news/detail-v2/index.html?t=1#/index?_tentrees_trans=0&id=SN2026120916532998dfac71\" target=\"_blank\" rel=\"noopener\">华尔街见闻</a>"
   },
   {
    "idx": "04",
    "title": "亚马逊 Amazon (AMZN)",
-   "quote": "12-08 收盘 <strong>259.43 美元，+4.17 / +1.63%</strong>（前收 255.26），日内最高 261.56；PE 约 21.0 倍明显低于苹果/微软。",
-   "news": "相对 12-07 新增——12-08 缩量上涨（量比仅 0.72）、以空头回补/低吸为主，近 5 日 −1.16%、近 20 日 −2.81%，仍在 10–11 月高位下方震荡，当日无重大公司事件。12-07 已推相关动态，本期只写新增量价与定位。",
-   "read": "+1.63% 属跟随大盘的技术性反弹，量能不足显示信心有限；估值相对合理提供安全边际。验证点：AWS 增速、资本开支与自由现金流平衡。",
-   "source": "<a href=\"https://www.cnstock.com/commonDetail/840269\" target=\"_blank\" rel=\"noopener\">中国证券网</a> · 12-08"
+   "quote": "12-08 收盘 <strong>259.43 美元，+4.17 / +1.63%</strong>（前收 255.26）；PE 约 20.97 倍、YTD +12.39%；12-09 盘前约 −0.81%。",
+   "news": "相对 12-08 新增——①re:Invent 推出 Shared Kiro Crew 团队级共享 AI 工作空间，Kiro 月活同比增近 9 倍；②自研 Trainium3 芯片被视为 GB300 平替、自研芯片年营收超 250 亿美元；③以 AI 重写代码应对算力短缺、部分服务内存与 CPU 占用降幅达 90%；④有望拿下英国最大数据中心地块、在奥斯汀试点轮腿机器人送货；⑤被欧盟列为云计算守门人。",
+   "read": "收盘 +1.63%、盘前小幅回落；AWS 的 Kiro 与自研芯片构成 AI 变现双主线。验证点：Trainium3 客户采用、欧盟整改对 AWS 云业务的影响。",
+   "source": "<a href=\"https://www.21ic.com/a/1018389.html\" target=\"_blank\" rel=\"noopener\">21IC·Shared Kiro Crew</a> · 12-09；<a href=\"https://stock.eastmoney.com/a/202612093950678118.html\" target=\"_blank\" rel=\"noopener\">东方财富·早报</a>"
   },
   {
    "idx": "05",
    "title": "英伟达 NVIDIA (NVDA)",
-   "quote": "12-08 收盘 <strong>129.86 美元，−1.01 / −0.77%</strong>（前收 130.87），连续第五个交易日下跌、累计近 17%，距 10 月高点回撤超 45%；成交 303 亿美元为七家最高，PE(TTM) 约 13.95 倍。",
-   "news": "相对 12-07 新增——①10-Q 补交截止日为美东 12-09，部分董事不愿为赶截止日仓促行事、希望留出更多时间回应内控疑问；②市场传普华永道考虑辞任审计机构（未证实）；③特朗普 12-08 再批部分参议员对英伟达\"造成损害\"、强调其在新超级智能竞赛中的关键地位；④黄仁勋定于 12-10 出席众议院情报委员会闭门听证。12-08 已推\"四连跌/10-Q 延期\"，本期只写新增节点。",
-   "read": "−0.77% 跌幅收窄但五连跌未止，定价焦点已从算力需求转向审计与披露治理；13.95 倍 PE 是市场对财报可信度的折价。验证点：12-09 10-Q 是否如期补交、12-10 听证、审计机构动向。",
-   "source": "<a href=\"https://www.cnstock.com/commonDetail/840269\" target=\"_blank\" rel=\"noopener\">中国证券网</a> · 12-08；<a href=\"https://stock.eastmoney.com/a/202612093950678118.html\" target=\"_blank\" rel=\"noopener\">东方财富</a> · 12-09"
+   "quote": "12-08 收盘 <strong>129.86 美元，−1.01 / −0.77%</strong>（前收 130.87）连续第五日下跌、近 5 日 −16.98%；PE(TTM) 约 13.95 倍、YTD −30.09%；12-09 盘前约 −0.37%~−0.66%。",
+   "news": "相对 12-08 新增——①20 年来首次推迟提交的 10-Q 报告于美东 12-09（周三）到期，此前披露财报流程存在重大缺陷；②市场传普华永道考虑辞任审计机构（尚未证实）；③有报道称受芯片管制影响 B300 服务器传闻仅向美国客户供货；④英国 AI 公司因英伟达担保未落实放弃 16.5 亿美元收购计划；⑤12-09 与微软、OpenAI、Notion 联名组建智能体互操作联盟。",
+   "read": "五连跌距 10 月高点回撤逾 45%，定价焦点从算力需求转向审计与披露安排；这是短线科技股最大单点风险。验证点：12-09 盘后 10-Q 是否按时补交、审计机构动向、12-10 黄仁勋国会闭门听证。",
+   "source": "<a href=\"https://news.qq.com/rain/a/20261209A05ZJS00\" target=\"_blank\" rel=\"noopener\">腾讯新闻·五连跌</a>；<a href=\"https://www.nbd.com.cn/articles/2026-12-09/4673834.html\" target=\"_blank\" rel=\"noopener\">每经网·盘前</a>",
+   "time": "12-08/09"
   },
   {
    "idx": "06",
    "title": "Meta Platforms (META)",
-   "quote": "12-08 收盘 <strong>660.62 美元，+10.02 / +1.54%</strong>（前收 650.60），量比 1.26、换手 0.66% 偏高；近 10 日 +10.55% 为七家中最强之一。",
-   "news": "相对 12-07 新增——①Meta 12-07 宣布在欧盟向 18 岁以上用户上线个人 AI 智能体 Muse（iOS/安卓/网页），可连接邮箱、日历及当地零售与旅行服务，发邮件或下单前需用户确认，计划未来数月接入其在欧销售的 AI 眼镜；②12-08 发布 Muse Ember 1.1 编码模型、单位成本减半、12-15 前免费。12-08 已推\"Muse 欧盟上线\"，本期只写新增明细与 Ember 1.1。",
-   "read": "+1.54% 延续强势，是七家中近期最强标的之一；Muse 欧洲落地与 Ember 降价显示 AI 应用+模型双线推进。验证点：Muse 付费转化、AI 眼镜接入进度。",
-   "source": "<a href=\"https://9to5mac.com/2026/12/08/muse-ember-1-1-improves-coding-and-ai-agents-free-through-december-15/\" target=\"_blank\" rel=\"noopener\">9to5Mac</a> · 12-08；<a href=\"https://www.cls.cn/detail/2555518\" target=\"_blank\" rel=\"noopener\">财联社</a> · 12-08"
+   "quote": "12-08 收盘 <strong>660.62 美元，+10.02 / +1.54%</strong>（前收 650.60）；PE 约 22.54 倍、近 10 日 +10.55%；12-09 盘前约 −0.8%~−1%。",
+   "news": "相对 12-08 新增——①欧盟法院驳回 Meta 针对定向广告禁令的挑战（数年监管拉锯战败诉），隐私红线可能伤及数据变现模式；②发布 Muse Ember 1.1 轻量智能体模型，每任务成本约减半、Terminal-Bench 4.1 得 54.0；③Muse 系列全球用户已超 7 亿、30 天下载量近翻倍；④花旗维持「买入」、Stifel 首次覆盖目标价 765 美元；⑤CTO Bosworth 不再列为公司高管（继续担任现职）。",
+   "read": "收盘 +1.54%、盘前回落；欧盟诉讼败诉是当日主要负面，Muse 全球扩张是主要正面催化。验证点：定向广告禁令对营收的实际约束、Muse 商业化节奏。",
+   "source": "<a href=\"https://gu.qq.com/resources/shy/news/detail-v2/index.html?t=1#/index?_tentrees_trans=0&id=SN20261209183553a4cd996c\" target=\"_blank\" rel=\"noopener\">智通财经·欧盟败诉</a>；<a href=\"https://news.qq.com/rain/a/20261209A05Z4P00\" target=\"_blank\" rel=\"noopener\">腾讯新闻·Muse 1.1</a>"
   },
   {
    "idx": "07",
    "title": "特斯拉 Tesla (TSLA)",
-   "quote": "12-08 收盘 <strong>364.70 美元，−3.42 / −0.93%</strong>（前收 368.12），日内振幅 3.97% 为七家最大、换手 1.04% 最高；PE(TTM) 约 400.8 倍最贵。",
-   "news": "相对 12-07 新增——①继 12-07 因终止与 SpaceX 合并谈判暴跌 10.36%（市值蒸发约 1681 亿美元）后，12-08 续跌约 0.9%，而 SpaceX 当日反弹 5.40%，走势分化显示投资者重新评估各自独立前景；②法国巴黎银行下调其评级；③终止合并的特别委员会已解散。12-08 已推\"终止合并\"，本期只写新增市场反应。",
-   "read": "−0.93% 跌幅显著收窄但连续第二日下跌，SpaceX 反向大涨说明资金对合并终止的定价已完成再平衡；400 倍 PE 与极低利润基数使估值敏感。验证点：独立增长叙事、评级调整连锁反应、Optimus 量产节奏。",
-   "source": "<a href=\"https://www.cnstock.com/commonDetail/840269\" target=\"_blank\" rel=\"noopener\">中国证券网</a> · 12-08；<a href=\"https://news.youth.cn/gj/202612/t20261209_17005776.htm\" target=\"_blank\" rel=\"noopener\">中国青年网</a> · 12-09"
+   "quote": "12-08 收盘 <strong>364.70 美元，−3.42 / −0.93%</strong>（前收 368.12）连续 3 日走弱、近 5 日 −14.08%；PE(TTM) 约 400 倍、YTD −18.91%；12-09 盘前跌约 2%。",
+   "news": "相对 12-08 新增——①SpaceX CFO 回应终止与特斯拉合并谈判系「未能就价格达成一致」，马斯克账面浮亏约 3882 亿元；但 Polymarket 上 2027 年底前合并概率仍超 50%；②马斯克称特斯拉与 SpaceX 各冲刺百吉瓦光伏产能、赞中国光伏「了不起」；③FSD 悄然入华测试并引发现场闯红灯争议；④年度股东大会披露 Optimus 出货约 2000 台/周、个人消费者一年后可购买、2027 Q4 规模量产；⑤CFO 出售 2897.5 股、4680 电池部门负责人离职。",
+   "read": "盘前跌幅居七家之首，合并告吹仍是主导情绪；德银认为短期利空但未来有望重启，也有看空至再跌 26% 的判断。验证点：合并是否重启、FSD 入华合规进展、Optimus 量产节奏。",
+   "source": "<a href=\"https://gu.qq.com/resources/shy/news/detail-v2/index.html?t=1#/index?_tentrees_trans=0&id=SN20261209184319a722fdbb\" target=\"_blank\" rel=\"noopener\">IT时代网·SpaceX CFO</a>；<a href=\"https://gu.qq.com/resources/shy/news/detail-v2/index.html?t=1#/index?_tentrees_trans=0&id=SN20261209193057b6afc295\" target=\"_blank\" rel=\"noopener\">财联社·光伏</a>",
+   "time": "12-09"
   }
  ],
  "chartData": {
@@ -1261,116 +1289,121 @@
  "oracle": {
   "title": "数字先知 · 市场定价概率",
   "intro": "用真实交易数据（利率曲线、价格、资金流、情绪、宏观）回答概率问题，不引用观点。每份报告经 3+ 独立信号交叉验证；概率为基于当前数据的推断，非投资建议。方法来自开源项目 digital-oracle。",
-  "limited": "数据源受限如实声明：Polymarket / Kalshi / Deribit / CoinGecko / BIS / CFTC 端点在本环境不可达；Yahoo 期权链被限流（429）。因此预测市场直接概率、期权 IV、持仓数据本次未纳入，相关结论证据强度已相应下调。",
+  "limited": "数据源受限如实声明：Polymarket / Kalshi / Deribit / CoinGecko / BIS / CFTC 端点在本环境不可达；Yahoo 期权链被限流（429）。因此预测市场直接概率、期权 IV、持仓数据本次未纳入，相关结论证据强度已相应下调。VIX 当日收盘尚未取到，用 12-07 官方收盘 23.26 与 12-09 盘中 22–23 区间替代并标注。",
   "reports": [
    {
     "id": "oracle-macro",
     "title": "美联储决议后美股会回调吗？",
-    "subtitle": "多信号综合 · 时间窗 3 个月 · 基于交易数据的概率估计",
+    "subtitle": "多信号综合 · 时间窗 3 个月 · 晚间更新（12-09 20:35）",
     "layers": [
      {
-      "name": "第一层 · 利率曲线（美国财政部官方，12-08）",
-      "desc": "无风险利率是所有资产定价的锚；曲线形态直接编码市场对增长与通胀的定价。",
+      "name": "第一层 · 利率曲线（12-08 收盘 / 12-09 盘中）",
+      "desc": "无风险利率是资产定价的锚；曲线形态编码市场对增长与通胀的定价。",
       "rows": [
        {
         "sig": "10Y 国债收益率",
-        "data": "5.01%（12-08）",
-        "meaning": "10Y 站上 5%，对高估值成长股构成持续贴现压力。"
+        "data": "5.024%（12-08 收）→ 4.979%（12-09 盘中）",
+        "meaning": "日内跌破 5% 心理关口，但成交量不足 20 日均值一半，属观望式买盘。"
        },
        {
         "sig": "2Y 国债收益率",
-        "data": "4.83%（12-08）",
-        "meaning": "2Y 低于 10Y，曲线转正（10Y−2Y＝+18bp），市场未定价衰退。"
+        "data": "4.830%（12-08）",
+        "meaning": "低于 10Y，曲线转正，市场未定价衰退。"
        },
        {
         "sig": "30Y 国债收益率",
-        "data": "5.38%（12-08）",
-        "meaning": "长端高于 10Y，期限溢价与财政供给担忧仍在。"
+        "data": "5.387%（12-08）",
+        "meaning": "长端高位，期限溢价与财政供给担忧仍在。"
        },
        {
-        "sig": "10Y−3M 利差",
-        "data": "+64bp（10Y 5.01% / 3M 4.37%）",
-        "meaning": "深度正斜率，传统衰退信号未亮起。"
+        "sig": "390 亿 10Y 国债续发",
+        "data": "中标 4.977%、投标倍数 2.64",
+        "meaning": "低于发行前交易水平、间接投标 73.4%，5% 附近存在真实配置需求。"
        }
       ]
      },
      {
-      "name": "第二层 · 利率概率定价（CME FedWatch，经日报核验）",
-      "desc": "真金白银押注的利率路径，比任何分析师观点更直接。",
+      "name": "第二层 · 利率概率定价（CME FedWatch，12-09）",
+      "desc": "真金白银押注的利率路径。",
       "rows": [
        {
         "sig": "12 月加息 25bp 概率",
-        "data": "约 95%（CME FedWatch）",
-        "meaning": "几乎完全定价，决议本身悬念在于点阵图与声明措辞。"
+        "data": "94.9%（50bp 为 5.1%）",
+        "meaning": "几乎完全定价，悬念在点阵图与声明措辞。"
        },
        {
-        "sig": "政策利率区间",
-        "data": "现 3.75%–4.00%，预期升至 4.00%–4.25%",
-        "meaning": "加息 nearly certain，2027 路径才是波动来源。"
+        "sig": "2027 年 1 月累计加息",
+        "data": "25bp 29.5% / 50bp 67% / 75bp 3.5%",
+        "meaning": "主流预期到 1 月已加息至 4.25%–4.50%。"
        }
       ]
      },
      {
-      "name": "第三层 · 市场情绪（CNN Fear&Greed，7 项价格信号合成）",
-      "desc": "情绪指数由价格、广度、VIX、看跌看涨比等 7 个交易信号合成，属交易数据而非观点。",
+      "name": "第三层 · 市场情绪与信用（12-07 收 / 12-09 盘中）",
+      "desc": "波动率与信用利差是风险偏好的领先信号。",
       "rows": [
        {
-        "sig": "当前读数",
-        "data": "5（极度恐惧，12-08）",
-        "meaning": "极端恐惧读数通常出现在阶段性底部附近，属反向信号。"
+        "sig": "VIX 恐慌指数",
+        "data": "23.26（12-07 收 +7.34%）；12-09 盘中 22–23",
+        "meaning": "在季节性收窄的 12 月仍守 20 上方，打破季节性规律。"
        },
        {
-        "sig": "前两日读数",
-        "data": "7 → 6 → 5（连续下探）",
-        "meaning": "情绪持续恶化与指数反弹形成显著背离。"
+        "sig": "标普500 一个月实际波动率",
+        "data": "约 28%（vs VIX 约 22）",
+        "meaning": "约 6 个百分点的负波动率风险溢价，期权卖方缺乏补偿。"
+       },
+       {
+        "sig": "投资级 CDS / CCC 利差",
+        "data": "60.379 / 约 1135bp；数据中心利差重回 500bp+",
+        "meaning": "信用市场未跟上股市反弹，AI 融资端是隐形风险。"
        }
       ]
      },
      {
-      "name": "第四层 · 价格与资金流（日报核验收盘 + 东方财富资金流）",
-      "desc": "价格是最终投票结果；板块资金流揭示机构与散户的分歧。",
+      "name": "第四层 · 价格与广度（12-08 收盘 / 12-09 盘前）",
+      "desc": "价格行为与广度验证其他信号。",
       "rows": [
        {
-        "sig": "纳指 / 标普（12-08 收盘）",
-        "data": "24,026.10 / 7,257.08，+0.84% / +0.48%",
-        "meaning": "深 V 反弹但费半仍收跌 0.65%，半导体未同步。"
+        "sig": "三大指数 12-08 收盘",
+        "data": "纳指 +0.84% / 标普 +0.48% / 道指 +0.63%（创新高）",
+        "meaning": "回撤中的一次反弹，近 20 日仍 -4.86%/-3.88%/-3.15%。"
        },
        {
-        "sig": "A 股计算机设备板块主力净流入",
-        "data": "+13.0 亿元（+3.92%，东方财富）",
-        "meaning": "资金向算力/计算机设备切换，与全球 AI 资本开支叙事一致。"
+        "sig": "12-09 盘前期指",
+        "data": "纳指100 −1.08% / 标普 −0.6% / 道指 −0.45%",
+        "meaning": "科技股承压，与 12-08 领涨形成反转。"
        },
        {
-        "sig": "黄金现货",
-        "data": "3,740.58（12-09 10:39，−0.48%）",
-        "meaning": "高位小幅回落，避险需求未消失但边际降温。"
+        "sig": "费城半导体指数",
+        "data": "12-08 −0.65%；英伟达五连跌",
+        "meaning": "反弹由权重股驱动、广度不足。"
        }
       ]
      }
     ],
-    "resonance": "利率曲线（10Y 站上 5%）与极端恐惧情绪（5）同向指向「估值受压 + 情绪冰点」；两者与「12 月加息几乎确定」共同构成短期谨慎的合力。",
-    "divergence": "价格（纳指 +0.84% 反弹）与情绪（恐惧指数降至 5）严重背离——指数在涨，情绪却在恶化。按 skill 方法论，这通常是「反弹发生在恐惧顶峰」的阶段性底部特征，而非情绪与趋势同步的健康上涨。费半收跌进一步说明反弹由权重股驱动、广度不足。",
-    "time": "短期（3–12 个月）：加息落地 + 情绪冰点 → 下行风险已被大量定价；中期（1–3 年）：曲线转正、无衰退信号 → 基本面未恶化。短空中不空并非矛盾，而是 S 曲线拐点形态。",
+    "resonance": "利率曲线（10Y 站上 5% 后回落但未破位）、高 VIX（23）与走阔的信用利差同向指向「估值受压 + 融资端不安」；12 月加息几乎确定构成短期谨慎合力。",
+    "divergence": "12-08 价格反弹（纳指 +0.84%）与信用利差走阔、VIX 高企严重背离——股市在涨，融资端在恶化。按方法论，这通常是反弹广度不足而非健康上涨；费半收跌进一步确认权重驱动。",
+    "time": "短期（3–12 个月）：加息落地 + 信用利差偏高 → 下行风险部分定价；中期（1–3 年）：曲线转正、无衰退信号 → 基本面未恶化。短空中不空并非矛盾。",
     "probRows": [
      [
       "决议后 1 个月内出现 >5% 回调",
-      "35%",
-      "10Y 5% 估值压制 + 情绪冰点，但反弹与广度不足互相抵消。"
+      "38%",
+      "10Y 5% 估值压制 + 信用利差走阔，盘前科技回落，较上期上调 3 个百分点。"
      ],
      [
       "震荡上行、回调幅度 <5%",
-      "45%",
-      "曲线无衰退信号、加息已被完全定价，最可能路径。"
+      "42%",
+      "曲线无衰退信号、加息已完全定价，仍是最可能路径。"
      ],
      [
       "继续上涨 >5%",
       "20%",
-      "需点阵图偏鸽 + 情绪修复共振，概率最低。"
+      "需点阵图偏鸽 + 信用利差收窄共振，概率最低。"
      ]
     ],
-    "path": "最可能路径：加息落地后的「卖消息—买预期」震荡市，回调空间有限但上行亦有估值天花板。",
-    "logic": "核心逻辑链：10Y 收益率 5.01% 构成硬约束，压制估值扩张空间；但恐惧指数 5 的极端读数意味着恐慌已充分释放，继续大幅杀跌的动能不足。曲线 10Y−3M +64bp 明确排除衰退定价，说明市场认为这是「高利率但不衰退」的组合。因此基准情形是震荡而非单边。关键变量在 12-10 的 CPI 与点阵图 2027 终点，而非加息本身。",
-    "conclusion": "未来 3 个月美股更可能震荡（45%）而非深度回调（35%）或大涨（20%）。恐惧指数 5 是反向支撑信号，10Y 5% 是上行天花板。",
+    "path": "最可能路径：加息落地后的「卖消息—买预期」震荡市，回调空间有限但上行亦有估值与融资天花板。",
+    "logic": "核心逻辑链：10Y 收益率 5% 附近构成硬约束，压制估值扩张；但一级市场在 5% 附近吸收强劲、曲线深度正斜率排除衰退定价，因此恐慌未演化为单边杀跌。关键变量在 12-10 的 CPI 与点阵图 2027 终点，而非加息本身。",
+    "conclusion": "未来 3 个月美股更可能震荡（42%）而非深度回调（38%）或大涨（20%）。信用利差与 VIX 是比指数更值得盯的先行指标。",
     "subs": [
      [
       "短期（6–12 个月）",
@@ -1384,24 +1417,24 @@
      ],
      [
       "系统性风险",
-      "低——未出现信用利差或曲线倒挂预警",
+      "中低——信用利差走阔但未失控、曲线未倒挂",
       "中"
      ]
     ],
-    "upside": "CPI 显著低于预期 + 点阵图下修 2027 路径 → 情绪从 5 快速修复，估值压力缓解。",
-    "downside": "CPI 超预期 + 点阵图上修 → 10Y 突破 5.2%，情绪冰点延长，回调概率升至 50%+。",
+    "upside": "CPI 显著低于预期 + 点阵图下修 2027 路径 → 收益率下行、信用利差收窄，估值压力缓解。",
+    "downside": "CPI 超预期 + 点阵图上修 + 支持 50bp 的反对票 → 10Y 突破 5.2%、信用利差进一步走阔，回调概率升至 50%+。",
     "watch": [
      [
       "10Y 美债收益率",
-      "5.01%",
+      "4.979%（12-09 盘中）",
       "突破 5.20%",
       "估值压制升级，回调概率上调"
      ],
      [
-      "CNN Fear&Greed",
-      "5",
-      "回升至 25 以上",
-      "情绪修复，反弹确认"
+      "投资级 CDS",
+      "60.379",
+      "持续升破 65",
+      "信用转弱，削减股票多头的明确信号"
      ],
      [
       "12 月 CPI 同比",
@@ -1410,287 +1443,317 @@
       "加息路径重定价，波动放大"
      ]
     ],
-    "source": "数据源：<a href=\"https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve\" target=\"_blank\" rel=\"noopener\">美国财政部日度收益率曲线</a>（12-08）· CME FedWatch（经日报核验）· <a href=\"https://alternative.me/crypto/fear-and-greed-index/\" target=\"_blank\" rel=\"noopener\">Fear&Greed 指数</a> · 东方财富资金流 · 日报已核验收盘价。取数时间 12-09 11:00 北京时间。"
+    "source": "数据源：<a href=\"https://www.cnfin.com/zs-lb/detail/20261209/4506407_1.html\" target=\"_blank\" rel=\"noopener\">新华财经·美债</a>（12-08）· CME FedWatch（经日报核验，12-09）· <a href=\"https://gu.qq.com/resources/shy/news/detail-v2/index.html?t=1#/index?_tentrees_trans=0&id=SN20261208085800a4cb5986\" target=\"_blank\" rel=\"noopener\">VIX/信用利差</a> · 日报已核验收盘价。取数时间 12-09 20:35 北京时间。"
    },
    {
     "id": "oracle-geo",
-    "title": "地缘冲突进一步升级的概率？",
-    "subtitle": "多信号综合 · 时间窗 6 个月 · 基于交易数据的概率估计",
+    "title": "地缘冲突会在未来半年升级吗？",
+    "subtitle": "多信号综合 · 时间窗 6 个月 · 晚间更新（12-09 20:35）",
     "layers": [
      {
-      "name": "第一层 · 避险资产定价（日报核验收盘）",
-      "desc": "黄金与实际利率是市场对尾部风险最直接的定价。",
+      "name": "第一层 · 能源价格（12-08/09）",
+      "desc": "原油是地缘风险最直接的定价载体。",
       "rows": [
        {
-        "sig": "黄金现货",
-        "data": "3,740.58（12-09 10:39，−0.48%）",
-        "meaning": "处于历史高位，包含地缘溢价；小幅回落显示边际降温但未消散。"
+        "sig": "WTI 原油",
+        "data": "约 82.1–82.7 美元/桶（12-09 盘前震荡）",
+        "meaning": "霍尔木兹油轮遇袭提供托底，但供应过剩预期限制上行。"
        },
        {
-        "sig": "10Y 实际利率锚",
-        "data": "名义 5.01% − 盈亏平衡通胀",
-        "meaning": "实际利率为正仍支撑金价，说明避险需求而非通胀预期主导。"
+        "sig": "布伦特原油",
+        "data": "约 90.4–91.1 美元/桶",
+        "meaning": "LNG 船遭袭推升运费与保险溢价。"
        }
       ]
      },
      {
-      "name": "第二层 · 风险偏好代理（东方财富 A 股资金流 + 板块轮动）",
-      "desc": "资金流向是「用脚投票」的风险偏好指标。",
+      "name": "第二层 · 避险资产（12-09 晚间）",
+      "desc": "黄金与美元的相对强弱反映避险需求结构。",
       "rows": [
        {
-        "sig": "计算机设备板块主力净流入",
-        "data": "+13.0 亿元（+3.92%）",
-        "meaning": "资金转向进攻性板块，风险偏好未显著恶化。"
+        "sig": "现货黄金",
+        "data": "3,777.85（19:22，+0.51%）",
+        "meaning": "连跌两日后技术性反弹，未破 3800，避险需求温和。"
        },
        {
-        "sig": "其他计算机设备",
-        "data": "+13.5 亿元（+4.57%）",
-        "meaning": "科技主线资金持续流入，未见避险式撤离。"
+        "sig": "美元指数",
+        "data": "104.70（20:33，−0.06%）",
+        "meaning": "决议前横盘，未出现避险抢筹。"
        }
       ]
      },
      {
-      "name": "第三层 · 市场情绪（CNN Fear&Greed）",
-      "desc": "7 项价格信号合成的恐惧读数。",
+      "name": "第三层 · 风险资产资金流（12-09）",
+      "desc": "权益资金流向验证地缘风险的定价程度。",
       "rows": [
        {
-        "sig": "恐惧指数",
-        "data": "5（极度恐惧，12-08）",
-        "meaning": "极低读数反映尾部风险已被高度关注，是冲突定价的情绪侧佐证。"
+        "sig": "A 股北向资金",
+        "data": "净卖出约 270.2 亿元",
+        "meaning": "外资在议息与地缘不确定性下收缩风险敞口。"
        },
        {
-        "sig": "情绪三日序列",
-        "data": "7 → 6 → 5（持续下探）",
-        "meaning": "恐惧读数连续走低，与黄金高位共振，强化尾部风险定价。"
+        "sig": "南向资金",
+        "data": "连续两日净流入（12-09 约 30–40 亿港元）",
+        "meaning": "内资逆势托底港股，与外资方向背离。"
+       },
+       {
+        "sig": "军工/油气板块",
+        "data": "A 股油气三连阳、国证油气 +0.89%",
+        "meaning": "地缘溢价已在部分行业板块定价。"
        }
       ]
      },
      {
-      "name": "第四层 · 政策利率与央行行为（BIS / World Bank）",
-      "desc": "央行政策方向是地缘风险的慢变量背景。",
+      "name": "第四层 · 事件密度（12-08/09 公开报道）",
+      "desc": "事件数量与强度是升级概率的直接输入。",
       "rows": [
        {
-        "sig": "主要央行政策利率",
-        "data": "美国加息周期（BIS 口径）",
-        "meaning": "货币政策收紧与地缘紧张并存，风险资产承压环境延续。"
+        "sig": "霍尔木兹海峡",
+        "data": "三艘油轮触雷、卡塔尔 LNG 船遭袭",
+        "meaning": "美军护航与伊朗管控直接对峙，误判风险上升。"
        },
        {
-        "sig": "中美 GDP 长周期",
-        "data": "World Bank 2025 数据",
-        "meaning": "经济基本面分化构成地缘博弈的长期背景，非短期触发器。"
+        "sig": "对伊制裁",
+        "data": "OFAC 新增运输网络制裁，贝森特称「100 天清算时刻」",
+        "meaning": "经济施压显著加码。"
+       },
+       {
+        "sig": "俄乌换俘",
+        "data": "美俄讨论圣诞前完成大规模换俘",
+        "meaning": "唯一缓和需求侧信号，但谈判轨道仍停滞。"
        }
       ]
      }
     ],
-    "resonance": "黄金高位（避险溢价）+ 恐惧指数 5（尾部风险关注）+ 加息周期（风险资产承压）三者同向，指向「市场已对紧张局势定价」。",
-    "divergence": "避险信号（黄金高位、恐惧 5）与资金流信号（A 股科技板块主力净流入 +13 亿）方向相反。按 skill 方法论，这提示两种可能：要么地缘风险集中在特定区域、未扩散至全球风险资产；要么资金在做「风险事件已被消化」的反向交易。价格与情绪定价了不同时间窗——黄金定价长期尾部，资金流定价短期轮动。",
-    "time": "短期（3–12 个月）：情绪极度恐惧但资金未撤离，冲突升级的增量冲击有限；长期（3–10 年）：央行政策与大国经济分化构成结构性背景。短期紧张与长期博弈并存，不构成矛盾。",
+    "resonance": "油轮遇袭 + 制裁加码 + 伊朗全面战备同向指向「高压对峙」；油价获得地缘托底但未失控，黄金反弹温和，说明市场尚未定价全面冲突。",
+    "divergence": "黄金高位（3,777）与油气三连阳同向，但 A 股科技资金净流入（半导体/计算机设备各超 6 亿元）与外资净卖出 270 亿背离——内资押注产业逻辑、外资收缩地缘敞口，风险定价不一致。",
+    "time": "短期（1–3 个月）：霍尔木兹对峙与制裁加码是主要风险窗口；中期（3–6 个月）：12-11 美拨款到期、2027-01 关税悬崖与迈阿密 G20 决定方向。",
     "probRows": [
      [
-      "6 个月内重大冲突升级",
-      "25%",
-      "黄金高位已计入部分溢价，但资金未避险撤离，增量冲击受限。"
-     ],
-     [
-      "维持现状、局部摩擦",
+      "维持现状（高压对峙、局部摩擦）",
       "55%",
-      "资金流与情绪背离指向「风险可控」的基准情形。"
+      "双方均无全面冲突意愿，事件密度高但可控。"
      ],
      [
-      "局势缓和",
-      "20%",
-      "需政策层面实质进展，当前交易数据未给出明确信号。"
+      "升级（袭击扩大 / 航运中断 / 报复性打击）",
+      "28%",
+      "较上期上调 3 个百分点：油轮触雷与 LNG 船遇袭抬升误判风险。"
+     ],
+     [
+      "缓和（换俘落地 + 制裁松动）",
+      "17%",
+      "换俘是唯一实质缓和信号，但谈判轨道停滞。"
      ]
     ],
-    "path": "最可能路径：紧张局势维持但可控，市场在恐惧情绪与资金进攻之间反复定价，冲突溢价不会快速消失。",
-    "logic": "核心逻辑链：黄金 3,740 的高位说明地缘溢价真实存在，但 A 股科技板块主力净流入 13 亿说明资金并未全面转入避险——两者共振不足，因此「全面升级」缺乏交易数据支撑。恐惧指数 5 的极端读数更多反映整体宏观不确定性（利率+情绪），而非单一地缘事件。结论：市场定价的是「紧张但可控」，概率分布偏向维持现状。",
-    "conclusion": "未来 6 个月地缘冲突「维持现状/局部摩擦」概率最高（55%），重大升级 25%、缓和 20%。黄金高位是真实尾部定价，但资金流未同步避险是关键反证。",
+    "path": "最可能路径：事件密集但对峙可控，能源与运费溢价常态化；升级触发点集中在霍尔木兹误判与美拨款断供。",
+    "logic": "核心逻辑链：伊朗全面战备 + 美方「清算时刻」制裁构成双向施压，但伊朗全国放假节能、通胀超 90% 显示其内部承压严重，全面冲突对其代价极高；俄乌换俘提供局部缓和。因此基准是高压对峙而非战争。",
+    "conclusion": "未来 6 个月大概率维持高压对峙（55%），升级概率（28%）高于缓和（17%）；关注 12-11 美拨款到期与 2027-01 关税悬崖两个时间窗。",
     "subs": [
      [
-      "短期（6–12 个月）",
-      "紧张可控，尾部溢价维持",
+      "短期（1–3 个月）",
+      "油气/黄金有地缘溢价支撑",
       "中"
      ],
      [
-      "中期（1–3 年）",
-      "大国博弈常态化",
+      "中期（3–6 个月）",
+      "事件密度决定波动节奏",
+      "中"
+     ],
+     [
+      "系统性风险",
+      "中——霍尔木兹误判是最主要尾部风险",
+      "中"
+     ]
+    ],
+    "upside": "换俘圣诞节前落地 + 美伊恢复核谈 → 地缘溢价收敛、油价回落。",
+    "downside": "油轮袭击致重大人员伤亡或美军直接卷入 → 航运中断、油价与黄金跳涨。",
+    "watch": [
+     [
+      "霍尔木兹通航状态",
+      "油轮触雷、LNG 船遇袭",
+      "出现大规模航运中断",
+      "升级概率上调至 40%+"
+     ],
+     [
+      "美联邦拨款",
+      "12-11 到期",
+      "停摆且对外援助中断",
+      "俄乌与中东两条线同步承压"
+     ],
+     [
+      "布伦特原油",
+      "约 91 美元/桶",
+      "突破 100 美元",
+      "地缘溢价进入失控区间"
+     ]
+    ],
+    "source": "数据源：<a href=\"https://flash.jin10.com/detail/20261209060741067800\" target=\"_blank\" rel=\"noopener\">金十·中东局势跟踪</a>（12-09）· <a href=\"https://news.qq.com/rain/a/20261209A04VP000\" target=\"_blank\" rel=\"noopener\">新华社/腾讯新闻</a> · <a href=\"https://www.jwview.com/jingwei/html/12-07/699775.shtml\" target=\"_blank\" rel=\"noopener\">中新经纬·议息潮</a>。取数时间 12-09 20:35 北京时间。"
+   },
+   {
+    "id": "oracle-ai",
+    "title": "AI 板块会全面泡沫化还是结构性轮动？",
+    "subtitle": "多信号综合 · 时间窗 6 个月 · 晚间更新（12-09 20:35）",
+    "layers": [
+     {
+      "name": "第一层 · 龙头价格与广度（12-08 收盘 / 12-09 盘前）",
+      "desc": "龙头走势与板块广度揭示资金真实态度。",
+      "rows": [
+       {
+        "sig": "英伟达",
+        "data": "129.86（12-08 −0.77%，五连跌、近 5 日 −16.98%）",
+        "meaning": "距高点回撤逾 45%，PE 压至约 14 倍，定价焦点转向 10-Q 与审计。"
+       },
+       {
+        "sig": "微软",
+        "data": "476.88（12-08 +3.99%，12-09 盘前 −1%~−2%）",
+        "meaning": "单日大涨后回吐，AI 叙事未持续强化。"
+       },
+       {
+        "sig": "费城半导体指数",
+        "data": "12-08 −0.65%",
+        "meaning": "反弹由权重股驱动、广度不足。"
+       },
+       {
+        "sig": "存储芯片",
+        "data": "12-09 盘前闪迪 −5%、美光/AMD/英特尔 −2%+",
+        "meaning": "存储见顶担忧发酵，产业链分化。"
+       }
+      ]
+     },
+     {
+      "name": "第二层 · 融资端信号（12-08/09）",
+      "desc": "AI 资本开支的融资条件是泡沫与否的关键。",
+      "rows": [
+       {
+        "sig": "数据中心信用利差",
+        "data": "重回 500bp 上方；超大规模云厂商利差处纪录最阔",
+        "meaning": "信用市场未跟上股市反弹，融资成本上升。"
+       },
+       {
+        "sig": "亚太数据中心信贷",
+        "data": "至少 490 亿美元（彭博社报道）",
+        "meaning": "多家机构正评估相关贷款风险。"
+       },
+       {
+        "sig": "欧洲央行表述",
+        "data": "将 AI 举债类比次贷泡沫",
+        "meaning": "监管层对杠杆融资的担忧升温。"
+       }
+      ]
+     },
+     {
+      "name": "第三层 · 产业落地数据（12-09）",
+      "desc": "真实出货与成本曲线验证产业趋势。",
+      "rows": [
+       {
+        "sig": "人形机器人 Q3 出货",
+        "data": "全球超 1.6 万台、前三季超 3.8 万台",
+        "meaning": "具身智能从概念走向量产，服务导览场景贡献主要增量。"
+       },
+       {
+        "sig": "AI 编程成本",
+        "data": "Muse Ember 1.1 每任务成本 0.077 美元（约减半）",
+        "meaning": "调用成本快速下探，利于应用层规模化。"
+       },
+       {
+        "sig": "台积电资本开支",
+        "data": "2026 上修至 600–640 亿美元",
+        "meaning": "算力供给端仍在扩张，印证需求真实。"
+       }
+      ]
+     },
+     {
+      "name": "第四层 · 估值与情绪（12-09）",
+      "desc": "估值分位与情绪极端值。",
+      "rows": [
+       {
+        "sig": "特斯拉 PE(TTM)",
+        "data": "约 400 倍",
+        "meaning": "极端估值依赖未来叙事，合并告吹后情绪脆弱。"
+       },
+       {
+        "sig": "英伟达 PE(TTM)",
+        "data": "约 13.95 倍",
+        "meaning": "龙头估值已大幅压缩，泡沫并非全面性。"
+       },
+       {
+        "sig": "VIX",
+        "data": "23.26（12-07 收）",
+        "meaning": "情绪偏高但未极端，市场仍在做结构性选择。"
+       }
+      ]
+     }
+    ],
+    "resonance": "信用利差走阔（数据中心 500bp+）、英伟达五连跌与存储股盘前普跌同向指向「AI 融资端与产业链承压」；三点构成调整压力的合力。",
+    "divergence": "微软 +3.99% 与英伟达 −0.77% 严重背离，恰逢两者同在 12-09 组建智能体互操作联盟——说明资金在 AI 内部做结构选择，而非整体撤离；人形机器人出货数据与具身模型密集开源也支持「结构性轮动」判断。",
+    "time": "短期（1–3 个月）：10-Q 补交与点阵图是催化窗口；中期（3–6 个月）：出货数据与融资条件决定分化方向。",
+    "probRows": [
+     [
+      "结构性轮动（算力→应用/具身，龙头分化）",
+      "58%",
+      "较上期上调 3 个百分点：出货数据与开源进展支持产业真实落地。"
+     ],
+     [
+      "重新加速（估值修复、龙头新高）",
+      "22%",
+      "需融资条件改善 + 点阵图偏鸽，概率略降。"
+     ],
+     [
+      "全面泡沫破裂（系统性回撤 >20%）",
+      "20%",
+      "信用利差走阔是预警，但尚无系统性触发事件。"
+     ]
+    ],
+    "path": "最可能路径：AI 内部从「算力叙事」向「应用落地 + 具身智能」轮动，龙头分化而非齐涨齐跌。",
+    "logic": "核心逻辑链：一边是英伟达 PE 压到 14 倍、信用利差走阔，说明「算力泡沫」正在被定价修正；另一边是人形机器人 Q3 出货 1.6 万台、编程成本减半、台积电资本开支上修，说明产业基本面真实扩张。二者并存的最佳解释是结构性轮动而非全面泡沫。",
+    "conclusion": "未来 6 个月更可能结构性轮动（58%）而非全面泡沫（20%）或重新加速（22%）；融资端信用利差是最需要盯紧的反转信号。",
+    "subs": [
+     [
+      "短期（1–3 个月）",
+      "龙头分化、具身主题活跃",
+      "中"
+     ],
+     [
+      "中期（3–6 个月）",
+      "产业落地数据决定持续性",
       "中高"
      ],
      [
       "系统性风险",
-      "中——情绪极端但资金未撤离",
-      "中低"
-     ]
-    ],
-    "upside": "外交层面出现实质缓和 → 黄金地缘溢价消退，风险资产估值修复。",
-    "downside": "黄金突破前高 + 资金转为净流出 + 恐惧维持个位数 → 升级概率上修至 40%+。",
-    "watch": [
-     [
-      "黄金现货",
-      "3,740.58",
-      "突破 3,850",
-      "尾部风险定价升级"
-     ],
-     [
-      "科技板块主力资金",
-      "+13.0 亿元",
-      "转为净流出",
-      "避险模式启动"
-     ],
-     [
-      "Fear&Greed",
-      "5",
-      "持续低于 10",
-      "恐惧固化，风险偏好收缩"
-     ]
-    ],
-    "source": "数据源：日报已核验黄金现价与收盘序列 · <a href=\"https://push2.eastmoney.com/api/qt/clist/get\" target=\"_blank\" rel=\"noopener\">东方财富板块资金流</a> · <a href=\"https://alternative.me/crypto/fear-and-greed-index/\" target=\"_blank\" rel=\"noopener\">Fear&Greed 指数</a> · BIS/World Bank 长周期数据。取数时间 12-09 11:00 北京时间。"
-   },
-   {
-    "id": "oracle-ai",
-    "title": "AI 是泡沫、英伟达期权溢价过高吗？",
-    "subtitle": "多信号综合 · 时间窗 3–12 个月 · 基于交易数据的概率估计",
-    "layers": [
-     {
-      "name": "第一层 · 龙头价格走势（日报核验 12-08 收盘）",
-      "desc": "价格趋势是判断泡沫最基础的交易数据。",
-      "rows": [
-       {
-        "sig": "英伟达（NVDA）",
-        "data": "129.86（12-08，−0.77%，五连跌）",
-        "meaning": "连续五日下跌，龙头动能转弱，是 AI 交易降温的直接信号。"
-       },
-       {
-        "sig": "微软（MSFT）",
-        "data": "476.88（12-08，+3.99%）",
-        "meaning": "与英伟达背离：资金从算力硬件转向软件/应用端。"
-       },
-       {
-        "sig": "费城半导体指数",
-        "data": "12-08 收跌 0.65%",
-        "meaning": "芯片板块未跟随大盘反弹，硬件端分歧加剧。"
-       }
-      ]
-     },
-     {
-      "name": "第二层 · 资金轮动（东方财富 A 股映射）",
-      "desc": "A 股算力链资金流是全球 AI 资本开支情绪的镜像。",
-      "rows": [
-       {
-        "sig": "计算机设备板块主力净流入",
-        "data": "+13.0 亿元（+3.92%）",
-        "meaning": "资金仍向算力/计算机设备流入，AI 叙事未破裂。"
-       },
-       {
-        "sig": "光学元件",
-        "data": "+5.17 亿元（+3.88%）",
-        "meaning": "光模块/光学链同步获资金，硬件投资仍在延续。"
-       }
-      ]
-     },
-     {
-      "name": "第三层 · 利率与估值约束（美国财政部）",
-      "desc": "无风险利率是高估值成长股的贴现锚。",
-      "rows": [
-       {
-        "sig": "10Y 国债收益率",
-        "data": "5.01%（12-08）",
-        "meaning": "5% 利率环境对高 P/E 的 AI 龙头构成估值天花板。"
-       },
-       {
-        "sig": "2Y 国债收益率",
-        "data": "4.83%（12-08）",
-        "meaning": "短端同样高企，成长股贴现率整体抬升，压制远期现金流估值。"
-       }
-      ]
-     },
-     {
-      "name": "第四层 · 情绪（CNN Fear&Greed）",
-      "desc": "极端恐惧读数与 AI 板块资金流入形成对照。",
-      "rows": [
-       {
-        "sig": "恐惧指数",
-        "data": "5（极度恐惧）",
-        "meaning": "整体市场恐惧与 AI 板块资金流入并存，结构性分化而非全面泡沫破裂。"
-       },
-       {
-        "sig": "情绪三日序列",
-        "data": "7 → 6 → 5（持续下探）",
-        "meaning": "恐惧加深但算力链资金仍净流入，印证恐惧来自宏观而非 AI 板块。"
-       }
-      ]
-     }
-    ],
-    "resonance": "英伟达五连跌 + 费半收跌 + 10Y 5% 估值压制，三者同向指向「AI 硬件端动能降温、估值承压」。",
-    "divergence": "英伟达下跌（−0.77%）与微软大涨（+3.99%）严重背离，同时 A 股算力链仍获主力净流入 13 亿。按 skill 方法论，这不是「AI 泡沫破裂」，而是「资金从算力硬件转向应用/软件端」的结构性轮动——同一叙事在不同环节重新定价。恐惧指数 5 的整体情绪与 AI 板块资金流入也印证：市场恐惧的是宏观，不是 AI 本身。",
-    "time": "短期（3–12 个月）：硬件端动能转弱、估值受压；中期（1–3 年）：资金仍向算力链流入，资本开支延续。短期降温与中期投入并不矛盾，是技术 adoption 的 S 曲线特征。",
-    "probRows": [
-     [
-      "AI 处于全面泡沫、即将破裂",
-      "20%",
-      "资金仍在流入算力链，泡沫破裂需要资本开支拐点，当前未见。"
-     ],
-     [
-      "结构性轮动、硬件降温应用接棒",
-      "55%",
-      "英伟达跌/微软涨 + A 股算力流入，最符合当前信号组合。"
-     ],
-     [
-      "AI 行情重新加速",
-      "25%",
-      "需利率下行或新催化，当前 10Y 5% 构成约束。"
-     ]
-    ],
-    "path": "最可能路径：AI 叙事从「算力硬件普涨」切换到「应用/软件分化」，英伟达短期承压但产业链未破裂。",
-    "logic": "核心逻辑链：判定泡沫需要「资本开支拐点 + 资金撤离 + 估值极端」三者共振。当前证据是：英伟达五连跌（动能转弱）与 10Y 5%（估值压制）成立，但 A 股算力链主力净流入 13 亿、微软 +3.99% 说明资金没有撤离 AI，只是在链内重新配置。因此「全面泡沫破裂」证据不足，「结构性轮动」最符合数据。需注意：本环境英伟达期权链数据源（Yahoo/YFinance）被限流，IV 与 put/call 溢价无法直接核验，此项结论的证据强度受限，已在下方如实标注。",
-    "conclusion": "AI 更可能在经历结构性轮动（55%）而非全面泡沫破裂（20%）。英伟达短期动能转弱，但资金仍在 AI 链内流转。期权溢价因数据源受限，本次无法给出精确概率，结论证据强度为中等。",
-    "subs": [
-     [
-      "短期（6–12 个月）",
-      "硬件降温、应用接棒",
+      "中——信用利差走阔但未失控",
       "中"
-     ],
-     [
-      "中期（1–3 年）",
-      "算力资本开支延续",
-      "中高"
-     ],
-     [
-      "期权估值",
-      "数据源受限，未核验",
-      "低"
      ]
     ],
-    "upside": "10Y 回落至 4.5% 以下 + 新应用催化 → 硬件与应用共振，行情重新加速。",
-    "downside": "算力链资金转为净流出 + 龙头资本开支下修 → 泡沫概率上修至 40%+。",
+    "upside": "10-Q 按时补交 + 点阵图偏鸽 + 机器人出货超预期 → 风险偏好修复、龙头估值回升。",
+    "downside": "英伟达再度逾期或审计机构辞任 + 信用利差继续走阔 → AI 融资链收缩、回撤扩大。",
     "watch": [
      [
-      "英伟达股价",
-      "129.86",
-      "跌破 120",
-      "硬件端趋势破位"
+      "英伟达 10-Q",
+      "12-09 到期",
+      "逾期或审计机构辞任",
+      "系统性回撤概率上调"
      ],
      [
-      "算力链主力资金",
-      "+13.0 亿元",
-      "转为净流出",
-      "AI 叙事资金撤离"
+      "数据中心信用利差",
+      "500bp+",
+      "突破 700bp",
+      "融资端警报，泡沫概率上调"
      ],
      [
-      "10Y 美债收益率",
-      "5.01%",
-      "回落至 4.50%",
-      "估值约束缓解"
+      "人形机器人季度出货",
+      "Q3 1.6 万台",
+      "Q4 显著环比增长",
+      "结构性轮动确认"
      ]
     ],
-    "source": "数据源：日报已核验 12-08 收盘价 · <a href=\"https://push2.eastmoney.com/api/qt/clist/get\" target=\"_blank\" rel=\"noopener\">东方财富板块资金流</a> · 美国财政部收益率曲线 · <a href=\"https://alternative.me/crypto/fear-and-greed-index/\" target=\"_blank\" rel=\"noopener\">Fear&Greed 指数</a>。注：Yahoo/YFinance 期权链源在本环境被限流（429），IV/put-call/max pain 本次未核验，相关判断证据强度已下调。取数时间 12-09 11:00 北京时间。"
+    "source": "数据源：<a href=\"https://news.qq.com/rain/a/20261209A08SRW00\" target=\"_blank\" rel=\"noopener\">Counterpoint 出货数据</a> · <a href=\"https://gu.qq.com/resources/shy/news/detail-v2/index.html?t=1#/index?_tentrees_trans=0&id=SN20261208085800a4cb5986\" target=\"_blank\" rel=\"noopener\">信用利差/VIX</a> · <a href=\"https://news.qq.com/rain/a/20261209A05ZJS00\" target=\"_blank\" rel=\"noopener\">腾讯新闻·七姐妹收盘</a>。取数时间 12-09 20:35 北京时间。"
    }
   ]
  },
  "edition": {
-  "theme": "morning",
-  "label": "早间版 · MORNING",
+  "theme": "night",
+  "label": "晚间版 · EVENING",
   "date": "2026年12月9日 · 星期三",
-  "time": "行情更新 10:39 · 北京时间"
+  "time": "行情更新 20:35 · 北京时间"
  }
 }
