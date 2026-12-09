@@ -1686,5 +1686,11 @@
     "source": "数据源：日报已核验 12-08 收盘价 · <a href=\"https://push2.eastmoney.com/api/qt/clist/get\" target=\"_blank\" rel=\"noopener\">东方财富板块资金流</a> · 美国财政部收益率曲线 · <a href=\"https://alternative.me/crypto/fear-and-greed-index/\" target=\"_blank\" rel=\"noopener\">Fear&Greed 指数</a>。注：Yahoo/YFinance 期权链源在本环境被限流（429），IV/put-call/max pain 本次未核验，相关判断证据强度已下调。取数时间 12-09 11:00 北京时间。"
    }
   ]
+ },
+ "edition": {
+  "theme": "morning",
+  "label": "早间版 · MORNING",
+  "date": "2026年12月9日 · 星期三",
+  "time": "行情更新 10:39 · 北京时间"
  }
 }

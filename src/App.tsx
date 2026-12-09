@@ -365,6 +365,13 @@ function MarketPanel({ tier }: { tier: Tier }) {
 
 /* ---------- 主 App ---------- */
 export default function App() {
+  // 【主题同步到 html】把 edition.theme 同步到 <html>，让 body 背景变量与天体层都随主题切换；
+  // 只在 .page 上时 CSS 变量无法向上影响 body，晚间仍会偏暖。此处为唯一主题开关来源。
+  useEffect(() => {
+    const theme = D.edition?.theme === 'night' ? 'night' : 'morning'
+    document.documentElement.classList.toggle('theme-morning', theme === 'morning')
+    document.documentElement.classList.toggle('theme-night', theme === 'night')
+  }, [])
   const [tab, setTab] = useState('market')
   const [noteOpen, setNoteOpen] = useState(false)
   const [compact, setCompact] = useState(false)
@@ -542,13 +549,24 @@ export default function App() {
     return () => { cancelAnimationFrame(raf1); cancelAnimationFrame(raf2) }
   }, [tab, navExpand])
 
+  // 【主题·早间太阳/晚间月星】theme 由 data.json 的 edition.theme 驱动：morning=暖阳，night=月星。
+  // B 机换晚间版只需把 data.json 的 edition.theme 改成 night、label/date/time 改成晚间文案，组件无需改。
   return (
-    <div className={`page${compact ? ' compact' : ''} tier-${tier} density-${density}`}>
+    <div className={`page${compact ? ' compact' : ''} tier-${tier} density-${density} theme-${D.edition?.theme || 'morning'}`}>
       {/* 【背景·流动光斑】按档位减少数量；用户开启静态背景或页面切到后台时整体暂停，玻璃引擎随之静止停 RAF */}
       <div className={`aurora${stillBg || !pageVisible ? ' still' : ''}`} aria-hidden="true">
         <span className="orb orb-a" /><span className="orb orb-b" /><span className="orb orb-c" />
         {cfg.orbs >= 4 ? <span className="orb orb-d" /> : null}
         {cfg.orbs >= 5 ? <span className="orb orb-e" /> : null}
+      </div>
+      {/* 【天体氛围·太阳/月亮与星点】纯 DOM span，玻璃引擎能拍到并折射；
+          太阳/月星静态定位不旋转（避免用户反感的旋转/大位移）；夜间星点静止不闪烁。
+          早上显示暖阳晕、夜间显示月牙+星点；主题由 .theme-morning/.theme-night 控制显隐。 */}
+      <div className="celestial" aria-hidden="true">
+        <span className="celestial-sun" />
+        <span className="celestial-moon" />
+        <span className="star star-1" /><span className="star star-2" /><span className="star star-3" />
+        <span className="star star-4" /><span className="star star-5" /><span className="star star-6" />
       </div>
       {/* 【当前档位提示】让用户知道自动检测到什么、降档原因，可删 */}
       <div className="tier-note" aria-live="polite">{quality ? '手动' : '自动'}画质：{cfg.label} · {cfg.desc}</div>
@@ -566,13 +584,20 @@ export default function App() {
             <h1>每日重点资讯<br /><span>与行情日报</span></h1>
             {/* 【首屏·版本标识带】显著展示"早间版/晚间版"、日期、星期、行情更新时间；换晚间版时把"早间版 · MORNING"改为"晚间版 · EVENING"，并更新右侧时间 */}
             <div className="edition-band">
-              <span className="edition-badge">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4" /></svg>
-                {/* 【首屏·版本标识】早间版用 MORNING；晚间版用 EVENING，不要删整条结构 */}
-                早间版 · MORNING
-              </span>
-              <span className="edition-date">2026年12月9日 · 星期三</span>
-              <span className="edition-time">行情更新 10:39 · 北京时间</span>
+              {/* 【版本徽章·官方液态玻璃】用 GlassButton asChild 把玻璃落在 span 上（中文不裁字，区别于 GlassActionButton）。
+                  material=tinted 从 host 实色底取色，size=sm 32px 行高；点击可跳行情面板，无副作用。 */}
+              <GlassButton asChild material="tinted" size="sm" className="edition-badge glass-badge" onClick={() => jump('market')}>
+                <span className="edition-badge">
+                  {/* 【版本图标·按主题切换】早间=太阳（放射光芒），晚间=月牙+小星；两个 svg 都在 DOM 里，由 CSS 按主题显隐，切换零重渲染 */}
+                  <svg className="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4" /></svg>
+                  <svg className="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5a8.6 8.6 0 1 0 10.7 10.7z" /><path d="M18 3v3M16.5 4.5h3" /></svg>
+                  {/* 【首屏·版本标识文案】从 data.json 的 edition.label 读；早间 MORNING / 晚间 EVENING，B 机改 data.json 即可 */}
+                  {D.edition?.label || '早间版 · MORNING'}
+                </span>
+              </GlassButton>
+              {/* 【首屏·日期与行情时间】从 data.json 读，换期只改数据不改组件 */}
+              <span className="edition-date">{D.edition?.date || '2026年12月9日 · 星期三'}</span>
+              <span className="edition-time">{D.edition?.time || '行情更新 10:39 · 北京时间'}</span>
             </div>
             <div className="meta">版本：<strong>早间版（工作日白天）</strong> · 生成日期 2026-12-09（北京时间）｜行情截止：人民币中间价 12-09 09:15（三源一致）；美股 12-08 正常收盘；黄金 12-09 10:39 快照</div>
             <div className="meta">覆盖：汇率矩阵 · 黄金/纳指/标普 · AI · 科技 · 金融市场 · 地缘政治 · 美股七姐妹 · 美国经济数据日历</div>
