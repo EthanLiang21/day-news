@@ -23,6 +23,11 @@
   --edition-bg:linear-gradient(135deg,#f59e0b,#fbbf24);
   --edition-ink:#3b2605; --edition-line:rgba(180,120,20,.35);
 }
+/* 【12-11 A机·配色和谐化】用户反馈左侧彩色竖条（橙/琥珀/青绿/紫）突兀不和谐。
+   【这里可以改什么】把焦点卡左侧条、序号方块竖条与数字统一为克制的靛蓝单色系；
+   三个变量 --ui-bar（条色）/--ui-bar-soft（淡底）/--ui-num（数字墨色）可整体换色，
+   换色后三卡与所有序号方块会一起生效，不再出现多色拼接。clip-path 与栅格结构不动。 */
+:root{--ui-bar:#5b6ee1;--ui-bar-soft:rgba(91,110,225,.075);--ui-num:#3730a3}
 /* 【早间背景·暖阳基调】html 同时挂 theme-morning，显式覆盖背景变量，保证 body 随主题偏暖 */
 :root.theme-morning{--bg1:#fffaf0;--bg2:#ffeed6}
 /* 【晚间主题覆盖】月经用冷靛蓝/银紫；早间用默认暖金。变量覆盖不影响玻璃引擎取色逻辑。 */
@@ -154,32 +159,28 @@ body{
    其余两卡各 1fr，长文案仍有足够宽度、数字 chip 不再被挤成两行；窄屏下方 @media 仍恢复单列。
    纯 CSS 零新增 WebGL 画布，clip-path 漏色根治与三卡配色变量一律不动。 */
 .focus-strip{display:grid;grid-template-columns:1.22fr 1fr 1fr;gap:10px;margin:2px 0 16px}
-/* 【用户反馈闭环·12-09 B机 · 焦点卡配色】按用户「焦点卡配色」反馈做三卡差异化：
-   每卡独立强调色（早间暖色系：橙/琥珀/青绿；晚间冷色系：靛/紫/蓝青）与同色淡背景晕染，
-   色条已并入卡片 background 第一层（漏色根治，勿改回 ::before 直条），标签跟随各卡强调色。
-   可改 --focus-c1/c2/c3 与对应 -soft 色值；勿删 --focus-accent（A 机主题兼容）。 */
-:root.theme-morning{--focus-accent:#f59e0b;
-  --focus-c1:#ea580c;--focus-c1-soft:rgba(234,88,12,.10);
-  --focus-c2:#d97706;--focus-c2-soft:rgba(217,119,6,.10);
-  --focus-c3:#0d9488;--focus-c3-soft:rgba(13,148,136,.10)}
-:root.theme-night{--focus-accent:#6366f1;
-  --focus-c1:#6366f1;--focus-c1-soft:rgba(99,102,241,.13);
-  --focus-c2:#a855f7;--focus-c2-soft:rgba(168,85,247,.13);
-  --focus-c3:#0891b2;--focus-c3-soft:rgba(8,145,178,.13)}
+/* 【用户反馈闭环·12-11 A机 · 焦点卡配色统一】原 12-09 三色差异化（橙/琥珀/青绿）
+   因用户反馈「突兀、不和谐」已改为三卡统一克制靛蓝（见上方 --ui-* 变量），保留同色淡背景晕染。
+   【12-11 用户要求去竖条】左侧 4px 竖条已从 background 删除，仅保留同色淡底晕染；clip-path 圆角裁切保留。
+   标签跟随各卡强调色；可改 --focus-c1/c2/c3 与对应 -soft 色值（当前统一取 --ui-bar）；勿删 --focus-accent。 */
+:root.theme-morning{--focus-accent:var(--ui-bar);
+  --focus-c1:var(--ui-bar);--focus-c1-soft:var(--ui-bar-soft);
+  --focus-c2:var(--ui-bar);--focus-c2-soft:var(--ui-bar-soft);
+  --focus-c3:var(--ui-bar);--focus-c3-soft:var(--ui-bar-soft)}
+:root.theme-night{--focus-accent:#818cf8;
+  --focus-c1:var(--ui-bar);--focus-c1-soft:rgba(129,140,248,.11);
+  --focus-c2:var(--ui-bar);--focus-c2-soft:rgba(129,140,248,.11);
+  --focus-c3:var(--ui-bar);--focus-c3-soft:rgba(129,140,248,.11)}
 /* 三卡各自取色：第 1 卡 A/H 收盘、第 2 卡议息、第 3 卡跨资产，顺序与 App.tsx 一致 */
 .focus-chip:nth-child(1){--chip-accent:var(--focus-c1);--chip-soft:var(--focus-c1-soft)}
 .focus-chip:nth-child(2){--chip-accent:var(--focus-c2);--chip-soft:var(--focus-c2-soft)}
 .focus-chip:nth-child(3){--chip-accent:var(--focus-c3);--chip-soft:var(--focus-c3-soft)}
-/* 【漏色根治 v2·12-09 B机】焦点卡左侧色条的真正根因：本卡带 backdrop-filter，
-   Windows Chrome 合成层下 border-radius 对 background 渐变的裁切失效，色条上下端仍露平直切口。
-   解法：加 clip-path:inset(0 round 14px) 强制按圆角裁切（合成层下可靠），与 border-radius 同值。
-   线上 6 倍放大已验证色条顺弧、无漏色。勿删 clip-path；改圆角时两处半径要同步。
-   纯 CSS 零 WebGL。可改 5px 色条宽度与 --chip-accent 配色。 */
+/* 【焦点卡圆角裁切·12-11 去竖条后】左侧竖条已按用户要求删除；本卡带 backdrop-filter，
+   Windows Chrome 合成层下 border-radius 对 background 渐变裁切失效，故保留 clip-path:inset(0 round 14px)
+   强制按圆角裁切磨砂底（与 border-radius 同值）。勿删 clip-path；改圆角时两处半径同步。纯 CSS 零 WebGL。 */
 .focus-chip{display:flex;align-items:flex-start;gap:10px;padding:11px 13px 11px 15px;border-radius:14px;
   clip-path:inset(0 round 14px);-webkit-clip-path:inset(0 round 14px);
-  background:
-    linear-gradient(90deg,var(--chip-accent,var(--focus-accent)) 0 5px,transparent 5px),
-    linear-gradient(150deg,rgba(255,255,255,.82),var(--chip-soft,rgba(255,255,255,.6)));
+  background:linear-gradient(150deg,rgba(255,255,255,.82),var(--chip-soft,rgba(255,255,255,.6)));
   border:1px solid rgba(255,255,255,.9);box-shadow:0 8px 22px rgba(30,58,138,.07);
   position:relative;overflow:hidden;transition:transform .18s ease,box-shadow .18s ease}
 .focus-chip:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(30,58,138,.13)}
@@ -379,10 +380,12 @@ body{
 #m7{--badge-g1:#b45309;--badge-g2:#d97706}
 #oracle{--badge-g1:#4f46e5;--badge-g2:#7c3aed}
 #cal{--badge-g1:#1d4ed8;--badge-g2:#0ea5e9}
-/* 【中文数量徽章·12-09 B机三次迭代】官方 GlassBadge 逐字测宽对中文会裁字（如「15 条」变「条 · 15 条」），
-   仍用普通 span + 半透明玻璃 pill：半透明渐变底（每板块异色）+ 背景模糊 + 内顶高光 + 白描边。
+/* 【中文数量徽章·12-11 恢复板块分色】用户明确要找回「15 条」等条数胶囊原本按板块区分的彩虹色。
+   官方 GlassBadge 逐字测宽对中文会裁字，仍用普通 span + 半透明玻璃 pill：
+   半透明渐变底（每板块异色，取 --badge-g1/g2）+ 背景模糊 + 内顶高光 + 白描边。
    hover 时轻微上浮 + 斜向高光扫过，凸显玻璃折射（纯 CSS transition，无逐帧动画、无 WebGL）。
-   可改渐变透明度/高光强度；保持 color:#fff 与 text-shadow 确保浅底上可读。 */
+   【这里可以改什么】可改渐变透明度/高光强度；保持 color:#fff 与 text-shadow 确保浅底上可读。
+   注意：序号方块（.block-num）的左侧竖线仍按用户要求保持删除，本恢复仅限条数胶囊分色。 */
 .badge-cn,.block-num{position:relative;overflow:hidden;
   transition:transform .24s var(--spring),box-shadow .24s var(--spring)}
 .badge-cn::after,.block-num::after{content:"";position:absolute;inset:-40%;pointer-events:none;
@@ -401,26 +404,21 @@ body{
   -webkit-backdrop-filter:blur(10px) saturate(1.6);backdrop-filter:blur(10px) saturate(1.6)}
 .badge-cn:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.86),inset 0 -1px 0 rgba(30,27,75,.16),
   0 6px 16px color-mix(in srgb,var(--badge-g1) 34%,transparent)}
-/* 【序号方块·玻璃化+板块色条】④ 等序号用磨砂玻璃底 + 左侧 3px 板块渐变条 + 板块色字，
-   与条数 pill 同质感且各板块异色；hover 同上浮与高光扫过。可改透明度/圆角/色条宽度。 */
-/* 【漏色根因修复 v2·12-09 B机】序号方块带 backdrop-filter，Windows Chrome 合成层下
-   border-radius 对 background 渐变的裁切失效，色条上下端仍会露平直切口（用户线上多次反馈）。
-   解法：加 clip-path:inset(0 round 12px) 强制按圆角裁切，与 border-radius 同值；线上验证顺弧无漏色。
-   色条为方块 background 第一层 90deg 渐变，hover 切到 --badge-g2。勿删 clip-path；
-   改圆角时两处半径同步。可改 --stripe 宽度（4px 含 1px 白边，视觉约 3px）；纯 CSS 零 WebGL。 */
-.block-num{--stripe:var(--badge-g1);
-  flex:none;display:inline-grid;place-items:center;width:36px;height:36px;border-radius:12px;
+/* 【序号方块·12-11 A机去竖条】用户明确要求去掉图标左侧那条竖线（原 3px 渐变条），仅保留磨砂玻璃底
+   与深墨序号；底色/阴影统一取 --ui-bar 变量，不再随板块跳色。hover 仍是上浮 + 高光扫过（共用 ::after）。
+   【这里可以改什么】圆角改 12px 时同步改 clip-path；换强调色只需改 --ui-* 三变量。勿恢复左侧色条。 */
+/* 【漏色根因修复 v2·12-09 B机】方块带 backdrop-filter，Windows Chrome 合成层下 border-radius 对
+   background 渐变裁切失效；保留 clip-path:inset(0 round 12px) 强制按圆角裁切（现用于磨砂底顺弧）。 */
+.block-num{flex:none;display:inline-grid;place-items:center;width:36px;height:36px;border-radius:12px;
   clip-path:inset(0 round 12px);-webkit-clip-path:inset(0 round 12px);
-  background:
-    linear-gradient(90deg,var(--stripe) 0 4px,transparent 4px),
-    linear-gradient(145deg,rgba(255,255,255,.9),color-mix(in srgb,var(--badge-g2) 12%,rgba(255,255,255,.62)));
-  color:var(--badge-num-ink,var(--badge-g1));font-size:16px;font-weight:900;
+  background:linear-gradient(145deg,rgba(255,255,255,.9),color-mix(in srgb,var(--ui-bar) 12%,rgba(255,255,255,.62)));
+  color:var(--ui-num);font-size:16px;font-weight:900;
   border:1px solid rgba(255,255,255,.96);
   box-shadow:inset 0 1px 0 rgba(255,255,255,1),
-    inset 0 -1px 0 rgba(99,102,241,.14),0 3px 10px color-mix(in srgb,var(--badge-g1) 18%,transparent);
+    inset 0 -1px 0 rgba(99,102,241,.14),0 3px 10px color-mix(in srgb,var(--ui-bar) 18%,transparent);
   -webkit-backdrop-filter:blur(10px) saturate(1.5);backdrop-filter:blur(10px) saturate(1.5)}
-.block-num:hover{--stripe:var(--badge-g2);box-shadow:inset 0 1px 0 rgba(255,255,255,1),
-  inset 0 -1px 0 rgba(99,102,241,.14),0 6px 16px color-mix(in srgb,var(--badge-g1) 28%,transparent)}
+.block-num:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,1),
+  inset 0 -1px 0 rgba(99,102,241,.14),0 6px 16px color-mix(in srgb,var(--ui-bar) 28%,transparent)}
 h3.sub{font-size:16px;font-weight:750;color:#1e2a44;margin:24px 0 9px}
 .legend{font-size:12.5px;color:#475569;background:rgba(255,255,255,.6);border:1px solid var(--line);
   border-radius:12px;padding:9px 13px;margin:8px 0 14px;line-height:1.75}
@@ -465,24 +463,37 @@ h3.sub{font-size:16px;font-weight:750;color:#1e2a44;margin:24px 0 9px}
 .tape-toggle:hover{background:#fff}
 .tape-toggle:active{transform:scale(.96)}
 
-/* ---------- 汇率矩阵：圆角玻璃数据面板 ---------- */
+/* ---------- 汇率矩阵：现代数据网格（12-11 A机）
+   【这里可以改什么】整块是纯外观：表头淡靛磨砂、行分隔线、对角线自有货币强调。
+   数字内容/口径由 data.json 决定，改样式不会影响汇率数值；勿删除 tabular-nums（等宽对齐）。
+   对角线选择器按 8 行矩阵固定列位，若以后增减货币需同步增删。 ---------- */
 .matrix-card{padding:14px;border-radius:24px}
-.matrix-glass{border-radius:16px;overflow:hidden;background:rgba(255,255,255,.5);
-  border:1px solid rgba(255,255,255,.78);box-shadow:inset 0 1px 0 rgba(255,255,255,.9)}
-.matrix-title{display:flex;align-items:center;gap:8px;padding:10px 14px;font-size:12.5px;font-weight:750;color:#3730a3;
-  background:linear-gradient(90deg,rgba(226,232,255,.9),rgba(219,234,254,.6));border-bottom:1px solid rgba(148,163,184,.22)}
-.matrix-title-dot{width:7px;height:7px;border-radius:50%;background:#6366f1;box-shadow:0 0 0 3px rgba(99,102,241,.15)}
+.matrix-glass{border-radius:16px;overflow:hidden;background:rgba(255,255,255,.58);
+  border:1px solid rgba(255,255,255,.85);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 10px 30px rgba(30,58,138,.06)}
+.matrix-title{display:flex;align-items:center;gap:8px;padding:11px 15px;font-size:12.5px;font-weight:750;color:#334155;
+  background:linear-gradient(90deg,rgba(241,245,255,.92),rgba(248,250,252,.62));border-bottom:1px solid rgba(99,102,241,.16)}
+.matrix-title-dot{width:7px;height:7px;border-radius:50%;background:var(--ui-bar);box-shadow:0 0 0 3px var(--ui-bar-soft)}
 .table-scroll{overflow-x:auto}
 table.fxmatrix{border-collapse:separate;border-spacing:0;width:100%;font-size:12.6px;font-variant-numeric:tabular-nums}
-table.fxmatrix th,table.fxmatrix td{border-bottom:1px solid rgba(148,163,184,.2);padding:9px 10px;text-align:center;white-space:nowrap}
-table.fxmatrix thead th{background:rgba(30,58,138,.92);color:#fff;font-weight:750;font-size:11.8px}
+table.fxmatrix th,table.fxmatrix td{border-bottom:1px solid rgba(148,163,184,.15);padding:10px 11px;text-align:center;white-space:nowrap}
+table.fxmatrix thead th{background:rgba(239,243,252,.86);color:#334155;font-weight:750;font-size:11.5px;letter-spacing:.01em;
+  border-bottom:1px solid rgba(99,102,241,.24)}
 table.fxmatrix thead tr:first-child th:first-child{border-radius:14px 0 0 0}
 table.fxmatrix thead tr:last-child th:last-child{border-radius:0 14px 0 0}
-table.fxmatrix tbody th,table.fxmatrix tbody td:first-child{background:rgba(238,242,255,.72);color:#1e3a8a;font-weight:750;text-align:left}
-table.fxmatrix tbody tr:nth-child(even) td{background:rgba(248,250,252,.5)}
-table.fxmatrix tbody tr:hover td,table.fxmatrix tbody tr:hover th{background:rgba(219,234,254,.7)}
-table.fxmatrix tbody tr:last-child th:first-child{border-radius:0 0 0 14px}
-table.fxmatrix tbody tr:last-child td:last-child{border-radius:0 0 14px 0}
+table.fxmatrix tbody th,table.fxmatrix tbody td:first-child{background:rgba(246,248,255,.78);color:#1e3a8a;font-weight:750;text-align:left}
+table.fxmatrix tbody tr:nth-child(even) td{background:rgba(248,250,252,.32)}
+table.fxmatrix tbody tr:hover td,table.fxmatrix tbody tr:hover th{background:rgba(226,232,255,.58)}
+table.fxmatrix tbody tr:last-child th:first-child{border-radius:0 0 0 14px;border-bottom:0}
+table.fxmatrix tbody tr:last-child td:last-child{border-radius:0 0 14px 0;border-bottom:0}
+/* 【对角线强调】自有货币兑自身 1.00000 淡靛胶囊，帮助快速定位；hover 仍由下方规则接管 */
+table.fxmatrix tbody tr:nth-child(1) td:nth-child(2),
+table.fxmatrix tbody tr:nth-child(2) td:nth-child(3),
+table.fxmatrix tbody tr:nth-child(3) td:nth-child(4),
+table.fxmatrix tbody tr:nth-child(4) td:nth-child(5),
+table.fxmatrix tbody tr:nth-child(5) td:nth-child(6),
+table.fxmatrix tbody tr:nth-child(6) td:nth-child(7),
+table.fxmatrix tbody tr:nth-child(7) td:nth-child(8),
+table.fxmatrix tbody tr:nth-child(8) td:nth-child(9){background:var(--ui-bar-soft);color:var(--ui-num);font-weight:800;border-radius:8px}
 table.fxmatrix td:hover{background:rgba(199,210,254,.85)!important;border-radius:8px}
 
 /* ---------- 报价卡（玻璃） ---------- */
@@ -627,11 +638,11 @@ table.cal td:nth-child(5){font-weight:750;color:#1d4ed8;background:rgba(37,99,23
 table.cal td:nth-child(7){line-height:1.55;color:#334155}
 /* 待公布行：淡靛底 + 左侧竖条标记，不用老式灰底（置于斑马纹之后以覆盖） */
 table.cal tr.pending td{background:rgba(99,102,241,.06)}
-table.cal tr.pending td:first-child{box-shadow:inset 3px 0 0 rgba(99,102,241,.55)}
+/* 【12-11 去左侧竖条】待公布行保留淡靛底作状态标记，去掉左侧纯色竖条 */
 /* 【12-10 B机可见优化】即将公布行：静态琥珀圆点 + 加粗左竖条，16 行日历中一眼定位临近数据。
    只加静态装饰，无动画、无新增 WebGL 画布；浅色表头/去内部滚动/去 sticky 三件套保持不动。 */
 table.cal tr.soon td{background:rgba(245,158,11,.10)}
-table.cal tr.soon td:first-child{box-shadow:inset 4px 0 0 #f59e0b;font-weight:750}
+table.cal tr.soon td:first-child{font-weight:750}
 table.cal tr.soon td:first-child::before{content:"";display:inline-block;width:6px;height:6px;
   border-radius:50%;background:#f59e0b;margin-right:6px;vertical-align:middle;
   box-shadow:0 0 0 3px rgba(245,158,11,.16)}
@@ -801,7 +812,7 @@ footer{margin-top:34px}
 .oracle-an h5{font-size:12.5px;font-weight:750;color:var(--ink);margin:0 0 5px}
 .oracle-h4{font-size:14px;font-weight:800;color:var(--ink);margin:0 0 7px}
 .oracle-prob td.oprob{color:#0e7490}
-.oracle-path{margin:12px 0 7px;padding:10px 12px;border-left:3px solid #0e7490;background:rgba(207,250,254,.4);border-radius:0 12px 12px 0;font-size:12.5px;line-height:1.6;color:#0f172a}
+.oracle-path{margin:12px 0 7px;padding:10px 12px;background:rgba(207,250,254,.4);border-radius:12px;font-size:12.5px;line-height:1.6;color:#0f172a}
 .oracle-logic{font-size:12.2px;line-height:1.65;color:#334155;margin:0 0 12px}
 .oracle-concl{padding:11px 13px;border-radius:14px;background:linear-gradient(135deg,rgba(224,242,254,.75),rgba(233,232,253,.7));border:1px solid rgba(99,102,241,.22);font-size:13px;line-height:1.6;color:#1e293b;font-weight:600}
 .oracle-concl-tag{display:inline-block;margin-right:8px;padding:1px 8px;border-radius:999px;background:#4f46e5;color:#fff;font-size:11px;font-weight:700;vertical-align:1px}
@@ -815,11 +826,11 @@ footer{margin-top:34px}
 .oracle-risk.up b{color:#16a34a}.oracle-risk.down b{color:#dc2626}
 .oracle-h5{font-size:13px;font-weight:750;color:var(--ink);margin:6px 0 7px}
 .oracle-source{margin:12px 0 0;font-size:11px;line-height:1.6;color:#64748b;border-top:1px dashed var(--line2);padding-top:8px}
-/* 【用户反馈闭环·12-09 B机 · 数字先知排版】概率胶囊 + 层级卡左侧强调线 + 等宽数字，
-   只改视觉不改组件与数据字段。可改概率胶囊配色/字号、层级线颜色与卡片间距。 */
+/* 【数字先知排版·12-11 去竖条】概率胶囊 + 等宽数字保留；层级卡/路径/分析卡的左侧强调竖线已按用户要求删除。
+   只改视觉不改组件与数据字段。可改概率胶囊配色/字号与卡片间距。 */
 .oracle-tbl{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
-.oracle-layer-h{padding-left:10px;border-left:3px solid var(--chip-accent,var(--focus-accent,#6366f1));border-radius:2px}
-.oracle-an{border-left:3px solid rgba(99,102,241,.45)}
+.oracle-layer-h{padding-left:10px;border-radius:2px}
+/* 【12-11 去竖条】分析卡左侧 3px 竖线已删，卡片边界由圆角+描边承担 */
 /* 概率值渲染成居中胶囊，三档情景一眼可比；沿用青蓝色系与涨绿跌红口径无关 */
 .oracle-prob td.oprob>span{display:inline-block;min-width:54px;text-align:center;
   padding:3px 9px;border-radius:999px;background:rgba(8,145,178,.12);
