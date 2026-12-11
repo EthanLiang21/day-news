@@ -294,31 +294,31 @@ function MarketPanel({ tier }: { tier: Tier }) {
         <div className="tape-viewport"><div className="tape-track">
           {/* 【晚间行情带·8 项】按 B 机同步契约保留 8 项布局，只替换数值与时点；涨绿跌红按方向标注。
               两组等宽且各带末尾补白，配合 CSS -50% 位移实现无缝循环，消除接缝跳动（BTC 不再刚出现就被回卷）。
-              【12-11 早间可改区】中间价 09:15 官方，黄金 10:52 带秒快照，美股 12-10 正常收盘，A/H 为 12-11 盘中不写入本带；8 项结构与无缝循环不动。 */}
+              【12-11 晚间可改区】中间价 09:15 官方沿用，黄金 21:09 分钟快照，A/H 12-11 收盘定稿，美股最近收盘 12-10，BTC/DXY 带时点快照；8 项结构与无缝循环不动。 */}
           {[0, 1].map(k => (
             <span key={k} className="tape-group">
               <span className="tape-item"><span>USD/CNY 中间价</span><b>6.7088</b><em>12-11 09:15 · 贬35bp</em></span>
-              <span className="tape-item"><span>现货黄金 XAU（10:52）</span><b>3,647.41</b><em className="down">−35.29 / −0.96%</em></span>
+              <span className="tape-item"><span>上证指数（收盘）</span><b>3,629.10</b><em className="down">12-11 收 · −0.65%</em></span>
+              <span className="tape-item"><span>恒生指数（收盘）</span><b>22,227.41</b><em className="down">12-11 收 · −0.88%</em></span>
+              <span className="tape-item"><span>现货黄金 XAU（21:09）</span><b>3,719.04</b><em className="down">−0.60%</em></span>
               <span className="tape-item"><span>纳斯达克 IXIC</span><b>23,334.34</b><em className="down">12-10 收 · −3.03%</em></span>
+              <span className="tape-item"><span>美元指数 DXY</span><b>105.20</b><em className="down">21:15 · −0.45%</em></span>
+              <span className="tape-item"><span>比特币 BTC</span><b>46,845</b><em className="down">20:30 · −2.9%</em></span>
               <span className="tape-item"><span>标普500 SPX</span><b>7,046.57</b><em className="down">12-10 收 · −2.91%</em></span>
-              <span className="tape-item"><span>10Y 美债收益率</span><b>4.911%</b><em className="down">−3.61bp</em></span>
-              <span className="tape-item"><span>美元指数 DXY</span><b>105.71</b><em className="up">12-10 收 · 约 +1%</em></span>
-              <span className="tape-item"><span>VIX 恐慌指数</span><b>26.23</b><em className="up">+26.53%</em></span>
-              <span className="tape-item"><span>美元/日元</span><b>161.64</b><em className="up">+0.35%</em></span>
             </span>
           ))}
         </div></div>
       </div>
 
-      {/* 【今日焦点·12-11 早间可改区】保留三卡结构，只替换文案；本期聚焦隔夜美股全面减仓、CPI/初请落地、美元与资金切换。
-          三卡强调色与数字 chip 由 CSS 按 theme-morning / nth-child 自动处理，勿手改颜色。 */}
+      {/* 【今日焦点·12-11 晚间可改区】保留三卡结构，只替换文案；本期聚焦 A/H 收盘定稿、美元见顶回落与黄金 V 型、商品与中东降级。
+          三卡强调色与数字 chip 由 CSS 按 theme-night / nth-child 自动处理，勿手改颜色；不对称栅格 1.22fr 1fr 1fr 保持。 */}
       <div className="focus-strip">
-        <div className="focus-chip"><span className="focus-tag hot">隔夜重挫</span><span className="focus-txt">美股 12-10 全面减仓：纳指 <b className="down">23,334.34（−3.03%）</b>、标普 <b className="down">7,046.57（−2.91%）</b>、道指 <b className="down">−3.13%</b>；费半 <b className="down">−4.69%</b>、VIX <b className="up">26.23</b></span></div>
-        <div className="focus-chip"><span className="focus-tag">数据落地</span><span className="focus-txt">11 月 CPI 整体 <b className="up">+3.7%</b>、核心 <b className="up">2.9%</b>（5 月来新高），初请 <b>19.3 万</b>；1 月加息 25bp 概率约 <b>78%–80%</b>，鹰派点阵图未被推翻</span></div>
-        <div className="focus-chip"><span className="focus-tag">资金切换</span><span className="focus-txt">黄金 <b className="down">3,647.41（−0.96%）</b>、美元 <b className="up">105.71</b> 创 21 个月新高、10Y <b>4.911%</b>；A 股沪指 <b className="down">3,610.37（−1.16%）</b>、创业板 <b className="down">−2.95%</b>（盘中）</span></div>
+        <div className="focus-chip"><span className="focus-tag hot">收盘定稿</span><span className="focus-txt">沪指收 <b className="down">3,629.10（−0.65%）</b>、恒指 <b className="down">22,227.41（−0.88%）</b>，恒生科技 <b className="up">+0.31%</b> 翻红；沪深成交 <b>1.71 万亿</b>、超 <b>2,900</b> 股上涨</span></div>
+        <div className="focus-chip"><span className="focus-tag">美元回落</span><span className="focus-txt">美元指数 <b className="down">105.20（−0.45%）</b> 七连涨后回落；黄金 <b className="down">3,719.04（−0.60%）</b> 日内 3,641–3,756 震荡；BTC <b className="down">46,845（−2.9%）</b></span></div>
+        <div className="focus-chip"><span className="focus-tag">商品/地缘</span><span className="focus-txt">WTI 原油 <b className="down">77.67（−5.18%）</b> 创 8 月来新低；中东降级预期升温，联大 <b>94:50</b> 通过俄支持制裁决议</span></div>
       </div>
       <h3 className="sub" id="fx-matrix">1.1 八种货币常用主要汇率交叉矩阵</h3>
-      {/* 【矩阵口径·12-11 早间】09:15 官方中间价，六源同批交叉印证；套算非成交价规则不可删。可改：当期官方中间价与披露来源。 */}
+      {/* 【矩阵口径·12-11 晚间】中间价 09:15 官方沿用早间，晚间不重算；套算非成交价规则不可删。可改：当期官方中间价与披露来源。 */}
       <div className="legend">报价口径：中国人民银行授权中国外汇交易中心公布的<strong>人民币汇率中间价</strong>，例行 09:15 发布；12-11 中间价由新华社、中国经济网、中新网、中宏网、新浪、腾讯六源同批披露、口径一致（1 美元对 6.7088 元，调贬 35 基点；央行专页定稿时未直接核验，已在核验稿标注）。矩阵按同日中间价数学套算、非成交价；MOP 采用当日官方「人民币 1 元对 1.2025 澳门元」原始口径，未推算冒用。</div>
       <div className="glass-card css-panel matrix-card">
         {/* 【汇率矩阵·圆角玻璃数据面板】表头磨砂圆角、单元格圆角、行列悬停高亮；数字口径不变，仅改外观 */}
@@ -337,8 +337,8 @@ function MarketPanel({ tier }: { tier: Tier }) {
       </div>
 
       <h3 className="sub" id="q-gold">1.2 黄金 / 纳指 / 标普 现价与变化</h3>
-      {/* 【报价口径·12-11 早间】黄金 10:52:00 带秒快照（前收 3,682.70 自洽），美股 12-10 正常收盘；价格金色、涨跌按 q.dir 方向。可改：快照时点、收盘日与口径说明。 */}
-      <div className="legend">颜色约定：<span className="up">■ 绿色＝上涨</span>　<span className="down">■ 红色＝下跌</span>（黄金现价为标的品牌金色，涨跌仍按方向）。美股为 <strong>12-10 正常收盘</strong>（美东 16:00＝北京 12-11 04:00），12-11 美东 22:30 开盘前不虚构当日收盘；黄金为 12-11 <strong>10:52:00 带秒快照 3,647.41</strong>（前收 3,682.70 自洽；与下方 RSI Monitor UTC 日收盘序列 12-10 收 3,670.11 口径不同，不混用）。</div>
+      {/* 【报价口径·12-11 晚间】黄金 21:09 分钟快照（公开源精确到分钟、非逐笔秒级），美股最近收盘 12-10；价格金色、涨跌按 q.dir 方向。可改：快照时点、收盘日与口径说明。 */}
+      <div className="legend">颜色约定：<span className="up">■ 绿色＝上涨</span>　<span className="down">■ 红色＝下跌</span>（黄金现价为标的品牌金色，涨跌仍按方向）。美股为 <strong>12-10 正常收盘</strong>（美东 16:00＝北京 12-11 04:00），12-11 美东 22:30 开盘前不虚构当日收盘；黄金为 12-11 <strong>21:09 分钟快照 3,719.04</strong>（较日初 3,741.50 −0.60%；公开源精确到分钟、非逐笔秒级，与下方 RSI Monitor UTC 日收盘序列 12-10 收 3,670.11 口径不同，不混用）。</div>
       <div className="quotes">
         {D.quotes.map((q: any, i: number) => {
           /* 【品牌图标 + 金色价格】gold 用金色价格（.price-gold），chg 仍按 q.dir 涨绿跌红 */
@@ -360,8 +360,8 @@ function MarketPanel({ tier }: { tier: Tier }) {
 
       <h3 className="sub" id="chart-au">1.3 近期走势（真实逐日收盘序列）</h3>
       <div className="charts">
-        {/* 【折线说明·12-11 早间】日收盘序列截至 12-10（正常收盘）；与上方 10:52 带秒现价快照分列不混用。可改：序列末日与快照时点说明。 */}
-        <Sparkline code="au" title="现货黄金 XAU/USD · 日收盘" desc="单一来源逐日收盘序列（RSI Monitor UTC 切日，12-10 收 3,670.11），与上方 10:52 带秒快照口径不同，不混用；12-11 进行中值不写入序列。" />
+        {/* 【折线说明·12-11 晚间】日收盘序列截至 12-10（正常收盘）；与上方 21:09 分钟现价快照分列不混用。可改：序列末日与快照时点说明。 */}
+        <Sparkline code="au" title="现货黄金 XAU/USD · 日收盘" desc="单一来源逐日收盘序列（RSI Monitor UTC 切日，12-10 收 3,670.11），与上方 21:09 分钟快照口径不同，不混用；12-11 进行中值不写入序列。" />
         <Sparkline code="ix" title="纳斯达克综合 IXIC · 日收盘" desc="截至 12-10 正常收盘；折线颜色按区间首末涨跌自动计算。" />
         <Sparkline code="sp" title="标普500 SPX · 日收盘" desc="截至 12-10 正常收盘；折线颜色按区间首末涨跌自动计算：涨绿跌红。" />
       </div>
@@ -510,8 +510,8 @@ export default function App() {
 
   /* 复制要点：真实 promise 写入剪贴板，成功后自管理「已复制」态，1.8 秒复位；反馈干净不裁字 */
   const copyBrief = async () => {
-    /* 【复制要点·12-11 早间可改区】可改为本期想让读者一键带走的数值与焦点，保持单行短句。数值与行情带/报价卡保持一致。 */
-    const text = `每日重点资讯与行情日报（早间版）2026-12-11｜USD/CNY 中间价 6.7088（贬35bp）；现货黄金 3,647.41（10:52，−0.96%）；纳指 23,334.34、标普 7,046.57（12-10 收盘，−3.03%/−2.91%）；沪指 3,610.37、恒指 22,040.06（12-11 盘中）；11 月 CPI 3.7%/核心 2.9%，初请 19.3 万。焦点：美股全面减仓、美元创 21 个月新高、A/H 跟跌。`
+    /* 【复制要点·12-11 晚间可改区】可改为本期想让读者一键带走的数值与焦点，保持单行短句。数值与行情带/报价卡保持一致。 */
+    const text = `每日重点资讯与行情日报（晚间版）2026-12-11｜USD/CNY 中间价 6.7088（贬35bp）；沪指 3,629.10、恒指 22,227.41（12-11 收盘 −0.65%/−0.88%），恒生科技 +0.31%；现货黄金 3,719.04（21:09，−0.60%）、美元指数 105.20（−0.45%）；纳指 23,334.34、标普 7,046.57（12-10 收盘）；BTC 46,845（−2.9%）、WTI 原油 77.67（−5.18%）。焦点：A/H 收盘定稿、美元七连涨后回落、中东降级预期升温。`
     try {
       if (navigator.clipboard?.writeText) await navigator.clipboard.writeText(text)
       else await new Promise<void>((resolve, reject) => {
@@ -606,7 +606,7 @@ export default function App() {
               <span className="edition-time">{D.edition?.time || '行情更新 10:39 · 北京时间'}</span>
             </div>
             {/* 【首屏版本说明·晚间版】可改版本性质与行情截止时点；此处是「晚间版」的硬标识，QA 会检测晚间字样 */}
-            <div className="meta">版本：<strong>早间版（工作日白天）</strong> · 生成日期 2026-12-11（北京时间）｜行情截止：人民币中间价 12-11 09:15；黄金 10:52:00 带秒快照；美股 12-10 正常收盘（北京 12-11 04:00）；A/H 12-11 盘中快照（非收盘）</div>
+            <div className="meta">版本：<strong>晚间版（工作日晚间）</strong> · 生成日期 2026-12-11（北京时间）｜行情截止：人民币中间价 12-11 09:15 沿用；黄金 21:09 分钟快照；美元/BTC 21:15/20:30 带时点；A/H 12-11 收盘定稿；美股 12-10 正常收盘（北京 12-11 04:00），12-11 美东 22:30 开盘前不虚构当日收盘</div>
             <div className="meta">覆盖：汇率矩阵 · 黄金/纳指/标普 · AI · 科技 · 金融市场 · 地缘政治 · 美股七姐妹 · 美国经济数据日历</div>
             <div className="hero-actions">
               <GlassButtonGroup aria-label="首屏快捷导航">
@@ -674,7 +674,7 @@ export default function App() {
             <GlassDialogTitle>本期口径与去重说明</GlassDialogTitle>
             {/* 【口径弹窗·晚间版】可改当期中间价/快照时点/收盘日说明；口径红线不可删 */}
             <GlassDialogDescription>
-              早间版口径：人民币中间价 12-11 09:15 官方 6.7088（新华社/中国经济网/中新网/中宏网/新浪/腾讯六源一致；央行专页定稿时未直接核验，已标注；MOP 官方 1.2025 原始口径，未推算）；黄金「现价快照（10:52:00，3,647.41，前收 3,682.70 自洽）」与日收盘序列（RSI Monitor UTC 切日，12-10 收 3,670.11）分开，不混用；美股为 12-10 正常收盘（北京 12-11 04:00），12-11 美东 22:30 开盘前不虚构收盘；A/H 为 12-11 盘中快照、非收盘。四板块以 12-10 早/晚间版为锚点去重，延续事件仅写新增进展，同源数据在面板内只出现一次。
+              晚间版口径：人民币中间价沿用 12-11 09:15 官方 6.7088（新华社/中国经济网/中新网/中宏网/新浪/腾讯六源一致；央行专页定稿时未直接核验，已标注；MOP 官方 1.2025 原始口径，未推算）；黄金「现价快照（21:09，3,719.04，较日初 3,741.50 −0.60%；公开源精确到分钟、非逐笔秒级）」与日收盘序列（RSI Monitor UTC 切日，12-10 收 3,670.11）分开，不混用；美元指数 21:15 报 105.20、BTC 20:30 报 46,845 均为带时点快照；A/H 为 12-11 收盘定稿（沪指 3,629.10 −0.65%、恒指 22,227.41 −0.88%、恒生科技 +0.31%）；美股为 12-10 正常收盘（北京 12-11 04:00），12-11 美东 22:30 开盘前不虚构收盘，盘前期指仅作快照。四板块以 A 机 12-11 早间版（11:25）为锚点去重，延续事件仅写新增进展，同源数据在面板内只出现一次。
             </GlassDialogDescription>
             <GlassDialogFooter>
               <GlassDialogClose variant="solid" value="done">知道了</GlassDialogClose>
@@ -712,8 +712,8 @@ export default function App() {
                   <h2>{s.name}{s.sub ? <small> · {s.sub}</small> : null}</h2>
                   <span className="badge-cn">15 条</span>
                 </div>
-                {/* 【板块去重说明·12-11 早间】锚点为 12-10 早/晚间版，可随期更新 */}
-                <div className="legend">按 12-10 早间与晚间版已推送锚点去重，四板块均为晚间版之后的新增、收盘定稿或方向变化；延续事件仅写新增进展，未官宣消息（如 GPT-6.3 Astra 源码曝光、OPPO 阔折叠入网）与单方口径（如交战方战报）均已在正文标注。</div>
+                {/* 【板块去重说明·12-11 晚间】锚点为 A 机 12-11 早间版（11:25），可随期更新 */}
+                <div className="legend">按 A 机 12-11 早间版（11:25）已推送锚点去重，四板块均为早间之后的新增、收盘定稿或方向变化；延续事件仅写新增进展，未官宣消息（如 DeepSeek 万亿估值 IPO、OpenAI 数学团队缩减）与单方口径（如交战方战报）均已在正文标注。</div>
                 <div className="item-grid">{D.sections[s.key].map((it: any) =>
                   <NewsItem key={it.idx} it={it} id={`it-${s.key}-${it.idx}`} />)}</div>
               </div>
@@ -726,8 +726,8 @@ export default function App() {
               <div className="block-hd">
                 <span className="block-num">⑥</span><h2>美股七姐妹</h2><span className="badge-cn">7 家</span>
               </div>
-              {/* 【七姐妹口径·12-11 早间】股价为 12-10 正常收盘；可改涨跌概述，不虚构 12-11 盘中或收盘 */}
-              <div className="legend">股价为 <strong>12-10 正常交易日收盘</strong>（美东 16:00＝北京 12-11 04:00）：七家全跌，英伟达 <strong>−5.46%</strong>、谷歌 −3.74%、微软 −3.56% 领跌，Meta −0.28%、特斯拉 −0.33% 相对抗跌。各卡「新增」为 12-10 晚间之后的消息面；12-11 美东开盘前不列当日收盘价。</div>
+              {/* 【七姐妹口径·12-11 晚间】股价为 12-10 正常收盘；可改盘前动态概述，不虚构 12-11 盘中或收盘 */}
+              <div className="legend">股价为 <strong>12-10 正常交易日收盘</strong>（美东 16:00＝北京 12-11 04:00）：七家全跌，英伟达 <strong>−5.46%</strong>、谷歌 −3.74%、微软 −3.56% 领跌，Meta −0.28%、特斯拉 −0.33% 相对抗跌。各卡「新增」更新至 12-11 晚间消息面（黄仁勋承诺收紧 AI 芯片管控、苹果生态兼容、盘前英伟达翻红等）；12-11 美东 22:30 开盘前不列当日收盘价。</div>
               <div className="item-grid m7-grid">{D.mag7.map((it: any) =>
                 <NewsItem key={it.idx} it={it} m7 id={`it-m7-${it.idx}`} />)}</div>
             </div>
@@ -770,8 +770,8 @@ export default function App() {
 
         <footer>
           <div className="glass-card css-panel foot-card">
-            {/* 【页脚·12-11 早间】可改当期口径文字；涨绿跌红与不虚构收盘的规则不可删 */}
-            <strong>口径与去重说明</strong>｜人民币中间价 12-11 09:15 官方 6.7088（六源一致，央行专页待更新已标注），MOP 采用官方 1.2025 原始口径；黄金「10:52:00 现价快照 3,647.41」与日收盘序列（RSI Monitor UTC，12-10 收 3,670.11）分开不混用；折线颜色按区间首末涨跌自动计算（涨绿跌红）。美股为 12-10 正常收盘，A/H 为 12-11 盘中快照、非收盘。所有数值源自 12-11 早间核验稿，以 12-10 早/晚间版为锚点只写新增进展，同源数据在面板内只出现一次。<br />
+            {/* 【页脚·12-11 晚间】可改当期口径文字；涨绿跌红与不虚构收盘的规则不可删 */}
+            <strong>口径与去重说明</strong>｜人民币中间价 12-11 09:15 官方 6.7088（六源一致，央行专页待更新已标注；晚间沿用不重算），MOP 采用官方 1.2025 原始口径；黄金「21:09 分钟快照 3,719.04」与日收盘序列（RSI Monitor UTC，12-10 收 3,670.11）分开不混用；美元 21:15、BTC 20:30 为带时点快照；折线颜色按区间首末涨跌自动计算（涨绿跌红）。美股为 12-10 正常收盘，A/H 为 12-11 收盘定稿。所有数值源自 12-11 晚间核验稿，以 A 机 12-11 早间版（11:25）为锚点只写新增进展，同源数据在面板内只出现一次。<br />
             <strong>技术说明</strong>｜本版为 React 19 + Vite 8 + Tailwind v4 工程，玻璃控件与卡片使用 bilalgursen/liquid-glass 官方组件（逐字复制，WebGL2 真实折射引擎）；浅色光斑背景让玻璃透色，无 WebGL2 时自动降级为 CSS 外观。
           </div>
         </footer>
