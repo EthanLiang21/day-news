@@ -150,7 +150,10 @@ body{
   border-radius:16px}
 .css-panel.block-card{border-radius:30px;padding:22px 24px 26px}
 /* 【今日焦点条·本期新增】三卡横排，窄屏自动换行；纯 CSS 玻璃不增加 WebGL 画布，用户可改配色/文案 */
-.focus-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:2px 0 16px}
+/* 【12-11 A机可见排版优化】三卡由等宽改为「主线优先」不对称栅格：首卡（隔夜美股）1.22fr，
+   其余两卡各 1fr，长文案仍有足够宽度、数字 chip 不再被挤成两行；窄屏下方 @media 仍恢复单列。
+   纯 CSS 零新增 WebGL 画布，clip-path 漏色根治与三卡配色变量一律不动。 */
+.focus-strip{display:grid;grid-template-columns:1.22fr 1fr 1fr;gap:10px;margin:2px 0 16px}
 /* 【用户反馈闭环·12-09 B机 · 焦点卡配色】按用户「焦点卡配色」反馈做三卡差异化：
    每卡独立强调色（早间暖色系：橙/琥珀/青绿；晚间冷色系：靛/紫/蓝青）与同色淡背景晕染，
    色条已并入卡片 background 第一层（漏色根治，勿改回 ::before 直条），标签跟随各卡强调色。
