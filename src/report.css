@@ -522,6 +522,20 @@ table.fxmatrix td:hover{background:rgba(199,210,254,.85)!important;border-radius
   border:1px solid rgba(99,102,241,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.9);
   font-variant-numeric:tabular-nums;white-space:nowrap}
 @media(max-width:820px){.qcard .name .q-badge{font-size:10px;padding:1px 6px;margin-left:4px}}
+/* 【12-12 B机周末版可见排版优化】周末休市提示条 .weekend-notice：紧邻行情带下方，用淡琥珀磨砂胶囊
+   明示「周末休市 / 数据为最近交易日收盘或周末快照」，让口径一眼可辨；纯 CSS、无竖条/无动画/无 WebGL 画布。
+   可写/可改：提示文案在 App.tsx 对应节点按当期时段修改；颜色随主题变量，窄屏自动换行。 */
+.weekend-notice{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:12px 0 4px;padding:9px 14px;
+  border-radius:14px;background:linear-gradient(135deg,rgba(255,251,237,.86),rgba(254,243,214,.72));
+  border:1px solid rgba(217,160,34,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 2px 10px rgba(180,120,20,.06)}
+.weekend-notice .wn-label{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;
+  letter-spacing:.03em;color:#92400e;white-space:nowrap}
+.weekend-notice .wn-label::before{content:"";width:8px;height:8px;border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,#fbbf24,#d97706);box-shadow:0 0 0 3px rgba(245,158,11,.16)}
+.weekend-notice .wn-txt{font-size:11.5px;line-height:1.6;color:#7c5a12;font-weight:600}
+.weekend-notice .wn-chip{display:inline-block;padding:1px 8px;border-radius:999px;font-size:10.5px;font-weight:700;
+  color:#92400e;background:rgba(255,255,255,.7);border:1px solid rgba(217,160,34,.3);font-variant-numeric:tabular-nums}
+@media(max-width:820px){.weekend-notice{padding:8px 11px;gap:6px 10px}.weekend-notice .wn-txt{font-size:11px}}
 .qcard .price{font-size:29px;font-weight:850;letter-spacing:-.015em;margin:8px 0 2px;font-variant-numeric:tabular-nums}
 /* 【黄金价格·品牌金色】只把价格数字染成黄金色；下方涨跌幅仍由 q.dir 决定涨绿跌红，口径不变 */
 .qcard .price.price-gold{color:#b45309!important;
