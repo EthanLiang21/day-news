@@ -294,8 +294,8 @@ function MarketPanel({ tier }: { tier: Tier }) {
         <div className="tape-viewport"><div className="tape-track">
           {/* 【周末行情带·8 项】按 B 机同步契约保留 8 项布局与无缝循环，只替换数值与时点；涨绿跌红按方向标注。
               两组等宽且各带末尾补白，配合 CSS -50% 位移实现无缝循环，消除接缝跳动。
-              【12-12 周末可改区】周末休市：中间价沿用最近交易日 12-11 官方 6.7088，A/H/美股为周五收盘，
-              黄金为 12-12 22:28 带秒快照，BTC 为场外连续交易品种给 12-12 快照；数值可改、8 项结构与循环不动。 */}
+              【12-13 周日可改区】周末休市：中间价沿用最近交易日 12-11 官方 6.7088，A/H/美股为周五收盘，
+              黄金为 12-12 22:28 带秒快照，BTC 为场外连续交易品种给 12-13 07:41 快照；数值可改、8 项结构与循环不动。 */}
           {[0, 1].map(k => (
             <span key={k} className="tape-group">
               <span className="tape-item"><span>USD/CNY 中间价</span><b>6.7088</b><em>12-11 官方 · 周末沿用</em></span>
@@ -304,28 +304,30 @@ function MarketPanel({ tier }: { tier: Tier }) {
               <span className="tape-item"><span>现货黄金 XAU（快照）</span><b>3,730.44</b><em className="up">12-12 22:28 · +1.28%</em></span>
               <span className="tape-item"><span>纳斯达克 IXIC</span><b>23,587.96</b><em className="up">12-11 周五收 · +1.09%</em></span>
               <span className="tape-item"><span>美元指数 DXY</span><b>105.50</b><em className="down">12-12 22:46 · −0.17%</em></span>
-              <span className="tape-item"><span>比特币 BTC</span><b>46,769</b><em>12-12 07:03 · 场外</em></span>
+              <span className="tape-item"><span>比特币 BTC</span><b>47,568</b><em>12-13 07:41 · 场外</em></span>
               <span className="tape-item"><span>标普500 SPX</span><b>7,066.17</b><em className="up">12-11 周五收 · +0.28%</em></span>
             </span>
           ))}
         </div></div>
       </div>
 
-      {/* 【周末休市提示条·12-12 周末版新增可见优化】明示周末休市口径，数据为最近交易日收盘或周末快照。
+      {/* 【周末休市提示条·12-13 周日版】明示周末休市口径，数据为最近交易日收盘或周末快照。
+          本期可见优化：新增 wn-day chip「周日续更 · DAY 2」淡琥珀磨砂胶囊，与周六版一眼区分；纯 CSS、无竖条/无 WebGL。
           可写/可改：wn-txt 文案按当期时段改，wn-chip 为关键时点胶囊；三卡强调色由 CSS 自动处理勿手改。 */}
       <div className="weekend-notice" role="note">
         <span className="wn-label">周末休市 · WEEKEND</span>
-        <span className="wn-txt">周六日全球主要市场休市，无新中间价与美股收盘：人民币沿用最近交易日官方中间价 <span className="wn-chip">6.7088</span>，A 股/港股/美股为周五（12-11）收盘，黄金为带秒快照 <span className="wn-chip">12-12 22:28</span>，BTC 属场外连续交易品种照常波动。周末消息面与下周展望见下方四板块。</span>
+        <span className="wn-day">周日续更 · DAY 2</span>
+        <span className="wn-txt">周日全球主要市场继续休市，无新中间价与美股收盘：人民币沿用最近交易日官方中间价 <span className="wn-chip">6.7088</span>，A 股/港股/美股为周五（12-11）收盘，黄金为带秒快照 <span className="wn-chip">12-12 22:28</span>，BTC 为场外连续交易品种给 12-13 07:41 快照。周日消息面与下周超级央行周展望见下方四板块。</span>
       </div>
-      {/* 【今日焦点·12-12 周末可改区】保留三卡结构，只替换文案；本期聚焦周五科技反弹、油价暴跌与黄金反弹、俄乌停火与中东协议。
+      {/* 【今日焦点·12-13 周日可改区】保留三卡结构，只替换文案；本期聚焦下周超级央行周、AI 代码即动作与英伟达租而不卖、俄乌施压谈判与中东多线升温。
           三卡强调色与数字 chip 由 CSS 按 theme-night / nth-child 自动处理，勿手改颜色；不对称栅格 1.22fr 1fr 1fr 保持。 */}
       <div className="focus-strip">
-        <div className="focus-chip"><span className="focus-tag hot">周五反弹</span><span className="focus-txt">纳指收 <b className="up">23,587.96（+1.09%）</b>、标普 <b className="up">7,066.17（+0.28%）</b>，费半 <b className="up">+4.24%</b>；但本周纳指仍累跌 <b>2.48%</b>，周五反弹仅收复部分失地</span></div>
-        <div className="focus-chip"><span className="focus-tag">油价/黄金</span><span className="focus-txt">WTI 原油 <b className="down">76.95（−6.06%）</b> 本周累跌逾 7%；现货金周末快照 <b className="up">3,730.44（+1.28%）</b>，美元 <b className="down">105.50（−0.17%）</b>，BTC <b>46,769</b></span></div>
-        <div className="focus-chip"><span className="focus-tag">地缘/利率</span><span className="focus-txt">俄乌定局两段节日停火 + <b>3,404</b> 人换俘；美联储四官员放鹰，1 月加息概率 <b>82.7%</b>；沪指周五收 <b className="down">3,629.10（−0.65%）</b></span></div>
+        <div className="focus-chip"><span className="focus-tag hot">下周展望</span><span className="focus-txt">英/欧/日央行下周料集体加息，<b>PPI（12-15）</b>与<b>零售（12-16）</b>定调 1 月加息（约 <b>76.9%–82.7%</b>）；标普跌回 <b>7,066</b>，周线仍全跌</span></div>
+        <div className="focus-chip"><span className="focus-tag">AI/科技</span><span className="focus-txt">英伟达对海外云商 <b>租而不卖</b>（Vera Rubin 起）；北大 PyRUA 以代码控机械臂 <b className="up">LIBERO 88.5%</b>；鸿蒙电脑侧载开放，华为营收有望破 <b>万亿</b></span></div>
+        <div className="focus-chip"><span className="focus-tag">地缘/商品</span><span className="focus-txt">特朗普促泽连斯基赴莫斯科谈判；胡塞五袭沙特、伊朗称油轮霍尔木兹触雷；WTI <b className="down">76.95（−6.06%）</b>、BTC <b>47,568</b>（12-13 快照）</span></div>
       </div>
       <h3 className="sub" id="fx-matrix">1.1 八种货币常用主要汇率交叉矩阵</h3>
-      {/* 【矩阵口径·12-12 周末】周末无新中间价，沿用最近交易日 12-11 官方值；套算非成交价规则不可删。可改：当期官方中间价与披露来源。 */}
+      {/* 【矩阵口径·12-13 周日】周末无新中间价，沿用最近交易日 12-11 官方值；套算非成交价规则不可删。可改：当期官方中间价与披露来源。 */}
       <div className="legend">报价口径：中国人民银行授权中国外汇交易中心公布的<strong>人民币汇率中间价</strong>，例行 09:15 发布；<strong>周末休市、无新中间价</strong>，沿用最近交易日 12-11 官方值（1 美元对 6.7088 元，调贬 35 基点；当日由新华社、中国经济网、中新网、中宏网、新浪、腾讯六源同批披露、口径一致，央行专页定稿时未直接核验，已标注）。矩阵按同日中间价数学套算、非成交价；MOP 采用官方「人民币 1 元对 1.2025 澳门元」原始口径，未推算冒用。</div>
       <div className="glass-card css-panel matrix-card">
         {/* 【汇率矩阵·圆角玻璃数据面板】表头磨砂圆角、单元格圆角、行列悬停高亮；数字口径不变，仅改外观 */}
@@ -344,7 +346,7 @@ function MarketPanel({ tier }: { tier: Tier }) {
       </div>
 
       <h3 className="sub" id="q-gold">1.2 黄金 / 纳指 / 标普 现价与变化</h3>
-      {/* 【报价口径·12-12 周末】黄金 12-12 22:28 带刷新时间戳快照，美股为最近交易日 12-11 周五收盘；价格金色、涨跌按 q.dir 方向。可改：快照时点、收盘日与口径说明。 */}
+      {/* 【报价口径·12-13 周日】黄金 12-12 22:28 带刷新时间戳快照，美股为最近交易日 12-11 周五收盘；价格金色、涨跌按 q.dir 方向。可改：快照时点、收盘日与口径说明。 */}
       <div className="legend">颜色约定：<span className="up">■ 绿色＝上涨</span>　<span className="down">■ 红色＝下跌</span>（黄金现价为标的品牌金色，涨跌仍按方向）。<strong>周末休市</strong>：美股沿用最近交易日 <strong>12-11 周五收盘</strong>（美东 16:00＝北京 12-12 04:00），不虚构周末收盘；黄金为 12-12 <strong>22:28:27 快照 3,730.44</strong>（+47.06/+1.28%，前收 3,683.38；页面时间戳精确到秒、公开源刷新粒度约 1–3 分钟、非逐笔秒级，与下方 RSI Monitor UTC 日收盘序列口径不同，不混用）。</div>
       <div className="quotes">
         {D.quotes.map((q: any, i: number) => {
@@ -367,7 +369,7 @@ function MarketPanel({ tier }: { tier: Tier }) {
 
       <h3 className="sub" id="chart-au">1.3 近期走势（真实逐日收盘序列）</h3>
       <div className="charts">
-        {/* 【折线说明·12-12 周末】日收盘序列沿用最近交易日（美股 12-11、黄金按 RSI Monitor 切日末值），周末休市不写入快照；与上方现价分列不混用。可改：序列末日与快照时点说明。 */}
+        {/* 【折线说明·12-13 周日】日收盘序列沿用最近交易日（美股 12-11、黄金按 RSI Monitor 切日末值），周末休市不写入快照；与上方现价分列不混用。可改：序列末日与快照时点说明。 */}
         <Sparkline code="au" title="现货黄金 XAU/USD · 日收盘" desc="单一来源逐日收盘序列（RSI Monitor UTC 切日）；与上方 12-12 22:28 周末快照口径不同，不混用；周末休市、无新收盘值写入序列。" />
         <Sparkline code="ix" title="纳斯达克综合 IXIC · 日收盘" desc="截至最近交易日 12-11 周五收盘（23,587.96 +1.09%）；周末休市不虚构收盘；折线颜色按区间首末涨跌自动计算。" />
         <Sparkline code="sp" title="标普500 SPX · 日收盘" desc="截至最近交易日 12-11 周五收盘（7,066.17 +0.28%）；周末休市不虚构收盘；折线颜色按区间首末涨跌自动计算：涨绿跌红。" />
@@ -517,8 +519,8 @@ export default function App() {
 
   /* 复制要点：真实 promise 写入剪贴板，成功后自管理「已复制」态，1.8 秒复位；反馈干净不裁字 */
   const copyBrief = async () => {
-    /* 【复制要点·12-12 周末可改区】可改为本期想让读者一键带走的数值与焦点，保持单行短句。数值与行情带/报价卡保持一致。 */
-    const text = `每日重点资讯与行情日报（周末版）2026-12-12｜周末休市：USD/CNY 沿用 12-11 官方中间价 6.7088；沪指 3,629.10、恒指 22,227.41（周五收盘 −0.65%/−0.88%）；现货黄金 3,730.44（12-12 22:28 快照 +1.28%）、美元指数 105.50（−0.17%）；纳指 23,587.96、标普 7,066.17（12-11 周五收盘 +1.09%/+0.28%）；BTC 46,769（场外连续）、WTI 原油 76.95（−6.06%）。焦点：周五科技反弹、油价暴跌、俄乌节日停火、1 月加息概率 82.7%。`
+    /* 【复制要点·12-13 周日可改区】可改为本期想让读者一键带走的数值与焦点，保持单行短句。数值与行情带/报价卡保持一致。 */
+    const text = `每日重点资讯与行情日报（周末版）2026-12-13｜周末休市：USD/CNY 沿用 12-11 官方中间价 6.7088；沪指 3,629.10、恒指 22,227.41（周五收盘 −0.65%/−0.88%）；现货黄金 3,730.44（12-12 22:28 快照 +1.28%）、美元指数 105.50（−0.17%）；纳指 23,587.96、标普 7,066.17（12-11 周五收盘 +1.09%/+0.28%）；BTC 47,568（12-13 07:41 场外快照）、WTI 原油 76.95（−6.06%）。焦点：下周英欧日超级央行周、PPI 定调 1 月加息、英伟达租而不卖、鸿蒙电脑侧载、俄乌施压谈判与中东多线升温。`
     try {
       if (navigator.clipboard?.writeText) await navigator.clipboard.writeText(text)
       else await new Promise<void>((resolve, reject) => {
@@ -613,7 +615,7 @@ export default function App() {
               <span className="edition-time">{D.edition?.time || '行情更新 10:39 · 北京时间'}</span>
             </div>
             {/* 【首屏版本说明·周末版】可改版本性质与行情截止时点；此处是「周末版」的硬标识，QA 会检测周末字样 */}
-            <div className="meta">版本：<strong>周末版（周末休市）</strong> · 生成日期 2026-12-12（北京时间）｜行情截止：周末休市，人民币沿用最近交易日 12-11 官方中间价 6.7088；A/H/美股为周五 12-11 收盘（美股北京 12-12 04:00）；黄金 12-12 22:28 带秒快照、美元 22:46 与 BTC 07:03 带时点，均非周末成交价</div>
+            <div className="meta">版本：<strong>周末版（周末休市）</strong> · 生成日期 2026-12-13（北京时间）｜行情截止：周末休市，人民币沿用最近交易日 12-11 官方中间价 6.7088；A/H/美股为周五 12-11 收盘（美股北京 12-12 04:00）；黄金 12-12 22:28 带秒快照、美元 22:46 与 BTC 12-13 07:41 带时点，均非周末成交价</div>
             <div className="meta">覆盖：汇率矩阵 · 黄金/纳指/标普 · AI · 科技 · 金融市场 · 地缘政治 · 美股七姐妹 · 美国经济数据日历</div>
             <div className="hero-actions">
               <GlassButtonGroup aria-label="首屏快捷导航">
@@ -681,7 +683,7 @@ export default function App() {
             <GlassDialogTitle>本期口径与去重说明</GlassDialogTitle>
             {/* 【口径弹窗·周末版】可改当期中间价/快照时点/收盘日说明；口径红线不可删 */}
             <GlassDialogDescription>
-              周末版口径：<strong>周六日全球主要市场休市，无新中间价与美股收盘</strong>。人民币沿用最近交易日 12-11 09:15 官方中间价 6.7088（新华社/中国经济网/中新网/中宏网/新浪/腾讯六源一致；央行专页定稿时未直接核验，已标注；MOP 官方 1.2025 原始口径，未推算）；黄金「周末快照（12-12 22:28:27，3,730.44，+47.06/+1.28%，前收 3,683.38；页面时间戳精确到秒、公开源刷新粒度约 1–3 分钟、非逐笔秒级）」与 RSI Monitor UTC 日收盘序列分开，不混用；美元指数 12-12 22:46 报 105.50、BTC 12-12 07:03 报 46,768.8（场外连续交易品种）均带时点、非周末成交价；A/H 为周五 12-11 收盘（沪指 3,629.10 −0.65%、恒指 22,227.41 −0.88%）；美股沿用最近交易日 12-11 周五收盘（纳指 23,587.96 +1.09%、标普 7,066.17 +0.28%、道指 48,993.88 −0.31%，北京 12-12 04:00），<strong>周末休市不虚构收盘</strong>。四板块以 B 机 12-11 晚间版（21:15）为锚点去重，只写周末消息面与下周展望的新增，延续事件仅写新进展，同源数据在面板内只出现一次。
+              周末版口径：<strong>周六日全球主要市场休市，无新中间价与美股收盘</strong>。人民币沿用最近交易日 12-11 09:15 官方中间价 6.7088（新华社/中国经济网/中新网/中宏网/新浪/腾讯六源一致；央行专页定稿时未直接核验，已标注；MOP 官方 1.2025 原始口径，未推算）；黄金「周末快照（12-12 22:28:27，3,730.44，+47.06/+1.28%，前收 3,683.38；页面时间戳精确到秒、公开源刷新粒度约 1–3 分钟、非逐笔秒级）」与 RSI Monitor UTC 日收盘序列分开，不混用；美元指数 12-12 22:46 报 105.50、BTC 12-13 07:41 报 47,567.7（场外连续交易品种）均带时点、非周末成交价；A/H 为周五 12-11 收盘（沪指 3,629.10 −0.65%、恒指 22,227.41 −0.88%）；美股沿用最近交易日 12-11 周五收盘（纳指 23,587.96 +1.09%、标普 7,066.17 +0.28%、道指 48,993.88 −0.31%，北京 12-12 04:00），<strong>周末休市不虚构收盘</strong>。四板块以 B 机 12-12 周末版（22:46）为锚点去重，只写周日窗口新增消息面与下周展望，延续事件仅写新进展，同源数据在面板内只出现一次。
             </GlassDialogDescription>
             <GlassDialogFooter>
               <GlassDialogClose variant="solid" value="done">知道了</GlassDialogClose>
@@ -719,8 +721,8 @@ export default function App() {
                   <h2>{s.name}{s.sub ? <small> · {s.sub}</small> : null}</h2>
                   <span className="badge-cn">15 条</span>
                 </div>
-                {/* 【板块去重说明·12-12 周末】锚点为 B 机 12-11 晚间版（21:15），可随期更新 */}
-                <div className="legend">按 B 机 12-11 晚间版（21:15）已推送锚点去重，四板块只写周末窗口的新增消息面、周五收盘定稿与下周展望；延续事件仅写新进展，未官宣消息（如美伊 14 点备忘录、iPhone Duo 2 爆料）与单方口径（如交战方战报、伊朗油轮战果）均已在正文标注。</div>
+                {/* 【板块去重说明·12-13 周日】锚点为 B 机 12-12 周末版（22:46），可随期更新 */}
+                <div className="legend">按 B 机 12-12 周末版（22:46）已推送锚点去重，四板块只写周日窗口的新增消息面与下周展望；延续事件仅写新进展，未官宣消息（如美伊 14 点备忘录草案）与单方口径（如交战方战报、伊朗油轮战果）均已在正文标注。</div>
                 <div className="item-grid">{D.sections[s.key].map((it: any) =>
                   <NewsItem key={it.idx} it={it} id={`it-${s.key}-${it.idx}`} />)}</div>
               </div>
@@ -733,8 +735,8 @@ export default function App() {
               <div className="block-hd">
                 <span className="block-num">⑥</span><h2>美股七姐妹</h2><span className="badge-cn">7 家</span>
               </div>
-              {/* 【七姐妹口径·12-12 周末】股价为 12-11 周五收盘；周末休市不虚构收盘，可改周末消息面概述 */}
-              <div className="legend">股价为 <strong>12-11 周五最近交易日收盘</strong>（美东 16:00＝北京 12-12 04:00），周末休市沿用：四涨三跌，Meta <strong>+5.85%</strong> 领涨，英伟达 +1.56%、亚马逊 +1.00%、特斯拉 +0.37% 上涨；谷歌 −1.15%、苹果 −0.81%、微软 −0.38% 回调。各卡「新增」更新至周末消息面（Claude Code 2.1.346、Gemini 3.8 Flash、iPhone Duo 供货缓解、黄仁勋薪酬调整等）；周末休市不列新收盘价。</div>
+              {/* 【七姐妹口径·12-13 周日】股价为 12-11 周五收盘；周末休市不虚构收盘，可改周末消息面概述 */}
+              <div className="legend">股价为 <strong>12-11 周五最近交易日收盘</strong>（美东 16:00＝北京 12-12 04:00），周末休市沿用：四涨三跌，Meta <strong>+5.85%</strong> 领涨，英伟达 +1.56%、亚马逊 +1.00%、特斯拉 +0.37% 上涨；谷歌 −1.15%、苹果 −0.81%、微软 −0.38% 回调。各卡「新增」更新至周日消息面（英伟达租而不卖、特斯拉/SpaceX 合并告吹、iPhone 20 Pro 渲染图、鸿蒙电脑侧载、Muse 账号劫持等）；周末休市不列新收盘价。</div>
               <div className="item-grid m7-grid">{D.mag7.map((it: any) =>
                 <NewsItem key={it.idx} it={it} m7 id={`it-m7-${it.idx}`} />)}</div>
             </div>
@@ -777,8 +779,8 @@ export default function App() {
 
         <footer>
           <div className="glass-card css-panel foot-card">
-            {/* 【页脚·12-12 周末】可改当期口径文字；涨绿跌红与不虚构收盘的规则不可删 */}
-            <strong>口径与去重说明</strong>｜周末休市：人民币中间价沿用最近交易日 12-11 09:15 官方 6.7088（六源一致，央行专页待更新已标注；周末不重算），MOP 采用官方 1.2025 原始口径；黄金「12-12 22:28 快照 3,730.44」与 RSI Monitor UTC 日收盘序列分开不混用；美元 12-12 22:46、BTC 12-12 07:03 为带时点快照（BTC 场外连续交易）；折线颜色按区间首末涨跌自动计算（涨绿跌红）。美股为 12-11 周五收盘、A/H 为 12-11 收盘，周末均不虚构新收盘。所有数值源自 12-12 周末核验稿，以 B 机 12-11 晚间版（21:15）为锚点只写周末新增，同源数据在面板内只出现一次。<br />
+            {/* 【页脚·12-13 周日】可改当期口径文字；涨绿跌红与不虚构收盘的规则不可删 */}
+            <strong>口径与去重说明</strong>｜周末休市：人民币中间价沿用最近交易日 12-11 09:15 官方 6.7088（六源一致，央行专页待更新已标注；周末不重算），MOP 采用官方 1.2025 原始口径；黄金「12-12 22:28 快照 3,730.44」与 RSI Monitor UTC 日收盘序列分开不混用；美元 12-12 22:46、BTC 12-13 07:41 为带时点快照（BTC 场外连续交易）；折线颜色按区间首末涨跌自动计算（涨绿跌红）。美股为 12-11 周五收盘、A/H 为 12-11 收盘，周末均不虚构新收盘。所有数值源自 12-13 周日核验稿，以 B 机 12-12 周末版（22:46）为锚点只写周日新增，同源数据在面板内只出现一次。<br />
             <strong>技术说明</strong>｜本版为 React 19 + Vite 8 + Tailwind v4 工程，玻璃控件与卡片使用 bilalgursen/liquid-glass 官方组件（逐字复制，WebGL2 真实折射引擎）；浅色光斑背景让玻璃透色，无 WebGL2 时自动降级为 CSS 外观。
           </div>
         </footer>
