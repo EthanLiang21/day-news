@@ -565,7 +565,16 @@ table.fxmatrix td:hover{background:rgba(199,210,254,.85)!important;border-radius
 .session-strip .ss-dot.live{background:#d97706}
 .session-strip .ss-dot.close{background:#64748b}
 .session-strip .ss-dot.open{background:#0f766e}
-@media(max-width:820px){.session-strip{padding:8px 10px;gap:6px 8px}.session-strip .ss-pill{font-size:10px;padding:3px 8px}.session-strip .ss-label{font-size:10px}}
+/* 【12-14 B机本期可见优化】收盘定稿胶囊 .settled：淡靛磨砂底 + 静态对勾徽记（::after），
+   与「盘中/快照」口径一眼区分；纯 CSS、999px 圆角、四周细描边（非左侧竖条）、无动画、无 WebGL。
+   可写/可改：对勾内容在 content 改、底色在 background 改；勿加左侧竖条。 */
+.session-strip .ss-pill.settled{background:rgba(91,110,225,.09);border-color:rgba(91,110,225,.32)}
+.session-strip .ss-pill.settled::after{content:"✓";display:inline-flex;align-items:center;justify-content:center;
+  width:14px;height:14px;border-radius:50%;font-size:9px;font-weight:800;color:#fff;background:var(--ui-bar);
+  margin-left:2px;flex:none}
+@media(max-width:820px){.session-strip{padding:8px 10px;gap:6px 8px}.session-strip .ss-pill{font-size:10px;padding:3px 8px}.session-strip .ss-label{font-size:10px}.session-strip .ss-pill.settled::after{width:12px;height:12px;font-size:8px}
+  /* 【12-14 B机·窄屏防溢出】收盘胶囊数值较长，允许胶囊内换行避免撑破 ss-track */
+  .session-strip .ss-pill{white-space:normal;min-width:0;flex-shrink:1}}
 .qcard .price{font-size:29px;font-weight:850;letter-spacing:-.015em;margin:8px 0 2px;font-variant-numeric:tabular-nums}
 /* 【黄金价格·品牌金色】只把价格数字染成黄金色；下方涨跌幅仍由 q.dir 决定涨绿跌红，口径不变 */
 .qcard .price.price-gold{color:#b45309!important;
@@ -895,4 +904,12 @@ footer{margin-top:34px}
   .oracle-grid2{grid-template-columns:1fr}
   .oracle-toggle-txt strong{font-size:14px}
   .oracle-body{padding:13px 12px}
+}
+/* 【12-14 B机可见优化·窄屏先知卡防溢出】.oracle-box 是 grid 子项，默认 min-width:auto 会被内部
+   .oracle-mini 的 nowrap 概率说明 + 概率胶囊撑破；给 min-width:0 + 允许 oconf 换行 + 胶囊缩窄，
+   消除 390 宽 65px 横向溢出。纯 CSS、无竖条、无 WebGL；宽屏布局不变。 */
+.oracle-box{min-width:0;overflow-wrap:anywhere}
+@media(max-width:820px){
+  .oracle-mini td.oconf{white-space:normal;overflow-wrap:anywhere}
+  .oracle-prob td.oprob>span{min-width:44px;padding:3px 6px;font-size:12px}
 }
