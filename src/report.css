@@ -578,7 +578,17 @@ table.fxmatrix td:hover{background:rgba(199,210,254,.85)!important;border-radius
 .session-strip .ss-pill.settled::after{content:"✓";display:inline-flex;align-items:center;justify-content:center;
   width:14px;height:14px;border-radius:50%;font-size:9px;font-weight:800;color:#fff;background:var(--ui-bar);
   margin-left:2px;flex:none}
+/* 【12-15 B机本期可见优化】A/H 收盘定稿胶囊 .closed：淡青磨砂底 + 静态对勾徽记，
+   与美股 .settled 并列形成「双收盘定稿」层级，一眼区分收盘值与快照值；
+   纯 CSS、999px 圆角、四周细描边（非左侧竖条）、无动画、无 WebGL、无涨跌语义。
+   可写/可改：底色在 background 改、对勾在 content 改；勿加左侧竖条，勿覆盖 .ss-focus。 */
+.session-strip .ss-pill.closed{background:rgba(15,118,110,.085);border-color:rgba(15,118,110,.3)}
+.session-strip .ss-pill.closed::after{content:"✓";display:inline-flex;align-items:center;justify-content:center;
+  width:14px;height:14px;border-radius:50%;font-size:9px;font-weight:800;color:#fff;background:#0f766e;
+  margin-left:2px;flex:none}
 @media(max-width:820px){.session-strip{padding:8px 10px;gap:6px 8px}.session-strip .ss-pill{font-size:10px;padding:3px 8px}.session-strip .ss-label{font-size:10px}.session-strip .ss-pill.settled::after{width:12px;height:12px;font-size:8px}
+  /* 【12-15 B机·窄屏同步】A/H 收盘徽记随 settled 一起缩小，避免长文案撑破胶囊 */
+  .session-strip .ss-pill.closed::after{width:12px;height:12px;font-size:8px}
   /* 【12-14 B机·窄屏防溢出】收盘胶囊数值较长，允许胶囊内换行避免撑破 ss-track */
   .session-strip .ss-pill{white-space:normal;min-width:0;flex-shrink:1}}
 .qcard .price{font-size:29px;font-weight:850;letter-spacing:-.015em;margin:8px 0 2px;font-variant-numeric:tabular-nums}
