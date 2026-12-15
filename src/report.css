@@ -565,6 +565,12 @@ table.fxmatrix td:hover{background:rgba(199,210,254,.85)!important;border-radius
 .session-strip .ss-dot.live{background:#d97706}
 .session-strip .ss-dot.close{background:#64748b}
 .session-strip .ss-dot.open{background:#0f766e}
+/* 【12-15 A机本期可见优化】时点条新增「本周焦点」胶囊 .ss-focus：把当日必看的数据时点（PPI/零售/PCE）
+   与行情口径胶囊并排前置，读者无需翻到日历即可看到本周方向决定项。纯 CSS、999px 圆角、无左侧竖条、无 WebGL；
+   与 .settled 对勾徽记共存互不覆盖；窄屏随时点条自动换行。可写/可改：文案在 App.tsx 的 ss-focus 节点改。 */
+.session-strip .ss-pill.ss-focus{background:var(--ui-bar-soft);border-color:rgba(91,110,225,.32)}
+.session-strip .ss-pill.ss-focus em{color:var(--ui-num)}
+.session-strip .ss-dot.focus{background:var(--ui-bar)}
 /* 【12-14 B机本期可见优化】收盘定稿胶囊 .settled：淡靛磨砂底 + 静态对勾徽记（::after），
    与「盘中/快照」口径一眼区分；纯 CSS、999px 圆角、四周细描边（非左侧竖条）、无动画、无 WebGL。
    可写/可改：对勾内容在 content 改、底色在 background 改；勿加左侧竖条。 */
