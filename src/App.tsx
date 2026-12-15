@@ -715,7 +715,7 @@ export default function App() {
           {/* 【四大资讯板块】每板块一张玻璃大卡 + 条目玻璃卡片网格（2–3 列） */}
           {[
             { id: 'ai', num: '②', name: 'AI 板块', sub: '重点：AI coding 与具身智能', key: 'ai' },
-            { id: 'tech', num: '③', name: '科技板块', sub: '苹果 / 国产安卓 / 华为鸿蒙', key: 'tech' },
+            { id: 'tech', num: '③', name: '科技板块', sub: 'GPU/显卡 · CPU · 操作系统 · 半导体 · 旗舰终端', key: 'tech' },
             { id: 'fin', num: '④', name: '金融与市场', sub: '', key: 'fin' },
             { id: 'geo', num: '⑤', name: '国际地缘政治', sub: '', key: 'geo' },
           ].map(s => (
@@ -727,7 +727,7 @@ export default function App() {
                   <span className="badge-cn">15 条</span>
                 </div>
                 {/* 【板块去重说明·12-15 早间】锚点为 B 机 12-14 晚间版（20:30），可随期更新 */}
-                <div className="legend">按 B 机 12-14 晚间版（20:30）已推送锚点去重，四板块只写其后新增进展与方向变化；延续事件仅补新进展，未官宣消息与单方口径（如霍尔木兹触雷船数、iPhone 路线图爆料）均已在正文标注。</div>
+                <div className="legend">按 B 机 12-14 晚间版（20:30）已推送锚点去重，四板块只写其后新增进展与方向变化；延续事件仅补新进展，未官宣消息与单方口径（如霍尔木兹触雷船数、RTX 60 时间表、Zen 6 规格）均已在正文标注；科技板块按 GPU/CPU/系统/半导体/旗舰终端分品类，新机只保留旗舰。</div>
                 <div className="item-grid">{D.sections[s.key].map((it: any) =>
                   <NewsItem key={it.idx} it={it} id={`it-${s.key}-${it.idx}`} />)}</div>
               </div>
