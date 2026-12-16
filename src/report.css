@@ -132,10 +132,13 @@ body{
 /* ---------- 玻璃卡片：官方 GlassCard 宿主需 relative，画布 z-index:-1 ---------- */
 .glass-card{position:relative;isolation:isolate}
 .glass-card>*{position:relative;z-index:1}
-/* 明显反馈：hover 微抬升 + 轻缩放 + 弹簧；按下与 hover 同向但更克制，不用强光晕 */
+/* 明显反馈：hover 微抬升 + 弹簧；按下与 hover 同向但更克制，不用强光晕。
+   【12-16 修复·hover 文字发糊】移除 scale()：条目卡带 backdrop-filter:blur(18px)，
+   Chromium/Edge 对这类元素做缩放变换会把整层（含文字）栅格化后重采样，聚焦/离开过渡期文字发虚。
+   只保留纯位移 translateY（整数像素抬升不触发文字重采样），反馈仍在、文字始终清晰。勿再回退 scale。 */
 .hoverable{transition:transform .42s var(--spring),filter .42s var(--spring)}
-.hoverable:hover{transform:translateY(calc(var(--lift) * -1)) scale(1.006)}
-.hoverable:active,.hoverable.is-tapped{transform:translateY(-1px) scale(.997);transition-duration:.18s}
+.hoverable:hover{transform:translateY(calc(var(--lift) * -1))}
+.hoverable:active,.hoverable.is-tapped{transform:translateY(-1px);transition-duration:.18s}
 
 /* 【CSS 玻璃面板 · 性能重做主力】长内容区（板块/条目/图表/矩阵/页脚）用纯 CSS 玻璃：
    半透明白 + backdrop-filter 模糊底下真实光斑（透色质感与真实玻璃几乎一致）+ 细描边 + 柔和阴影，
