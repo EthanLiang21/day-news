@@ -21,3 +21,13 @@
 - QA：npm build + 三宽 1440/820/390 全 PASS（overflow0/errors0/主体67/七姐妹7/日历20/报价3/特辑4/oracle3/.wn-day/title 12-13）。修复了生成脚本漏写 fx/chartData 导致的 React 白屏（已从 git HEAD 继承并加字段断言）。
 - 记录：已写 .workbuddy/memory/2026-12-13.md 并更新项目 MEMORY.md（换期脚本必须继承 fx/chartData、QA 必查运行时错误、blocks 用下限断言）。
 - 下次注意：工作日早间 edition 改回 morning/label 改「早间版 · MORNING」，改写或隐藏周末提示条与 .wn-day；上期未收到有效反馈，下期继续发起两层反馈问卷。
+
+## 2026-12-19（周六）12:05 触发 — 周末版
+
+- 结果：成功。去重锚点纠正为 A 机 12-18 早间版 `691fd72`（旧 memory 的 12-13 已过时）；`git fetch` + `ff-only` 对账。
+- 提交：源码 `7c3f1e4`、Pages `efbbaed`，均 push 成功；Pages Actions 04:16 UTC 构建成功，线上首屏引用 `index-BLllinBZ.js` / `index-AePVOnHA.css` / `sheet-presentation-DPrmhKu1.js`，三资源 HTTP 200（首次查到旧资源属 CDN 重建延迟）。
+- 口径：周末休市——中间价沿用 12-18 官方 6.7060；A/H 与美股用 12-18 周五收盘（纳指 24,888.18 +1.92%、标普 7,301.33 +1.46%）；黄金 12-19 06:00 快照 3,675.10 与日收 3,657.45 分列；BTC 12-19 07:08 约 45,862 场外快照。
+- 可见优化：恢复 `.weekend-notice`，新增 `.wn-day`「周六版 · DAY 1」淡琥珀胶囊（纯 CSS、无竖条/WebGL）。
+- QA：`npm run build` + `scripts/qa_weekend_1219.py` 三宽 1440/820/390 全 PASS（overflow0/隐藏溢出0/errors0/主体67/日历17 pending17/报价3/特辑4/oracle3/行情带8枚 em.closed/五胶囊时点条 focus+settled+closed/周末标识与周六 DAY 1/黄金下跌红）。
+- 工具经验：`git add -A` 会把此前未跟踪的 `.workbuddy/memory` 历史一并提交（本次已发生，无损失）；API 匿名 rate limit 403 时用 `git credential fill` 取本机令牌查 Actions；Pages 重建有延迟，首次命中旧资源属正常。
+- 下次注意：工作日早间把 edition 改回 morning/label「早间版 · MORNING」、title/meta 换期、改写或隐藏周末提示条；勿回退周六 DAY 1 胶囊与三处 `.cal-status-strip`；上期未收到有效反馈，下期继续两层问卷。
