@@ -39,5 +39,6 @@
 - 周末口径：中间价沿用 12-18 官方 6.7060；A/H 与美股 12-18 周五收盘（纳指 24,888.18 +1.92%、标普 7,301.33 +1.46%）；美元 12-18 收 106.292；BTC 12-20 10:38 约 46,693（−0.52%）。
 - 可见优化：周末提示条新增 `.wn-next`「下周一 12-21 恢复交易」淡青绿胶囊（与琥珀周末标识语义对比），`.wn-day` 改「周日续更 · DAY 2」；纯 CSS 无竖条/WebGL。
 - QA：`npm run build` + `scripts/qa_weekend_1220.py` 三宽 1440/820/390 全 PASS（overflow0/隐藏溢出0/errors0/主体67/日历19 pending19/报价3/特辑4/oracle3/行情带8枚 em.closed/五胶囊时点条/周日 DAY 2+wn-next/title 12-20/现货金与 BTC 下跌红）。
-- 资源号：构建 `index-DVCy7GGH.js` / `index-CPD2wNPf.css` / `sheet-presentation-DPMSbfrd.js`（源码提交）；Pages 复核见下方提交记录。
+- 提交：源码 `7fe4520`、Pages `210e2d0`，均 push 成功；Pages Actions run `50579576531` 04:13 UTC 构建 success，线上首屏引用 `index-DVCy7GGH.js` / `index-CPD2wNPf.css`，三资源 HTTP 200（旧资源 `index-BLllinBZ.js` / `index-AePVOnHA.css` 已 404）。
+- 资源号：构建 `index-DVCy7GGH.js` / `index-CPD2wNPf.css` / `sheet-presentation-DPMSbfrd.js`。
 - 下次注意：工作日早间 edition 改回 morning/label「早间版 · MORNING」、title/meta 换期、改写或隐藏 `.weekend-notice`（含 `.wn-day`/`.wn-next`）；勿回退 wn-next、周日 DAY 2、现货金口径修正与三处 `.cal-status-strip`；上期未收到有效反馈，下期继续两层问卷。
