@@ -31,3 +31,13 @@
 - QA：`npm run build` + `scripts/qa_weekend_1219.py` 三宽 1440/820/390 全 PASS（overflow0/隐藏溢出0/errors0/主体67/日历17 pending17/报价3/特辑4/oracle3/行情带8枚 em.closed/五胶囊时点条 focus+settled+closed/周末标识与周六 DAY 1/黄金下跌红）。
 - 工具经验：`git add -A` 会把此前未跟踪的 `.workbuddy/memory` 历史一并提交（本次已发生，无损失）；API 匿名 rate limit 403 时用 `git credential fill` 取本机令牌查 Actions；Pages 重建有延迟，首次命中旧资源属正常。
 - 下次注意：工作日早间把 edition 改回 morning/label「早间版 · MORNING」、title/meta 换期、改写或隐藏周末提示条；勿回退周六 DAY 1 胶囊与三处 `.cal-status-strip`；上期未收到有效反馈，下期继续两层问卷。
+
+## 2026-12-20（周日）12:00 触发 — 周末版 DAY 2
+
+- 结果：成功。去重锚点=B 机 12-19 周六版（周末 DAY 2）；`git fetch` 对账本地与远端 `0 0` 无分叉。
+- 口径修正：上期把 COMEX 期货 3,675.10 当现货金现价，本期回改为现货金 XAU/USD（周末快照 3,657.75 / 周五收 3,657.45），全文报价卡/行情带/时点条/弹窗/页脚统一并显式标注修正；COMEX 期货仅在金融板块作期货说明。
+- 周末口径：中间价沿用 12-18 官方 6.7060；A/H 与美股 12-18 周五收盘（纳指 24,888.18 +1.92%、标普 7,301.33 +1.46%）；美元 12-18 收 106.292；BTC 12-20 10:38 约 46,693（−0.52%）。
+- 可见优化：周末提示条新增 `.wn-next`「下周一 12-21 恢复交易」淡青绿胶囊（与琥珀周末标识语义对比），`.wn-day` 改「周日续更 · DAY 2」；纯 CSS 无竖条/WebGL。
+- QA：`npm run build` + `scripts/qa_weekend_1220.py` 三宽 1440/820/390 全 PASS（overflow0/隐藏溢出0/errors0/主体67/日历19 pending19/报价3/特辑4/oracle3/行情带8枚 em.closed/五胶囊时点条/周日 DAY 2+wn-next/title 12-20/现货金与 BTC 下跌红）。
+- 资源号：构建 `index-DVCy7GGH.js` / `index-CPD2wNPf.css` / `sheet-presentation-DPMSbfrd.js`（源码提交）；Pages 复核见下方提交记录。
+- 下次注意：工作日早间 edition 改回 morning/label「早间版 · MORNING」、title/meta 换期、改写或隐藏 `.weekend-notice`（含 `.wn-day`/`.wn-next`）；勿回退 wn-next、周日 DAY 2、现货金口径修正与三处 `.cal-status-strip`；上期未收到有效反馈，下期继续两层问卷。
