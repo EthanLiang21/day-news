@@ -71,6 +71,9 @@ body{
    现在静态时整层降到 .12 透明度，与流动的彩色光斑形成一眼可辨的差异；玻璃引擎随之静止停 RAF。 */
 .aurora.still{opacity:.12}
 .aurora.still .orb{animation-play-state:paused!important}
+/* 【引擎合成层回收】动画停止后继续保留 will-change 会让 5 块大光斑常驻 GPU 合成层白占显存；
+   静态/低档时主动释放。可改：若需要秒级切回动态不产生重排，可去掉本条恢复常驻层。 */
+.aurora.still .orb{will-change:auto}
 /* will-change 让位移走 GPU 合成层，不触发逐帧布局；contain 把光斑重绘限制在自身层 */
 .orb{position:absolute;display:block;border-radius:50%;opacity:.62;filter:none;will-change:transform;contain:layout paint}
 .orb-a{width:640px;height:640px;left:-8%;top:-14%;background:#c7d2fe;animation:drift1 42s ease-in-out infinite alternate}
@@ -264,7 +267,7 @@ body{
   -webkit-backdrop-filter:blur(6px) saturate(1.2);backdrop-filter:blur(6px) saturate(1.2)}
 
 /* 【档位联动】低档光斑静止省合成；中档放慢；提示条常显当前档位 */
-.page.tier-low .orb{animation:none!important}
+.page.tier-low .orb{animation:none!important;will-change:auto}
 .page.tier-mid .orb{animation-duration:78s!important}
 .tier-note{font-size:11px;color:#64748b;text-align:right;margin:-6px 4px 10px;letter-spacing:.01em}
 
@@ -312,6 +315,12 @@ body{
   -webkit-backdrop-filter:blur(12px) saturate(1.15);backdrop-filter:blur(12px) saturate(1.15);
   border-bottom:1px solid rgba(148,163,184,.2);
   box-shadow:0 4px 18px rgba(30,58,138,.06)}
+/* 【阅读进度线】顶部 2px 横向渐变细线，由 --read-progress（0~1）驱动 scaleX；
+   纯 CSS 合成层变换、零重排、无左侧竖条、无 WebGL，窄屏自适应全宽。 */
+.read-progress{position:absolute;left:0;top:0;width:100%;height:2px;pointer-events:none;
+  background:linear-gradient(90deg,var(--ui-bar,#5b6ee1),#8b5cf6 55%,#22d3ee);
+  transform:scaleX(var(--read-progress,0));transform-origin:0 50%;
+  opacity:calc(.25 + var(--read-progress,0) * .75);will-change:transform}
 .topnav-card{background:transparent;border:0;box-shadow:none;padding:6px 10px;border-radius:18px;
   display:flex;align-items:center;gap:12px}
 /* 【精简导航三项】① 当前板块名（可点开切换菜单）② 分隔 ③ 搜索入口。可改配色/字号 */
@@ -825,10 +834,24 @@ footer{margin-top:34px}
 /* ---------- 可访问性：键盘焦点在玻璃上仍可见 ---------- */
 :focus-visible{outline:3px solid #60a5fa;outline-offset:2px;border-radius:8px}
 
+/* 【返回顶部】右下角 44px 圆形 CSS 磨砂玻璃按钮，仅滚动 >700px 渐显；
+   不新增 WebGL 画布、无左侧竖条、四周细描边，窄屏不遮挡正文操作区。 */
+.back-top{position:fixed;right:20px;bottom:20px;z-index:45;width:44px;height:44px;
+  display:grid;place-items:center;border-radius:999px;cursor:pointer;
+  font-size:19px;font-weight:750;color:var(--ui-num,#3730a3);
+  background:rgba(255,255,255,.82);border:1px solid rgba(255,255,255,.95);
+  box-shadow:0 8px 24px rgba(30,58,138,.14),inset 0 1px 0 rgba(255,255,255,.9);
+  -webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);
+  opacity:0;visibility:hidden;pointer-events:none;transform:translateY(10px);
+  transition:opacity .24s ease,transform .24s ease}
+.back-top.visible{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0)}
+.back-top:hover{background:rgba(255,255,255,.95)}
+@media(max-width:700px){.back-top{right:14px;bottom:14px;width:40px;height:40px;font-size:17px}}
+
 /* ---------- 打印 ---------- */
 @media print{
   body{background:#fff}
-  .aurora,.dock,.topnav,.tape-toggle{display:none!important}
+  .aurora,.dock,.topnav,.tape-toggle,.back-top,.read-progress{display:none!important}
   .hoverable{transform:none!important}
   .glass-card,.item,.qcard,.chart-card,.card{box-shadow:none;break-inside:avoid}
 }
@@ -972,4 +995,17 @@ footer{margin-top:34px}
 @media(max-width:820px){
   .oracle-mini td.oconf{white-space:normal;overflow-wrap:anywhere}
   .oracle-prob td.oprob>span{min-width:44px;padding:3px 6px;font-size:12px}
+}
+
+/* 【引擎级无障碍·减少动态效果】系统开启「减少动态效果」时自动进入静态呈现：
+   光斑/天体呼吸/行情带滚动/特辑入场全部停止，玻璃折射与布局结构不变、不新增 WebGL、无竖条；
+   行情带改为可手动横向滚动，保证静止时 8 项仍可全部读到。
+   可改：是否保留极轻的淡入，以及静态光斑亮度（.aurora opacity）。 */
+@media (prefers-reduced-motion: reduce){
+  .aurora{opacity:.12;transition:none}
+  .aurora .orb,.celestial-sun,.celestial-moon,.tape-track,.special-item,.tape-dot{
+    animation:none!important;will-change:auto!important}
+  .tape-track{transform:none}
+  .tape-viewport{overflow-x:auto}
+  .back-top,.read-progress{transition:none;will-change:auto}
 }

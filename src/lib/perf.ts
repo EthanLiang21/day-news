@@ -3,33 +3,58 @@
 
 export type Tier = 'high' | 'mid' | 'low'
 
-/** 采样帧率：50 帧求平均，返回 fps。低配机器首屏会明显掉帧。 */
-export function sampleFps(frames = 50): Promise<number> {
+/** 采样帧率：50 帧求平均，返回 fps。低配机器首屏会明显掉帧。
+ *  【引擎加固·可改阈值】timeoutMs 为超时兜底（默认 1200ms）：后台标签页或 rAF 被节流/暂停时
+ *  旧实现 Promise 永不 settle，自动档会一直卡在最重的 high；现在超时按保守 20fps 触发降档。
+ *  可改：frames 采样帧数、timeoutMs 超时时长；不改动返回类型与 decideTier 的档位语义。 */
+export function sampleFps(frames = 50, timeoutMs = 1200): Promise<number> {
   return new Promise(resolve => {
-    let n = 0, last = performance.now()
+    if (typeof document !== 'undefined' && document.hidden) { resolve(0); return }
+    let n = 0, raf = 0, settled = false
+    const last = performance.now()
+    const finish = (fps: number) => {
+      if (settled) return
+      settled = true
+      cancelAnimationFrame(raf)
+      clearTimeout(timer)
+      resolve(fps)
+    }
     const tick = (now: number) => {
       n += 1
-      if (n >= frames) resolve(Math.round((frames * 1000) / (now - last)))
-      else requestAnimationFrame(tick)
+      if (n >= frames) finish(Math.round((frames * 1000) / Math.max(1, now - last)))
+      else raf = requestAnimationFrame(tick)
     }
-    requestAnimationFrame(tick)
+    // 超时兜底：返回 20fps 让 decideTier 自动降一档，避免卡在 high 拖慢弱机
+    const timer = setTimeout(() => finish(20), timeoutMs)
+    raf = requestAnimationFrame(tick)
   })
 }
 
-/** WebGL2 是否可用：不可用则 official 组件自身降级 CSS，档位可直接判定 low。 */
+/** WebGL2 是否可用：不可用则官方组件自身降级 CSS，档位可直接判定 low。
+ *  【引擎加固】探测用的 context 必须主动释放：浏览器对同时存活的 WebGL context 有上限，
+ *  不释放会白占一个名额，弱机/移动端可能挤掉官方玻璃引擎的真实 context。 */
 export function hasWebGL2(): boolean {
   try {
     const c = document.createElement('canvas')
-    return !!(c.getContext('webgl2'))
+    const gl = c.getContext('webgl2')
+    if (!gl) return false
+    gl.getExtension('WEBGL_lose_context')?.loseContext()
+    c.width = 0
+    c.height = 0
+    return true
   } catch { return false }
 }
 
-/** 硬件粗判：逻辑核心数与内存是低配机最稳定的信号。 */
+/** 硬件粗判：逻辑核心数与内存是低配机最稳定的信号。
+ *  【引擎加固·可改阈值】deviceMemory 在 Safari/Firefox 为 undefined，旧实现默认 4GB
+ *  会把高核心数机器一律误判为 low；现在仅在内存值真实存在时参与判定。 */
 export function hardwareHint(): 'low' | 'mid' | 'high' {
-  const cores = (navigator as any).hardwareConcurrency || 4
-  const mem = (navigator as any).deviceMemory || 4
-  if (cores <= 4 || mem <= 4) return 'low'
-  if (cores <= 8 || mem <= 8) return 'mid'
+  const cores = (navigator as any).hardwareConcurrency
+  const mem = (navigator as any).deviceMemory
+  const c = typeof cores === 'number' && cores > 0 ? cores : 4
+  if (typeof mem === 'number' && mem > 0 && mem <= 4) return 'low'
+  if (c <= 4) return 'low'
+  if (c <= 8 || (typeof mem === 'number' && mem > 0 && mem <= 8)) return 'mid'
   return 'high'
 }
 

@@ -22,9 +22,27 @@ const OPT: GlassOptics = {
 }
 const OPT_STRONG: GlassOptics = { ...OPT, borderAlpha: 0.9, outlineAlpha: 0.22, saturation: 1.5 }
 
-/* 富文本：数据提取保留原文 HTML（含来源链接与粗体），原样渲染，零文字改动 */
+/* 富文本：数据提取保留原文 HTML（含来源链接与粗体），原样渲染，零文字改动。
+   【安全加固】只对 <a> 标签补 rel="noopener noreferrer"、阻断 javascript: 协议，
+   不改写任何可见文字、不调整链接结构、不做 HTML 序列化（保证原文逐字一致）。 */
+const A_TAG_RE = /<a\b([^>]*)>/gi
+function safeRichHtml(html: string): string {
+  if (!html || html.indexOf('<a') < 0) return html
+  return html.replace(A_TAG_RE, (match: string, attrs: string) => {
+    if (/javascript\s*:/i.test(attrs)) {
+      return match.replace(/href\s*=\s*(['"]?)\s*javascript:[^'">]*\1/i, 'href="#"')
+    }
+    const rel = /\brel\s*=\s*(['"])([^'"]*)\1/i.exec(attrs)
+    if (rel) {
+      const v = rel[2]
+      const need = ['noopener', 'noreferrer'].filter(t => !new RegExp('\\b' + t + '\\b', 'i').test(v))
+      return need.length ? match.replace(/\brel\s*=\s*(['"])[^'"]*\1/i, `rel="${[v.trim(), ...need].join(' ')}"`) : match
+    }
+    return `<a${attrs} rel="noopener noreferrer">`
+  })
+}
 function Rich({ html, className }: { html: string; className?: string }) {
-  return <span className={className} dangerouslySetInnerHTML={{ __html: html }} />
+  return <span className={className} dangerouslySetInnerHTML={{ __html: safeRichHtml(html || '') }} />
 }
 
 /* 【品牌 Logo·官方矢量】已从 Wikimedia Commons / simple-icons / thesvg / Material Icons 联网核实，
@@ -473,19 +491,35 @@ export default function App() {
     return v === 'high' || v === 'mid' || v === 'low' ? v : null
   })
   const [tier, setTier] = useState<Tier>('high')
+  /* 【引擎采样加固·可改延时】后台标签页 rAF 会被节流，旧实现在此采样会把自动档永久误判为 low；
+     现在隐藏时等回到前台再采样，组件卸载时取消定时器与回调，避免悬挂 Promise 与卸载后 setState。
+     可改：260ms 首屏稳定延时、45 帧采样长度（后者在 lib/perf.ts 的 sampleFps 调用处）。 */
   useEffect(() => {
     if (quality) { setTier(quality); return }
     const webgl2 = hasWebGL2()
     const hint = hardwareHint()
+    let id = 0, cancelled = false
     const apply = () => {
-      sampleFps(45).then(fps => setTier(decideTier(hint, fps, webgl2)))
+      if (cancelled || document.hidden) return
+      sampleFps(45).then(fps => { if (!cancelled) setTier(decideTier(hint, fps, webgl2)) })
     }
-    const id = window.setTimeout(apply, 260)
-    return () => window.clearTimeout(id)
+    const onVis = () => {
+      if (!document.hidden) {
+        document.removeEventListener('visibilitychange', onVis)
+        id = window.setTimeout(apply, 260)
+      }
+    }
+    if (document.hidden) document.addEventListener('visibilitychange', onVis)
+    else id = window.setTimeout(apply, 260)
+    return () => {
+      cancelled = true
+      window.clearTimeout(id)
+      document.removeEventListener('visibilitychange', onVis)
+    }
   }, [quality])
   const chooseQuality = (v: string | null) => {
-    if (v === 'auto') { localStorage.removeItem('dr-quality'); setQuality(null) }
-    else { localStorage.setItem('dr-quality', v); setQuality(v as Tier) }
+    if (!v || v === 'auto') { localStorage.removeItem('dr-quality'); setQuality(null); return }
+    localStorage.setItem('dr-quality', v); setQuality(v as Tier)
   }
   const cfg = TIER_CONFIG[tier]
 
@@ -526,6 +560,22 @@ export default function App() {
 
   const jumpLock = useRef(0)
   const scrollStopTimer = useRef(0)
+  const copyTimer = useRef(0)
+  const navSearchRef = useRef<HTMLDivElement>(null)
+  /* 【返回顶部】长页滚动超过 700px 才渐显，避免首屏干扰；纯 CSS 玻璃圆钮，零新增 WebGL 画布 */
+  const [showBackTop, setShowBackTop] = useState(false)
+
+  /* 【搜索快捷键·⌘K / Ctrl+K】一键聚焦顶部搜索框，键入即检索本期全部条目（官方 GlassSearch 随输入展开结果） */
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault()
+        navSearchRef.current?.querySelector('input')?.focus()
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [])
   const jump = (id: string) => {
     const el = document.getElementById(id)
     if (el) {
@@ -559,7 +609,17 @@ export default function App() {
       if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) current = 'cal'
       setTab(prev => prev === current ? prev : current)
     }
+    /* 【阅读进度线】在 scroll 事件里同步写 CSS 变量（不依赖 rAF，避免后台/节流时进度条停更），
+       同时更新返回顶部按钮可见性；与 spy 共用同一个滚动监听器，零额外开销。可改：700px 显示阈值。 */
+    const updateProgress = () => {
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight)
+      const progress = Math.min(1, Math.max(0, window.scrollY / maxScroll))
+      document.documentElement.style.setProperty('--read-progress', progress.toFixed(4))
+      const wantTop = window.scrollY > 700
+      setShowBackTop(prev => (prev === wantTop ? prev : wantTop))
+    }
     const onScroll = () => {
+      updateProgress()
       // 滚动未停就一直延后解锁（含 smooth 长滚动），避免 spy 在半路把高亮改成途经板块
       if (jumpLock.current > 0) {
         clearTimeout(scrollStopTimer.current)
@@ -569,7 +629,13 @@ export default function App() {
     }
     window.addEventListener('scroll', onScroll, { passive: true })
     sync()
-    return () => window.removeEventListener('scroll', onScroll)
+    updateProgress()
+    // 【引擎清理】卸载时一并清掉滚动解锁与「已复制」复位定时器，避免卸载后回调触发
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      clearTimeout(scrollStopTimer.current)
+      clearTimeout(copyTimer.current)
+    }
   }, [])
 
   /* 复制要点：真实 promise 写入剪贴板，成功后自管理「已复制」态，1.8 秒复位；反馈干净不裁字 */
@@ -583,7 +649,8 @@ export default function App() {
         catch (e) { reject(e) }
       })
       setCopied(true)
-      window.setTimeout(() => setCopied(false), 1800)
+      clearTimeout(copyTimer.current)
+      copyTimer.current = window.setTimeout(() => setCopied(false), 1800)
     } catch (e) {
       setCopied(false)
     }
@@ -715,6 +782,8 @@ export default function App() {
         {/* 【顶部固定导航·精简版】只保留三项：① 当前板块名（点开即切换菜单）② 快速切换入口 ③ 搜索入口；
             当前板块名随滚动动态更新，两端一致。切换用官方 GlassDropdownMenu，点选即跳转。 */}
         <div className="topnav">
+          {/* 【阅读进度线·纯 CSS 横向渐变】随滚动由 CSS 变量 --read-progress 驱动，2px 不占布局、无竖条、无动画 */}
+          <div className="read-progress" aria-hidden="true" />
           <div className="topnav-card">
             {/* 【板块聚焦条】GlassTabs 官方液态玻璃滑片：切换时滑片折射形变。
                 默认只露出当前板块 + 两侧淡出，PC 鼠标移上去横向完全展开，移动端可横向滑动。
@@ -724,8 +793,8 @@ export default function App() {
                 onValueChange={(v) => { setTab(v); jump(v) }} options={tabs} />
             </div>
             <span className="nav-divider" aria-hidden />
-            <div className="nav-search">
-              <GlassSearch label="搜索本期全部资讯" placeholder="搜索资讯"
+            <div className="nav-search" ref={navSearchRef}>
+              <GlassSearch label="搜索本期全部资讯（⌘K / Ctrl+K 快速聚焦）" placeholder="搜索资讯"
                 material="tinted" className="!bg-white/85 w-full"
                 layers={layers} onAction={(item: any) => jump(item.value)} />
             </div>
@@ -864,6 +933,10 @@ export default function App() {
             <strong>技术说明</strong>｜本版为 React 19 + Vite 8 + Tailwind v4 工程，玻璃控件与卡片使用 bilalgursen/liquid-glass 官方组件（逐字复制，WebGL2 真实折射引擎）；浅色光斑背景让玻璃透色，无 WebGL2 时自动降级为 CSS 外观。
           </div>
         </footer>
+        {/* 【返回顶部】滚动超过 700px 渐显的纯 CSS 磨砂圆钮，点击平滑回顶；无障碍用 tabIndex 控制可达性 */}
+        <button type="button" className={`back-top${showBackTop ? ' visible' : ''}`}
+          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          tabIndex={showBackTop ? 0 : -1} aria-label="返回顶部" title="返回顶部">↑</button>
       </div>
     </div>
   )

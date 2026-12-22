@@ -10,6 +10,7 @@
 - **全站无左侧纯色竖条**：任何板块勿恢复竖向色条（焦点卡/矩阵首列/日历 pending·soon/先知/`.block-num` 的竖条均已删）。`.block-num` 纯磨砂底 + 深墨序号，hover 上浮/高光 + clip-path 保留。
 - `.badge-cn` 条数胶囊**板块彩虹分色**（special 紫粉/market/ai 粉紫/tech 青蓝/fin 青绿/geo 橙红/m7 琥珀/oracle 紫/cal 蓝），白字半透明渐变底 + text-shadow，勿改回统一色。
 - `.focus-strip` 不对称栅格 `1.22fr 1fr 1fr`（首卡略宽），窄屏单列。
+- **12-22 体验基线（勿回退）**：`.read-progress` 顶部 2px 横向渐变阅读进度线（`--read-progress` 在 `onScroll` 同步更新，**勿挪回 rAF**，否则后台/节流停更）、`.back-top` 右下 44px 纯 CSS 磨砂回顶按钮（滚动 >700px 渐显，`visibility` 不参与 transition）、⌘K/Ctrl+K 聚焦搜索、ErrorBoundary 防换期白屏、`safeRichHtml` 给 `<a>` 补 `noopener noreferrer`、内联 SVG favicon + SEO/OG meta。
 - **晚间焦点卡顶部高光线**（12-21 B 机定案）：`.theme-night .focus-chip::before` 横向渐隐高光细线（2px、随 `--chip-accent` 着色、linear-gradient 90deg→transparent 78%），仅晚间/周末（theme-night）显示，早间版门控不显示；纯 CSS、横向非竖条、无动画/WebGL。A 机下期回 morning 自动隐藏、勿删 CSS。
 - **时点条三类徽记不可删**（12-15 定案）：`.ss-focus`（本周焦点，5 胶囊）、`.settled`（美股收盘 ✓）、`.closed`（A/H 收盘 ✓ 淡青磨砂）。换期只改文案/数据，勿删类、勿合并、勿加竖条。
 - **报价卡时点徽章语义分色**（12-16 定案）：`.q-badge.settled` 淡青磨砂 + 静态勾圆徽（收盘定稿）/ `.q-badge.live` 淡靛圆点（快照），随 name 渲染、窄屏缩小。
@@ -33,7 +34,7 @@
 - 版本标识**数据驱动**：`edition`（theme/label/date/time）是唯一换版开关，theme 晚间=`night`（非 evening）；`<title>` 日期同步改；首屏版本行 meta 是硬编码需单独改。
 - 以 A 机当天早间版为锚点，只写其后新增或收盘定稿；跨板块重复只留一处。
 - **本地落后远端对账**：`git fetch` 后若 `git rev-list --left-right --count HEAD...origin/main`=`0 N` 且 `git merge-base --is-ancestor HEAD origin/main` 成立 → 直接 `git pull --ff-only`；若仅提交边界不同（tree 全等，REST 兜底推送后）→ `git reset --hard origin/main`。执行前确认本地改动均已进远端。
-- **A 机同日交接件必读**：开工 pull 后先 `ls -1 *.md` 查新增文件读完再动手，常含 engine MD5 基准、依赖红线（`@ui-sdk` 保持 beta.13 勿升）、hover 禁 scale、日历行数变化。
+- **A 机同日交接件必读**：开工 pull 后先 `ls -1 *.md` 查新增文件读完再动手，常含 engine MD5 基准、依赖基线（`@ui-sdk` 已于 12-22 从 beta.13 升至 beta.26，详见第 5 节）、hover 禁 scale、日历行数变化。
 - **Windows CRLF 致 MD5 误报**：`md5sum engine.ts` 不符时先查 CR 数，LF 规范化（`replace(b'\r\n',b'\n')`）后再算，基准 `9c97e3ae`，属换行符差异非组件缺失。
 
 ## 2. 数据口径硬规则（涨绿跌红）
@@ -81,6 +82,10 @@
 - **oracle 结构铁律（12-22 A 机修复）**：`reports[].layers[]` 必须含 `name`（「第N层 · 标题」）、`desc`、`rows[{sig,data,meaning}]`；误用 `n/data/read` 会让组件 `rows.map` 抛 TypeError 白屏。换期生成脚本必须继承 A 机已修结构，构建后断言。
 - **QA 脚本增强（12-22）**：`scripts/qa_evening_1222.py` 增加 cssRules 左侧竖条候选扫描（不对称 `border-left-width` 与 `inset Npx 0 0` 阴影）、`.theme-night .focus-chip::before` 渐变高光线断言、状态胶囊条与盘前风向条断言；注意 Python `%` 格式化字符串中百分比要写 `%%`，JS 正则反斜杠要写 `\\s`/`\\d`。
 - **来源链接红线（12-21 踩坑）**：生成脚本里**绝不能编造占位 URL**（如 `https://mp.weixin.qq.com/s/AI-weekly-1221`），每条来源必须真实可点击且主题匹配。微信周报类聚合源链接常被隐藏（返回 `WX_SOURCE_x: link hidden`），不可直接引用；应就其中的关键事实（智元融资→新浪财经、出货→界面新闻、九部门标准→中国政府网、世界 AI 组织→外交部/上海外办、Claude Code 访谈→华尔街见闻）分别检索真实源替换。全局 `str.replace` 占位链接会造成主题错配（多条不同新闻指向同一链接），须按「(旧链接, 标签文字)」逐条精确替换，并在生成后断言占位串残留=0。
+
+- **引擎升级核查与加固（12-22）**：判断上游是否真有升级要三处对齐——①上游 GitHub tree 的 blob SHA 与本地 `git ls-tree -r HEAD -- src/components/liquid-glass` 逐文件比对；②`registry.npmjs.org/@ui-sdk/*` 的 `dist-tags`；③上游 `package.json` 锁定的 `@ui-sdk` 版本（12-22 上游仍锁 beta.13 属保守门禁，非技术不兼容）。**红线解除方法（12-22 21:20 已实施）**：解包 npm tarball 比对 `exports` 与项目实际使用的 20 个子路径 `.d.ts`，确认零移除/零破坏签名后即可升；`@ui-sdk/core` 与 `@ui-sdk/react` 已升至 `0.1.0-beta.26`，`npm run build` + 三宽 QA + 1440 首屏像素对比（平均差 0.0052/255）全部通过，官方 40 文件 LF MD5 仍 `9c97e3ae`。回退备份在 `.workbuddy_backup/engine_upgrade_beta13/`。不改官方 40 文件前提下的加固 triad：`hasWebGL2()` 探测后 `WEBGL_lose_context.loseContext()` 释放 context；`sampleFps()` 加超时兜底与 `document.hidden` 保护防自动档悬挂在 high；`hardwareHint()` 在 `deviceMemory` 缺失时不臆断 4GB（Safari/Firefox 会误判 low）。静态/低档释放 `.orb` 的 `will-change`，并用 `@media (prefers-reduced-motion: reduce)` 静态化（Chrome `--force-prefers-reduced-motion` 可验）。`vite.config.ts` 的 `manualChunks` 拆 `react-vendor`/`glass-engine`/`report-data`，换期缓存复用；官方 40 文件与 `@ui-sdk/*` 必须同组防循环初始化。
+
+- **换期稳定性与外链安全（12-22）**：`src/main.tsx` 的 ErrorBoundary 兜住 data.json 字段异常白屏；`safeRichHtml` 仅对 `<a>` 补 `rel="noopener noreferrer"` 与阻断 `javascript:`，不做 HTML 序列化（保证原文 HTML 逐字一致，130 外链验收 0 不安全）。`@types/node` 已作为 devDep 安装，`npx tsc --noEmit` 应零错误。专项验收脚本 `.workbuddy_backup/engine_probe/verify_upgrades.py`（iframe + Ctrl+K + 滚动 + 外链检查）可复用；headless 虚拟时间不推进 CSS transition，验收按钮显示应判 `visibility` 而非 `opacity`。
 
 ## 6. 已归档经验（现行做法见第 0 节）
 
