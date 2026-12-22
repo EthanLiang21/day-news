@@ -77,6 +77,9 @@
 - **回收站 API 被拦截时的可恢复删除**：改用 `mv` 到 `.workbuddy_backup/<专题>/` 并标注「原件已移走」；git 跟踪文件另做删除 commit/push 避免 pull 复活。
 - **Git 直连不通兜底**：github.com:443 不可达但 api.github.com=200 时，`git credential fill` 取令牌走 REST（GET ref → GET commit 取 base_tree → POST blobs/trees/commits → PATCH ref）。①PATCH 用完整路径 `/git/refs/heads/main`；②仓库根 `index.html` 是 Vite 源码入口绝不能用 dist 覆盖；③rename 的 `R080 old new` 拆成删 old+传 new。REST 推送后网络恢复用 `git reset --mixed origin/main` 对账。
 - **沙箱 DNS 劫持致 git/curl 全断的恢复**（12-21 实测）：本机 git fetch 与 `curl https://api.github.com` 均 TLS 握手失败，`socket.gethostbyname_ex` 显示 github.com/api.github.com 被解析到 `198.18.0.x`（Docker 沙箱拦截），`--resolve` 真 IP / openssl 后端 / gh CLI 均无效。此时用 Bash 工具的 `dangerouslyDisableSandbox:true` 直接 `git fetch`/`git pull --ff-only` 即可恢复——优先于走 REST 兜底。WebFetch 走服务端代理只读可用但无法推送。
+- **git 直连与 REST 兜底切换（12-22 实测）**：`github.com:443` 不通但 `api.github.com` 可达时，用 `scripts/gh_rest_sync.py` 走 REST 读取/提交；中文路径必须 `urllib.parse.quote(p, safe="/")` 编码。后续 `git fetch origin` 一旦恢复，先核 `git rev-list --left-right --count HEAD...origin/main`（本地落后且无分叉则 REST 基底与远端一致），再走正常两次 commit/push，勿重复提交。
+- **oracle 结构铁律（12-22 A 机修复）**：`reports[].layers[]` 必须含 `name`（「第N层 · 标题」）、`desc`、`rows[{sig,data,meaning}]`；误用 `n/data/read` 会让组件 `rows.map` 抛 TypeError 白屏。换期生成脚本必须继承 A 机已修结构，构建后断言。
+- **QA 脚本增强（12-22）**：`scripts/qa_evening_1222.py` 增加 cssRules 左侧竖条候选扫描（不对称 `border-left-width` 与 `inset Npx 0 0` 阴影）、`.theme-night .focus-chip::before` 渐变高光线断言、状态胶囊条与盘前风向条断言；注意 Python `%` 格式化字符串中百分比要写 `%%`，JS 正则反斜杠要写 `\\s`/`\\d`。
 - **来源链接红线（12-21 踩坑）**：生成脚本里**绝不能编造占位 URL**（如 `https://mp.weixin.qq.com/s/AI-weekly-1221`），每条来源必须真实可点击且主题匹配。微信周报类聚合源链接常被隐藏（返回 `WX_SOURCE_x: link hidden`），不可直接引用；应就其中的关键事实（智元融资→新浪财经、出货→界面新闻、九部门标准→中国政府网、世界 AI 组织→外交部/上海外办、Claude Code 访谈→华尔街见闻）分别检索真实源替换。全局 `str.replace` 占位链接会造成主题错配（多条不同新闻指向同一链接），须按「(旧链接, 标签文字)」逐条精确替换，并在生成后断言占位串残留=0。
 
 ## 6. 已归档经验（现行做法见第 0 节）
