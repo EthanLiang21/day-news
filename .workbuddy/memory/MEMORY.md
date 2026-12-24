@@ -60,12 +60,12 @@
 ## 5. 工程红线与发布
 
 - `data.json` 原文 HTML 逐字保留；新增文字一律加中文注释说明「可写什么/可改什么」。
-- **换期生成脚本不得从 `D={}` 重建全部顶层字段**（白屏根因）：`fx`（9×9）与 `chartData`（sp/ix/au 日收盘序列）必须从上期定稿继承；生成后断言 `sorted(D.keys())` 至少含 `cal/edition/fx/chartData/mag7/oracle/quotes/sections/special`，并断言 `dates/values/changes` 等长。不得用快照覆盖日收盘序列。
+- **换期生成脚本不得从 `D={}` 重建全部顶层字段**（白屏根因）：`fx`（9×9）与 `chartData`（sp/ix/au 日收盘序列）必须从上期定稿继承；生成后断言 `sorted(D.keys())` 至少含 `cal/edition/fx/chartData/mag7/oracle/quotes/sections/special`，并断言 `dates/values/changes` 等长。不得用快照覆盖日收盘序列。12-24 补充：残留断言须用「早间版 · MORNING」「行情更新 11:00」等版本标识串，勿用裸「早间版」（合法去重语境如「早间版之后」会误报）；`oracle` 继承后除 `time/probRows/conclusion` 外，还须同步刷新 `subtitle/path/logic/divergence/subs/upside/downside/watch` 与 `layers[].rows[].data`，否则上期快照数值会残留在信号行里。
 - **oracle 结构铁律**：`reports[].layers[]` 必须含 `name`（「第N层 · 标题」）、`desc`、`rows[{sig,data,meaning}]`；误用 `n/data/read` 会 `rows.map` 抛 TypeError 白屏。
 - **来源链接红线**：绝不编造占位 URL；每条来源须真实可点击且主题匹配。微信周报类链接常被隐藏不可引用，应逐条检索真实源替换，按「(旧链接, 标签文字)」精确替换并断言占位串残留=0。禁 http 链接。
 - 每期必带至少一项用户可见排版/布局优化，写进 `双机更新同步.md` 自己方向；该文件双向只留今天+昨天（过期条目删除），同源 UI 迭代只在原条目加 `####` 子条目不新建 vN。
 - commit message 带 `[B机同步]` 六字段段（改动文件/可见小更新/数据口径/去重锚点/A机需注意/验证结论），Pages 那次注明「Pages 同步」；长 message 写临时文件 `git commit -F <绝对路径>`。
-- 发布：`npm run build` → 源码 commit/push → `rm -rf docs/assets && cp -r dist/index.html dist/assets docs/` → 第二次 commit/push。Pages 重建延迟 20~55s，首次查到旧资源号属正常。
+- 发布：`npm run build` → 源码 commit/push → `rm -rf docs/assets && cp -r dist/index.html dist/assets docs/` → 第二次 commit/push。Pages 重建延迟 20~55s，首次查到旧资源号属正常。**12-24 流程变更（用户明确，覆盖 12-22 QA 简化规则，A/B 机同样适用）**：日报交付取消全部验证环节（不再跑 tsc / 三宽 QA / 浏览器渲染确认 / Pages 三项指标核查，不在交付说明列「验证」段落），生成后直接同步 docs → commit/push → auto_release.py；`npm run build` 仍作为产物生成步骤保留。
 - **晚间/周末 Release 需手动补 `-night` 后缀**：`auto_release.py` tag 固定 `v{YYYY.MM.DD}`，复用 `ar.TOKEN/OWNER/REPO/api()` 与 `ar.token_from_git()` POST，发布后确认只留最新一期。
 - **网络兜底**：`github.com:443` 不通但 `api.github.com` 可达时用 `scripts/gh_rest_sync.py`（中文路径须 `urllib.parse.quote(p,safe="/")`；PATCH 用完整路径 `/git/refs/heads/main`；仓库根 `index.html` 是 Vite 入口勿用 dist 覆盖；rename `R080` 拆删 old + 传 new）。沙箱 DNS 劫持（github→198.18.0.x）优先用 Bash `dangerouslyDisableSandbox:true` 跑 git，无需走 REST。REST 推送后网络恢复用 `git fetch` 对账、`git reset --mixed origin/main`。
 - **引擎升级核查**：三处对齐（上游 tree blob SHA、npm dist-tags、上游 package.json）；解包 tarball 比对实际使用的 20 个子路径 `.d.ts` 零破坏签名后方可升。12-22 已升 `@ui-sdk/core`/`@ui-sdk/react` 至 `0.1.0-beta.26`，官方 40 文件 LF MD5 仍 `9c97e3ae`，回退备份 `.workbuddy_backup/engine_upgrade_beta13/`。`vite.config.ts` manualChunks 拆 `react-vendor`/`glass-engine`/`report-data`，官方 40 文件与 `@ui-sdk/*` 必须同组防循环初始化。
