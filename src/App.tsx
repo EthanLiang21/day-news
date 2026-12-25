@@ -262,15 +262,15 @@ function SpecialSection() {
         </div>
         {/* 【特辑·导语】一句话说明四个焦点如何选取，可改 */}
         <p className="special-intro">{s.intro}</p>
-        {/* 【12-25 早间主线速览】复用 .cal-status-strip/.css-pill 纯 CSS，把圣诞节早间四条主线前置。
-            语义色圆点只区分信息类型不表示涨跌；无左侧竖条、无动画、无 WebGL、窄屏自动换行；B 机保留结构只换文案。
+        {/* 【12-25 晚间主线速览】复用 .cal-status-strip/.css-pill 纯 CSS，把圣诞节晚间四条主线前置。
+            语义色圆点只区分信息类型不表示涨跌；无左侧竖条、无动画、无 WebGL、窄屏自动换行；A 机保留结构只换文案。
             可写/可改：四条胶囊文案按当期新增主线改，数量与类名不动。 */}
         <div className="cal-status-strip" role="note">
-          <span className="css-label">早间主线</span>
-          <span className="css-pill done"><i className="css-dot" />人民币 <b>中间价 6.7004（升 36bp）</b></span>
-          <span className="css-pill done"><i className="css-dot" />隔夜美股 <b>纳指 +0.63% · 标普 +0.71%</b></span>
-          <span className="css-pill wait"><i className="css-dot" />假期时段 <b>港美股/欧股/美债全天休市</b></span>
-          <span className="css-pill wait"><i className="css-dot" />地缘与政策 <b>芯片法案表态 · 以伊筹划</b></span>
+          <span className="css-label">晚间主线</span>
+          <span className="css-pill done"><i className="css-dot" />A 股 <b>收盘 −0.72% ·  ETF 天量托底</b></span>
+          <span className="css-pill done"><i className="css-dot" />人民币 <b>中间价 6.7004 · 晚间离岸 6.6799</b></span>
+          <span className="css-pill done"><i className="css-dot" />加密与黄金 <b>BTC 站上 5 万 · 金 3,634.34 僵持</b></span>
+          <span className="css-pill wait"><i className="css-dot" />节后变量 <b>12-28 复市 · 12-31 纪要</b></span>
           <span className="css-note">四条主线同源归并 · 详见下方 16 条纵深</span>
         </div>
         {/* 【特辑·分类切换】官方液态玻璃滑片；只渲染一个 GlassTabs，不随条目增长 */}
@@ -323,21 +323,21 @@ function MarketPanel({ tier }: { tier: Tier }) {
         <div className="tape-viewport"><div className="tape-track">
           {/* 【行情带·8 项】按双机契约保留 8 项布局与无缝循环，只替换数值与时点；涨绿跌红按方向标注。
               两组等宽且各带末尾补白，配合 CSS -50% 位移实现无缝循环，消除接缝跳动。
-              【12-25 早间可改区】中间价为 12-25 09:15 官方值 6.7004（升 36bp）；
-              A 股为 12-25 10:55 盘中快照（非收盘，沪指−0.24%），港股 12-25 圣诞休市；
+              【12-25 晚间可改区】中间价为 12-25 09:15 官方值 6.7004（升 36bp，晚间沿用不重算）；
+              A 股为 12-25 收盘定稿（em.closed，沪指−0.72%，超 4700 股下跌），港股 12-25 圣诞休市；
               恒指 em.closed 为 12-24 半日市收盘 22,697.41（+0.46%，12:08 收），不虚构 12-25 港股收盘；
               美股为 12-24 平安夜提前收盘（em.closed，纳指+0.63%/标普+0.71%），12-25 全天休市；
-              黄金为 02:45 现货金假期快照 3,636.76（涨绿）、美元 10:40 报 106.13（−0.19%）；
-              第 7 项为 BTC 约 49,400（09:43 +4.88%/24h，场外连续交易不带收盘价）；数值可改、8 项结构与循环不动。 */}
+              黄金为 15:24 现货金假期僵持快照 3,634.34（0.00%）、美元 20:31 报 106.13（−0.19%）；
+              第 7 项为 BTC 50,343（20:11 +4.21%/24h，场外连续交易不带收盘价）；数值可改、8 项结构与循环不动。 */}
           {[0, 1].map(k => (
             <span key={k} className="tape-group">
               <span className="tape-item"><span>USD/CNY 中间价</span><b>6.7004</b><em>12-25 09:15 · 升 36bp</em></span>
-              <span className="tape-item"><span>上证指数（盘中）</span><b>3,575.10</b><em className="down">10:55 · −0.24%</em></span>
+              <span className="tape-item"><span>上证指数</span><b>3,557.74</b><em className="down closed">15:00 收 · −0.72%</em></span>
               <span className="tape-item"><span>恒生指数</span><b>22,697.41</b><em className="up closed">12-24 12:08 收 · +0.46%</em></span>
-              <span className="tape-item"><span>现货黄金 XAU（快照）</span><b>3,636.76</b><em className="up">02:45 · +0.35%</em></span>
+              <span className="tape-item"><span>现货黄金 XAU（快照）</span><b>3,634.34</b><em>15:24 · 0.00%</em></span>
               <span className="tape-item"><span>纳斯达克 IXIC</span><b>25,187.15</b><em className="up closed">12-24 收 · +0.63%</em></span>
-              <span className="tape-item"><span>美元指数 DXY</span><b>106.13</b><em className="down">10:40 · −0.19%</em></span>
-              <span className="tape-item"><span>比特币 BTC（快照）</span><b>49,400</b><em className="up">09:43 · +4.88%</em></span>
+              <span className="tape-item"><span>美元指数 DXY</span><b>106.13</b><em className="down">20:31 · −0.19%</em></span>
+              <span className="tape-item"><span>比特币 BTC（快照）</span><b>50,343</b><em className="up">20:11 · +4.21%</em></span>
               <span className="tape-item"><span>标普500 SPX</span><b>7,430.93</b><em className="up closed">12-24 收 · +0.71%</em></span>
             </span>
           ))}
@@ -356,33 +356,33 @@ function MarketPanel({ tier }: { tier: Tier }) {
         <span className="wn-next">下周一恢复交易 →</span>
       </div>}
 
-      {/* 【交易日行情时点条·12-25 早间】五种口径前置 + A 机「本周焦点」胶囊完整保留（5 枚，不回退）：
-          官方中间价 / 带时点黄金快照 / 美股 12-24 收盘（settled）/ A股盘中+港股休市 / 本周焦点。
-          【12-25 早间可改区】文案随时点改，5 胶囊结构与 .ss-focus/.settled/.closed/.ss-dot 类名不动。
+      {/* 【交易日行情时点条·12-25 晚间】五种口径前置 + A 机「本周焦点」胶囊完整保留（5 枚，不回退）：
+          官方中间价 / 带时点黄金快照 / 美股 12-24 收盘（settled）/ A股 12-25 收盘 + 港股休市（closed）/ 本周焦点。
+          【12-25 晚间可改区】文案随时点改，5 胶囊结构与 .ss-focus/.settled/.closed/.ss-dot 类名不动。
           颜色只表示数据类型、不表示涨跌；纯 CSS、零新增 WebGL、无左侧竖条；窄屏自动换行。 */}
       <div className="session-strip" role="note">
-        <span className="ss-label">交易日 · 早间</span>
+        <span className="ss-label">交易日 · 晚间</span>
         <span className="ss-track">
-          <span className="ss-pill"><i className="ss-dot official" />中间价<b>09:15</b><em>6.7004（升 36bp）</em></span>
-          <span className="ss-pill"><i className="ss-dot live" />黄金<b>02:45 快照</b><em>3,636.76 现货</em></span>
+          <span className="ss-pill"><i className="ss-dot official" />中间价<b>09:15</b><em>6.7004（晚间沿用）</em></span>
+          <span className="ss-pill"><i className="ss-dot live" />黄金<b>15:24 快照</b><em>3,634.34 现货</em></span>
           <span className="ss-pill settled"><i className="ss-dot close" />美股<b>12-24 收盘</b><em>25,187.15 / 7,430.93</em></span>
-          <span className="ss-pill closed"><i className="ss-dot live" />A/H<b>10:55 盘中 / 港股休市</b><em>沪指 3,575.10 · 恒指 12-24 收</em></span>
-          <span className="ss-pill ss-focus"><i className="ss-dot focus" />本周焦点<b>圣诞节休市</b><em>央行 2000 亿 MLF · 芯片法案表态 · 12-31 初请与纪要</em></span>
+          <span className="ss-pill closed"><i className="ss-dot live" />A/H<b>15:00 收盘 / 港股休市</b><em>沪指 3,557.74 · 恒指 12-24 收</em></span>
+          <span className="ss-pill ss-focus"><i className="ss-dot focus" />本周焦点<b>圣诞节休市</b><em>12-25 A 股放量普跌 · 12-28 复市 · 12-31 初请与纪要</em></span>
         </span>
       </div>
       {/* 【12-23 A机本期可见排版优化｜今日关键时点胶囊条】在时点条与焦点三卡之间前置一行当日节奏胶囊，
           读者不逐块翻看即可先看到中间价、黄金快照、PCE 与假期提前收盘四个关键时点。
           复用既有 .cal-status-strip/.css-pill 纯 CSS 类：999px 圆角、四周细描边（非左侧竖条）、
           语义色圆点只区分信息类型不表示涨跌、无动画、无 WebGL、窄屏自动换行；B 机保留结构只换文案。 */}
-      {/* 【12-25 A机早间可改区】保留「今日时点」胶囊条结构与类名，只换早间时点文案；
+      {/* 【12-25 B机晚间可改区】保留「今日时点」胶囊条结构与类名，只换晚间时点文案；
           可写/可改：胶囊中的时点与数值，圣诞休市说明可保留。 */}
       <div className="cal-status-strip" role="note">
-        <span className="css-label">早间时点</span>
+        <span className="css-label">晚间时点</span>
         <span className="css-pill done"><i className="css-dot" />09:15 <b>中间价 6.7004（升 36bp）</b></span>
-        <span className="css-pill done"><i className="css-dot" />02:00 <b>美股 12-24 提前收市两连阳</b></span>
-        <span className="css-pill done"><i className="css-dot" />02:45 <b>现货金 3,636.76</b></span>
-        <span className="css-pill done"><i className="css-dot" />10:40 <b>美元 106.13 · 离岸 6.6799</b></span>
-        <span className="css-pill wait"><i className="css-dot" />10:55 <b>A 股盘中，15:00 收盘待定</b></span>
+        <span className="css-pill done"><i className="css-dot" />15:00 <b>A 股收盘 · 沪指 −0.72%</b></span>
+        <span className="css-pill done"><i className="css-dot" />15:24 <b>现货金 3,634.34（僵持）</b></span>
+        <span className="css-pill done"><i className="css-dot" />20:11 <b>BTC 50,343（站上 5 万）</b></span>
+        <span className="css-pill done"><i className="css-dot" />20:31 <b>美元 106.13 · 离岸 6.6799</b></span>
         <span className="css-note">圣诞节休市 · 12-24 21:30 无初请发布 · 下次初请 12-31 21:30</span>
       </div>
       {/* 【12-24 A机本期可见排版优化｜假期时段胶囊条】圣诞节跨市场休市错位，
@@ -392,21 +392,32 @@ function MarketPanel({ tier }: { tier: Tier }) {
           无 WebGL、窄屏自动换行；B 机保留结构只换文案。 */}
       <div className="cal-status-strip" role="note">
         <span className="css-label">假期时段</span>
-        <span className="css-pill done"><i className="css-dot" />12-25 <b>A 股 09:30–15:00 正常交易</b></span>
+        <span className="css-pill done"><i className="css-dot" />12-25 <b>A 股 09:30–15:00 已收盘</b></span>
         <span className="css-pill wait"><i className="css-dot" />12-25 <b>港股/美股/欧股/美债全天休市</b></span>
-        <span className="css-pill wait"><i className="css-dot" />12-26 <b>美股恢复 · 港股 12-26 复市</b></span>
-        <span className="css-note">美股 12-24 美东 13:00＝北京 12-25 02:00 已提前收市 · 现货金报价假期停滞，不虚构 12-25 收盘价</span>
+        <span className="css-pill wait"><i className="css-dot" />12-28 <b>A 股/港股/美股同步复市</b></span>
+        <span className="css-note">美股 12-24 美东 13:00＝北京 12-25 02:00 已提前收市 · 现货金报价假期停滞，不虚构 12-25 收盘价（12-26/27 为周末休市）</span>
       </div>
-      {/* 【今日焦点·12-25 A机早间可改区】保留三卡结构与不对称栅格，只替换文案；
-          本期聚焦人民币中间价升 36bp 与央行 MLF、隔夜美股两连阳与现货金假期快照、A股盘中回落与休市错位。
+      {/* 【12-25 B机本期可见排版优化｜节后复市三节点横排】在「假期时段」胶囊条下方新增一行三等分横排卡片，
+          把「12-28 跨市场复市 / 12-31 FOMC 纪要 / 12-31 初请」三个节后方向性节点并列前置；
+          读者不必在日历 table 与假期说明之间来回比对即可确认下一交易与事件时点。
+          复用纯 CSS 网格 .reopen-grid/.reopen-cell：桌面三列、820px 以下单列，顶部 2px 横向渐隐高光线、
+          四周 1px 细描边（非左侧纯色竖条）、tabular-nums 等宽数字、无动画、无 WebGL；A 机下期保留结构只换文案。
+          可写/可改：三张卡的时间与事件文案，以及卡片配色（在 src/report.css 的 .reopen-* 规则）。 */}
+      <div className="reopen-grid" role="note">
+        <div className="reopen-cell"><span className="reopen-k">复市时钟 · 01</span><b>12-28（周一）</b><em>A 股 / 港股 / 美股同步恢复常规交易，港股通同步恢复服务</em></div>
+        <div className="reopen-cell"><span className="reopen-k">复市时钟 · 02</span><b>12-31 03:00</b><em>FOMC 12 月会议纪要公布，节后首个方向性宏观事件</em></div>
+        <div className="reopen-cell"><span className="reopen-k">复市时钟 · 03</span><b>12-31 21:30</b><em>当周初请失业金（前值 18.1 万 / 预期 18.5 万）</em></div>
+      </div>
+      {/* 【今日焦点·12-25 B机晚间可改区】保留三卡结构与不对称栅格，只替换文案；
+          本期聚焦 A 股放量普跌与 ETF 天量托底、汇率双口径与黄金/BTC 晚间快照、AI 编程与具身安全及停火分歧。
           可写/可改：三张卡的 tag 与文案按当期消息面改，涨跌方向按涨绿跌红标注。 */}
       <div className="focus-strip">
-<div className="focus-chip"><span className="focus-tag hot">汇率与政策</span><span className="focus-txt">USD/CNY 中间价 <b>6.7004（升 36bp）</b>、CNY/MOP 官方 <b>1.2054</b>；10:40 离岸 <b className="up">6.6799（−0.42%）</b>、美元 <b className="down">106.13（−0.19%）</b>；央行开展 <b>2000 亿元 MLF</b> 实现全月等量对冲</span></div>
-<div className="focus-chip"><span className="focus-tag">隔夜美股与商品</span><span className="focus-txt">12-24 提前收市两连阳：纳指 <b className="up">25,187.15（+0.63%）</b>、标普 <b className="up">7,430.93（+0.71%）</b>、道指 <b className="up">+0.86%</b>，费半 <b className="down">9,743.25（−0.90%）</b>；现货金 <b className="up">3,636.76（02:45 +0.35%）</b>、BTC <b className="up">约 49,400（+4.88%）</b></span></div>
-<div className="focus-chip"><span className="focus-tag">A 股与假期</span><span className="focus-txt">A 股 10:55 盘中：沪指 <b className="down">3,575.10（−0.24%）</b>、深成指 <b className="down">−0.97%</b>、创业板 <b className="down">−1.13%</b>；港美股/欧股/美债 <b>12-25 全天休市</b>；芯片出口管制法案签署表态与以伊筹划为节后变量</span></div>
+<div className="focus-chip"><span className="focus-tag hot">A 股收盘</span><span className="focus-txt">沪指 <b className="down">3,557.74（−0.72%）</b>、深成指 <b className="down">−1.60%</b>、创业板 <b className="down">−2.18%</b>、科创50 <b className="down">−2.25%</b>；成交约 <b>1.23 万亿</b>、超 4700 股下跌，稀土 <b className="up">+5.12%</b> 领涨，宽基 ETF 爆量托底与 2750 亿定增护盘</span></div>
+<div className="focus-chip"><span className="focus-tag">汇率与商品</span><span className="focus-txt">中间价 <b>6.7004（升 36bp）</b>晚间沿用，20:31 离岸 <b className="up">6.6799（−0.42%）</b>、美元 <b className="down">106.13（−0.19%）</b>；现货金 <b>3,634.34（15:24 僵持）</b>、BTC <b className="up">50,343（20:11 +4.21%）</b>站上 5 万；美股 12-24 纳指 <b className="up">+0.63%</b>、12-25 休市</span></div>
+<div className="focus-chip"><span className="focus-tag">AI 与地缘</span><span className="focus-txt"><b>ChatGPT/Codex 声音生成</b>、<b>腾讯 Hy4.1 flash</b> 与 <b>ArmedAgent</b> 具身安全评测；美军拟撤部分驻中东兵力（未证实）与马克龙对伊施压并行，俄乌三轮停火监督机制存争议</span></div>
       </div>
       <h3 className="sub" id="fx-matrix">1.1 八种货币常用主要汇率交叉矩阵</h3>
-      {/* 【矩阵口径·12-25 早间】以当日 09:15 官方中间价为单一来源，套算非成交价规则不可删。可改：当期官方中间价与披露来源。 */}
+      {/* 【矩阵口径·12-25 晚间】晚间沿用当日 09:15 官方中间价不重算，套算非成交价规则不可删。可改：当期官方中间价与披露来源。 */}
       <div className="legend">报价口径：中国人民银行授权中国外汇交易中心公布的<strong>人民币汇率中间价</strong>，<strong>12-25 09:15</strong> 发布（1 美元对 <strong>6.7004</strong> 元，较 12-24 调升 36 基点；1 欧元对 7.1619 元、100 日元对 4.1342 元、1 港元对 0.85483 元、1 英镑对 8.5541 元、1 澳元对 4.3628 元；CFETS 官方接口与外管局官方表一致，上证报、中国经济网、中新网、同花顺交叉印证；央行官网中间价公告页本次未定位到 12-25 页面、如实标注）。矩阵按同日中间价数学套算、<strong>非成交价</strong>；MOP 采用官方「人民币 1 元对 <strong>1.2054</strong> 澳门元」原始口径，未推算冒用。</div>
       {/* 【12-25 A机本期可见排版优化｜速览双值对齐】在 9×9 矩阵上方保留三枚高频货币对胶囊，
           并把每枚胶囊升级为「主数值（加粗等宽）+ 较前值基点（次级小字）」双层对齐排版，
@@ -418,7 +429,7 @@ function MarketPanel({ tier }: { tier: Tier }) {
         <span className="css-pill"><i className="css-dot" />USD/CNY <b>6.7004</b><span className="css-note">升 36bp</span></span>
         <span className="css-pill"><i className="css-dot" />CNY/MOP <b>1.2054</b><span className="css-note">上调 7bp</span></span>
         <span className="css-pill"><i className="css-dot" />100JPY/CNY <b>4.1342</b><span className="css-note">升 105bp</span></span>
-        <span className="css-note">12-25 09:15 官方中间价 · 10:40 离岸即期 6.6799（−0.42%）与中间价分层 · 完整 9×9 见下方矩阵</span>
+        <span className="css-note">12-25 09:15 官方中间价（晚间沿用不重算） · 20:31 离岸即期 6.6799（−0.42%）与中间价分层 · 完整 9×9 见下方矩阵</span>
       </div>
       <div className="glass-card css-panel matrix-card">
         {/* 【汇率矩阵·圆角玻璃数据面板】表头磨砂圆角、单元格圆角、行列悬停高亮；数字口径不变，仅改外观 */}
@@ -438,7 +449,7 @@ function MarketPanel({ tier }: { tier: Tier }) {
 
       <h3 className="sub" id="q-gold">1.2 黄金 / 纳指 / 标普 现价与变化</h3>
       {/* 【报价口径·12-25 早间可改区】黄金为现货金 02:45 假期最后有效快照、美股为 12-24 平安夜提前收盘；价格金色、涨跌按 q.dir 方向。可改：快照时点、收盘日与口径说明。 */}
-      <div className="legend">颜色约定：<span className="up">■ 绿色＝上涨</span>　<span className="down">■ 红色＝下跌</span>（黄金现价为标的品牌金色，涨跌仍按方向）。美股为最近真实收盘 <strong>12-24 周四平安夜提前收盘</strong>（美东 13:00＝北京 12-25 02:00；纳指 25,187.15 +158.19/+0.63%；标普 7,430.93 +52.49/+0.71%；道指 50,539.15 +432.69/+0.86%；费半 9,743.25 −88.0/−0.90%；东财/westock/Investing.com/第一财经多源一致，成交 104.2 亿股远低于 20 日均值 186 亿股；<strong>12-25 圣诞节美股全天休市，不虚构新收盘价</strong>）；黄金为<strong>现货金 XAU/USD</strong> <strong>02:45:00 假期最后有效快照 3,636.76</strong>（+12.55/+0.35%，新浪 hf_XAU 昨收 3,624.21 自洽，高 3,662.64 / 低 3,606.47；金投网 10:27:37 报 3,634.34 但涨跌 0.00% 属假期僵持；东财 12-24 现货收 3,641.58/+0.44%、金十 3,636.99/+0.37%、汇通 3,636.76/+0.35% 存在源分歧，均如实列出；与下方 RSI Monitor UTC 12-24 日收盘 3,642.24 序列口径不同不混用）。COMEX 期货价仅在金融板块作期货说明，不冒充现货。</div>
+      <div className="legend">颜色约定：<span className="up">■ 绿色＝上涨</span>　<span className="down">■ 红色＝下跌</span>（黄金现价为标的品牌金色，涨跌仍按方向；0.00% 表示假期报价僵持）。美股为最近真实收盘 <strong>12-24 周四平安夜提前收盘</strong>（美东 13:00＝北京 12-25 02:00；纳指 25,187.15 +158.19/+0.63%；标普 7,430.93 +52.49/+0.71%；道指 50,539.15 +432.69/+0.86%；费半 9,743.25 −88.0/−0.90%；东财/westock/Investing.com/第一财经多源一致，成交 104.2 亿股远低于 20 日均值 186 亿股；<strong>12-25 圣诞节美股全天休市，不虚构新收盘价</strong>）；黄金为<strong>现货金 XAU/USD</strong> <strong>15:24 假期僵持快照 3,634.34</strong>（0.00%，日内高 3,662.48 / 低 3,606.24，金投网；东财「隔夜欧美」COMEX 黄金 3,651.5/+0.91%、白银 42.81/+2.40% 为 12-24 13:45 美东延时旧价，westock fuGC 亦标 isDelayed；RSI Monitor UTC 12-24 日收盘 3,642.24 属独立日收盘序列，三者严格分列不混用）。COMEX 期货价仅在金融板块作期货说明，不冒充现货。</div>
       {/* 【12-17 B机本期可见优化】行情带收盘定稿静态对勾 em.closed：深色数据带上已收盘指数
           （A/H、纳指、标普）时点文字前置淡青 ✓，与快照/盘中条目的纯文字时点区分，
           与报价卡 .q-badge.settled、时点条 .ss-pill.closed/settled 形成「收盘定稿/快照」跨面板语义一致。
@@ -446,19 +457,19 @@ function MarketPanel({ tier }: { tier: Tier }) {
           下方隔夜行情状态胶囊条结构与 .cal-status-strip/.css-pill 类名完整保留、只换文案。 */}
       <div className="cal-status-strip" role="note">
         <span className="css-label">OVERNIGHT</span>
+        <span className="css-pill done"><i className="css-dot" />A 股 <b>12-25 收盘定稿</b></span>
         <span className="css-pill done"><i className="css-dot" />美股 <b>12-24 提前收盘两连阳</b></span>
-        <span className="css-pill done"><i className="css-dot" />港股 <b>12-24 半日市收 · 12-25 休市</b></span>
-        <span className="css-pill wait"><i className="css-dot" />黄金 <b>02:45 3,636.76</b></span>
-        <span className="css-note">费半 −0.90% 与芯片法案表态拉锯 · A 股 10:55 盘中三大指数回落 · 美元 106.13 · BTC 约 49,400 · 12-25 欧美港休市</span>
+        <span className="css-pill wait"><i className="css-dot" />黄金 <b>15:24 3,634.34 · BTC 20:11 50,343</b></span>
+        <span className="css-note">沪指 −0.72% 放量普跌 · 费半 −0.90% · 美元 106.13 · 12-25 港美股/欧股/美债全天休市</span>
       </div>
-      {/* 【12-24 B机本期可见排版优化｜口径四态】保留四枚胶囊结构与类名，只换 12-25 早间时点文案；
-          收盘定稿 / 带时点快照 / 待公布 / 节前收市四类口径并列前置。
+      {/* 【12-25 B机保留口径四态｜全天休市口径】保留四枚胶囊结构与类名，只换晚间时点文案；
+          收盘定稿 / 带时点快照 / 待公布 / 全天休市四类口径并列前置。
           可写/可改：四枚胶囊的时点与品种说明、末尾口径提示。 */}
       <div className="cal-status-strip" role="note">
         <span className="css-label">口径四态</span>
-        <span className="css-pill done"><i className="css-dot" />收盘定稿 <b>美股 12-24 · 港股 12-24 半日市</b></span>
-        <span className="css-pill wait"><i className="css-dot" />带时点快照 <b>黄金 02:45 · 美元 10:40 · A股 10:55 盘中</b></span>
-        <span className="css-pill wait"><i className="css-dot" />待公布 <b>A 股 15:00 收盘 · 12-31 初请与纪要</b></span>
+        <span className="css-pill done"><i className="css-dot" />收盘定稿 <b>A 股 12-25 · 美股 12-24 · 港股 12-24</b></span>
+        <span className="css-pill wait"><i className="css-dot" />带时点快照 <b>黄金 15:24 · 美元/BTC 20:31 · 离岸 20:31</b></span>
+        <span className="css-pill wait"><i className="css-dot" />待公布 <b>12-28 复市 · 12-31 03:00 纪要 · 21:30 初请</b></span>
         <span className="css-pill wait"><i className="css-dot" />全天休市 <b>12-25 港美股/欧股/美债/CME</b></span>
         <span className="css-note">场外连续品种不标收盘价 · 官方中间价 6.7004 与离岸即期 6.6799 分层不混用</span>
       </div>
@@ -483,8 +494,8 @@ function MarketPanel({ tier }: { tier: Tier }) {
 
       <h3 className="sub" id="chart-au">1.3 近期走势（真实逐日收盘序列）</h3>
       <div className="charts">
-        {/* 【折线说明·12-25 早间】日收盘序列末点为 12-24（黄金 RSI Monitor UTC 12-24 收 3,642.24，与现货 02:45 快照昨收口径不同）；与上方带时点快照分列不混用。可改：序列末日与快照时点说明。 */}
-        <Sparkline code="au" title="现货黄金 XAU/USD · 日收盘" desc="RSI Monitor UTC 日收盘序列（单一来源，12-24 收 3,642.24）；与上方 02:45 现货金假期快照 3,636.76 口径不同，不混用；折线颜色按区间首末涨跌自动计算。" />
+        {/* 【折线说明·12-25 晚间】日收盘序列末点为 12-24（黄金 RSI Monitor UTC 12-24 收 3,642.24，与现货 15:24 假期僵持快照口径不同）；与上方带时点快照分列不混用。可改：序列末日与快照时点说明。 */}
+        <Sparkline code="au" title="现货黄金 XAU/USD · 日收盘" desc="RSI Monitor UTC 日收盘序列（单一来源，12-24 收 3,642.24）；与上方 15:24 现货金假期僵持快照 3,634.34 口径不同，不混用；折线颜色按区间首末涨跌自动计算。" />
         <Sparkline code="ix" title="纳斯达克综合 IXIC · 日收盘" desc="截至最近交易日 12-24 平安夜提前收盘（25,187.15 +0.63%，两连阳）；折线颜色按区间首末涨跌自动计算。" />
         <Sparkline code="sp" title="标普500 SPX · 日收盘" desc="截至最近交易日 12-24 平安夜提前收盘（7,430.93 +0.71%，三个多月来首次连涨两周）；折线颜色按区间首末涨跌自动计算：涨绿跌红。" />
       </div>
@@ -681,8 +692,8 @@ export default function App() {
 
   /* 复制要点：真实 promise 写入剪贴板，成功后自管理「已复制」态，1.8 秒复位；反馈干净不裁字 */
   const copyBrief = async () => {
-    /* 【复制要点·12-25 早间可改区】可改为本期想让读者一键带走的数值与焦点，保持单行短句。数值与行情带/报价卡保持一致，不虚构未收盘数据。 */
-    const text = `每日重点资讯与行情日报（早间版）2026-12-25｜USD/CNY 12-25 官方中间价 6.7004（升 36bp；MOP 官方 1.2054），10:40 离岸 6.6799（−0.42%）、美元 106.13（−0.19%）；A 股 10:55 盘中：沪指 3,575.10（−0.24%）、深成指 −0.97%、创业板 −1.13%，港股圣诞休市；美股 12-24 提前收盘两连阳：纳指 25,187.15（+0.63%）、标普 7,430.93（+0.71%）、道指 +0.86%，费半 −0.90%；现货黄金 3,636.76（02:45 假期快照 +0.35%）、BTC 约 49,400（+4.88%）、10Y 美债约 5.032%。焦点：港美股/欧股/美债 12-25 全天休市、央行 2000 亿 MLF 全月等量对冲、芯片出口管制法案签署表态与以伊筹划、科技板块仅 14 条如实标注不足。`
+    /* 【复制要点·12-25 晚间可改区】可改为本期想让读者一键带走的数值与焦点，保持单行短句。数值与行情带/报价卡保持一致，不虚构未收盘数据。 */
+    const text = `每日重点资讯与行情日报（晚间版）2026-12-25｜USD/CNY 12-25 官方中间价 6.7004（升 36bp，晚间沿用；MOP 官方 1.2054），20:31 离岸 6.6799（−0.42%）、美元 106.13（−0.19%）；A 股 12-25 收盘：沪指 3,557.74（−0.72%）、深成指 10,310.05（−1.60%）、创业板 2,189.33（−2.18%）、科创50 −2.25%，成交约 1.23 万亿、超 4700 股下跌，港股圣诞休市；美股 12-24 提前收盘两连阳：纳指 25,187.15（+0.63%）、标普 7,430.93（+0.71%）、道指 +0.86%，费半 −0.90%，12-25 全天休市；现货黄金 3,634.34（15:24 假期僵持 0.00%）、BTC 50,343（20:11 +4.21%，站上 5 万）、10Y 美债 5.032%（12-24 尾盘）。焦点：12-28 跨市场复市、12-31 03:00 FOMC 纪要与 21:30 初请、2750 亿银行保险定增与宽基 ETF 天量托底、ChatGPT/Codex 声音生成与腾讯 Hy4.1 flash、美军拟撤中东兵力（未证实）与俄乌三轮停火分歧。`
     try {
       if (navigator.clipboard?.writeText) await navigator.clipboard.writeText(text)
       else await new Promise<void>((resolve, reject) => {
@@ -778,7 +789,7 @@ export default function App() {
               <span className="edition-time">{D.edition?.time || '行情更新 10:39 · 北京时间'}</span>
             </div>
             {/* 【首屏版本说明·12-25 早间版】可改版本性质与行情截止时点；不虚构未收盘数据的规则不可删 */}
-            <div className="meta">版本：<strong>早间版（圣诞节）</strong> · 生成日期 2026-12-25（北京时间）｜行情截止：人民币为 12-25 09:15 官方中间价 6.7004（升 36bp，MOP 官方 1.2054；10:40 离岸 6.6799/−0.42% 与中间价分层）；A 股为 10:55 盘中快照（沪指 3,575.10/−0.24%、深成指 −0.97%、创业板 −1.13%，非收盘），港股 12-25 全天休市、最近收盘为 12-24 半日市恒指 22,697.41/+0.46%；美股为 12-24 平安夜提前收盘定稿（纳指 25,187.15/+0.63%、标普 7,430.93/+0.71%、费半 −0.90%），12-25 圣诞节全天休市不虚构新收盘；现货金 02:45 假期最后有效快照 3,636.76、美元 10:40 报 106.13 均为带时点快照；12-24 21:30 无初请发布，下次为 12-31 21:30</div>
+            <div className="meta">版本：<strong>晚间版（圣诞节）</strong> · 生成日期 2026-12-25（北京时间）｜行情截止：人民币为 12-25 09:15 官方中间价 6.7004（升 36bp，晚间沿用不重算；MOP 官方 1.2054；20:31 离岸 6.6799/−0.42% 与中间价分层）；A 股为 12-25 收盘定稿（沪指 3,557.74/−0.72%、深成指 −1.60%、创业板 −2.18%、科创50 −2.25%，成交约 1.23 万亿），港股 12-25 全天休市、最近收盘为 12-24 半日市恒指 22,697.41/+0.46%；美股为 12-24 平安夜提前收盘定稿（纳指 25,187.15/+0.63%、标普 7,430.93/+0.71%、费半 −0.90%），12-25 圣诞节全天休市不虚构新收盘；现货金 15:24 假期僵持快照 3,634.34、美元 20:31 报 106.13、BTC 20:11 报 50,343 均为带时点快照；12-28 复市，下次初请 12-31 21:30、FOMC 纪要 12-31 03:00</div>
             <div className="meta">覆盖：汇率矩阵 · 黄金/纳指/标普 · AI · 科技 · 金融市场 · 地缘政治 · 美股七姐妹 · 美国经济数据日历</div>
             <div className="hero-actions">
               <GlassButtonGroup aria-label="首屏快捷导航">
@@ -848,7 +859,7 @@ export default function App() {
             <GlassDialogTitle>本期口径与去重说明</GlassDialogTitle>
             {/* 【口径弹窗·12-25 早间版】可改当期中间价/快照时点/收盘日说明；不虚构未收盘数据与去重红线不可删 */}
             <GlassDialogDescription>
-              早间版口径：人民币为 <strong>12-25 09:15 央行授权 CFETS 官方值 6.7004</strong>（较 12-24 调升 36 基点；MOP 为官方 1.2054 原始口径，未推算；央行官网公告页本次未定位到 12-25 页面，已由 CFETS 官方接口、外管局官方表与上证报/中国经济网/中新网交叉印证；10:40 离岸 USD/CNY 6.6799 −0.42%、美元指数 106.13 −0.19% 为即期快照，与中间价分层不混用）；黄金为 <strong>现货金 XAU/USD</strong>「02:45:00 新浪 hf_XAU 假期最后有效快照 3,636.76，+12.55/+0.35%，昨收 3,624.21 自洽，高 3,662.64/低 3,606.47；金投网 10:27:37 报 3,634.34 但涨跌 0.00% 属假期僵持；东财 12-24 现货收 3,641.58/+0.44%、金十 3,636.99/+0.37%、汇通 3,636.76/+0.35% 为分歧源」，与 RSI Monitor UTC 日收盘序列（12-24 收 3,642.24，单一来源）分开不混用，圣诞假期报价停滞不可冒充实时价；COMEX 期货价仅在金融板块作期货说明；BTC 约 49,400（Gate 09:43 +4.88%/24h；CoinGlass 49,072.8）为带时点值，场外品种不标为收盘价；A 股为 <strong>12-25 10:55 盘中快照</strong>（沪指 3,575.10 −0.24%、深成指 10,376.50 −0.97%、创业板 2,212.83 −1.13%，非收盘），港股 12-25 圣诞全天休市、最近收盘为 12-24 半日市（恒指 22,697.41 +0.46%、12:08 收）；美股为 <strong>12-24 周四平安夜提前收盘定稿</strong>（纳指 25,187.15 +0.63%、标普 7,430.93 +0.71%、道指 50,539.15 +0.86%、费半 9,743.25 −0.90%，成交 104.2 亿股），12-25 全天休市不虚构新收盘；官方 DOL 周报确认 12-24 21:30 无初请发布，最新 18.1 万出自 12-23，下次 12-31 21:30，FOMC 纪要为北京 12-31 03:00。四板块以 <strong>B 机 12-24 晚间版（20:40）</strong>为锚点去重，只写其后新增进展或定稿，同源数据在面板内只出现一次；科技板块仅核验到 14 条、如实标注不足 15 条。
+              晚间版口径：人民币为 <strong>12-25 09:15 央行授权 CFETS 官方值 6.7004</strong>（较 12-24 调升 36 基点，晚间沿用不重算；MOP 为官方 1.2054 原始口径，未推算；中国经济网、上证报、中新网多源一致；20:31 离岸 USD/CNY 6.6799 −0.42%、美元指数 106.13 −0.19% 为即期快照，与中间价分层不混用）；黄金为 <strong>现货金 XAU/USD</strong>「15:24 金投网假期僵持快照 3,634.34，0.00%，日内高 3,662.48/低 3,606.24；东财隔夜欧美 COMEX 3,651.5/+0.91% 与白银 42.81/+2.40% 实为 12-24 13:45 美东收盘延时旧价，westock fuGC 标注 isDelayed」，与 RSI Monitor UTC 日收盘序列（12-24 收 3,642.24，单一来源）分开不混用，圣诞假期报价停滞不可冒充实时成交；COMEX 期货价仅在金融板块作期货说明；BTC CoinGlass 20:11:05 报 50,343.24（+4.21%/24h，站上 5 万美元；24h 爆仓 3.08 亿美元空单占优）为带时点值，场外品种不标为收盘价；A 股为 <strong>12-25 收盘定稿</strong>（沪指 3,557.74 −0.72%、深成指 10,310.05 −1.60%、创业板 2,189.33 −2.18%、科创50 1,234.62 −2.25%、沪深300 3,902.84 −0.68%，734 涨/4786 跌/90 跌停，沪深京成交约 1.23–1.235 万亿；部分媒体写沪指 −0.73%，以行情接口价差 −0.72% 为准），港股 12-25 圣诞全天休市、最近收盘为 12-24 半日市（恒指 22,697.41 +0.46%、12:08 收）；美股为 <strong>12-24 周四平安夜提前收盘定稿</strong>（纳指 25,187.15 +0.63%、标普 7,430.93 +0.71%、道指 50,539.15 +0.86%、费半 9,743.25 −0.90%，成交 104.2 亿股），12-25 全天休市不虚构新收盘；官方 DOL 周报确认 12-24 21:30 无初请发布，最新 18.1 万出自 12-23，下次 12-31 21:30，FOMC 纪要为北京 12-31 03:00，12-28 跨市场复市。四板块与七姐妹、特辑、oracle 以 <strong>A 机 12-25 早间版（10:55）</strong>为锚点去重，只写其后新增进展或收盘定稿，同源数据在面板内只出现一次；四板块本期各核验到 15 条。
             </GlassDialogDescription>
             <GlassDialogFooter>
               <GlassDialogClose variant="solid" value="done">知道了</GlassDialogClose>
@@ -887,7 +898,7 @@ export default function App() {
                   <span className="badge-cn">{D.sections[s.key].length} 条</span>
                 </div>
                 {/* 【板块去重说明·12-25 早间】锚点为 B 机 12-24 晚间版（20:40），角标数量从数据实时读取，可随期更新 */}
-                <div className="legend">按 B 机 12-24 晚间版（20:40）已推送锚点去重，四板块只写其后新增进展或定稿；延续事件仅补新进展，未官宣爆料与单方口径均已在正文标注；科技板块按苹果/国产安卓/鸿蒙与 GPU/显卡、CPU/DCU、操作系统、半导体、旗舰终端分品类，同源事件只在一处出现。<strong>科技板块本期仅核验到 14 条可核验信息，不足 15 条，按规则如实说明、不编造补齐。</strong></div>
+                <div className="legend">按 A 机 12-25 早间版（10:55）已推送锚点去重，四板块只写其后新增进展或 12-25 收盘定稿；延续事件仅补新进展，未官宣爆料与单方口径均已在正文标注；科技板块按苹果/国产安卓/鸿蒙与 GPU/显卡、CPU/DCU、操作系统、半导体、旗舰终端分品类，同源事件只在一处出现。四板块本期各核验到 <strong>15 条</strong>可核验信息，无凑数条目。</div>
                 <div className="item-grid">{D.sections[s.key].map((it: any) =>
                   <NewsItem key={it.idx} it={it} id={`it-${s.key}-${it.idx}`} />)}</div>
               </div>
@@ -912,7 +923,7 @@ export default function App() {
                 <span className="css-note">12-24 平安夜提前收市两连阳，特朗普称将签署芯片出口管制法案令费半尾盘转跌；12-25 全天休市，各卡股价为 12-24 最近收盘</span>
               </div>
               {/* 【七姐妹口径·12-25 早间】股价为 12-24 周四提前收盘；可改当期消息面概述 */}
-              <div className="legend">股价为 <strong>12-24 周四平安夜提前收盘</strong>（美东 13:00＝北京 12-25 02:00；东财/westock/公开行情多源一致），各卡「动态」只写 B 机 12-24 晚间版（20:40）之后的新增进展，延续事件不重复已推送锚点；窗口内无实质本体公告的公司已如实标注。</div>
+              <div className="legend">股价为 <strong>12-24 周四平安夜提前收盘</strong>（美东 13:00＝北京 12-25 02:00；东财/westock/公开行情多源一致），各卡「动态」只写 A 机 12-25 早间版（10:55）之后的新增进展，延续事件不重复已推送锚点；12-25 美股全天休市不虚构新收盘，窗口内无实质本体公告的公司已如实标注。</div>
               <div className="item-grid m7-grid">{D.mag7.map((it: any) =>
                 <NewsItem key={it.idx} it={it} m7 id={`it-m7-${it.idx}`} />)}</div>
             </div>
@@ -944,12 +955,12 @@ export default function App() {
                 <span className="css-label">DATA STATUS</span>
                 <span className="css-pill done"><i className="css-dot" />已公布 <b>{D.cal.filter((r: any) => !r.pending).length}</b> 项</span>
                 <span className="css-pill wait"><i className="css-dot" />待公布 <b>{D.cal.filter((r: any) => r.pending).length}</b> 项</span>
-                {/* 【12-22 A机本期可见排版优化｜本周关键胶囊】保留结构与类名，12-25 早间版只换当期文案，
-                    读者不逐行扫描日历即可先看到 12-24 无初请发布、12-25 圣诞休市与 12-31 初请/FOMC 纪要。
+                {/* 【12-22 A机本期可见排版优化｜本周关键胶囊】保留结构与类名，12-25 晚间版只换当期文案，
+                    读者不逐行扫描日历即可先看到 12-25 圣诞休市与 12-28 复市、12-31 初请/FOMC 纪要。
                     复用既有 .css-pill/.css-dot 纯 CSS 类：999px 圆角、四周细描边（非左侧竖条）、等宽数字、
                     语义色圆点只区分信息类型不表示涨跌、无动画、无 WebGL、窄屏自动换行。B 机保留结构只换文案。 */}
-                <span className="css-pill wait"><i className="css-dot" />本周关键 <b>12-25 休市 · 12-31 初请与纪要</b></span>
-                <span className="css-note">官方 DOL 周报确认 12-24 21:30 无初请发布；最新初请 18.1 万出自 12-23 21:30，下次 12-31 21:30；FOMC 纪要为北京时间 12-31 03:00（B 机 12-24 晚间版「12-30 03:00」系时区错位，本期更正）</span>
+                <span className="css-pill wait"><i className="css-dot" />本周关键 <b>12-28 复市 · 12-31 初请与纪要</b></span>
+                <span className="css-note">官方 DOL 周报确认 12-24 21:30 无初请发布；最新初请 18.1 万出自 12-23 21:30，下次 12-31 21:30（预期 18.5 万）；FOMC 纪要为北京时间 12-31 03:00；12-25 欧美港休市，12-28 起恢复常规数据</span>
               </div>
               <div className="card table-scroll cal-scroll">
                 <table className="cal">
@@ -970,7 +981,7 @@ export default function App() {
         <footer>
           <div className="glass-card css-panel foot-card">
             {/* 【页脚·12-25 早间】可改当期口径文字；涨绿跌红、不虚构未收盘数据的规则不可删 */}
-            <strong>口径与去重说明</strong>｜人民币为 12-25 09:15 官方中间价 6.7004（较 12-24 升 36bp；MOP 官方 1.2054 原始口径），10:40 离岸即期 6.6799（−0.42%）与中间价分层；黄金为现货金 XAU/USD「02:45:00 假期最后有效快照 3,636.76、+0.35%」，与 RSI Monitor UTC 日收盘序列（12-24 收 3,642.24，单一来源）分开不混用；美元 10:40 报 106.13（−0.19%）、BTC 约 49,400（+4.88%/24h）为带时点快照；折线颜色按区间首末涨跌自动计算（涨绿跌红）。A 股为 12-25 10:55 盘中快照（沪指 3,575.10 −0.24%，非收盘），港股 12-25 圣诞休市、最近收盘为 12-24 半日市恒指 22,697.41（+0.46%）；美股为 12-24 平安夜提前收盘定稿（纳指 +0.63%、标普 +0.71%、费半 −0.90%），12-25 全天休市不虚构新收盘，12-24 21:30 无初请发布。所有数值源自 12-25 早间核验稿，以 B 机 12-24 晚间版（20:40）为锚点只写新增或定稿，同源数据在面板内只出现一次；科技板块仅 14 条、如实标注不足 15 条。<br />
+            <strong>口径与去重说明</strong>｜人民币为 12-25 09:15 官方中间价 6.7004（较 12-24 升 36bp，晚间沿用不重算；MOP 官方 1.2054 原始口径），20:31 离岸即期 6.6799（−0.42%）与中间价分层；黄金为现货金 XAU/USD「15:24 假期僵持快照 3,634.34、0.00%」，与 RSI Monitor UTC 日收盘序列（12-24 收 3,642.24，单一来源）及东财 COMEX 12-24 延时旧价 3,651.5 分开不混用；美元 20:31 报 106.13（−0.19%）、BTC 20:11 报 50,343.24（+4.21%）为带时点快照；折线颜色按区间首末涨跌自动计算（涨绿跌红）。A 股为 12-25 收盘定稿（沪指 3,557.74 −0.72%、创业板 −2.18%，成交约 1.23 万亿），港股 12-25 圣诞休市、最近收盘为 12-24 半日市恒指 22,697.41（+0.46%）；美股为 12-24 平安夜提前收盘定稿（纳指 +0.63%、标普 +0.71%、费半 −0.90%），12-25 全天休市不虚构新收盘，12-28 跨市场复市。所有数值源自 12-25 晚间核验稿，以 A 机 12-25 早间版（10:55）为锚点只写新增或收盘定稿，同源数据在面板内只出现一次；四板块各 15 条。<br />
             <strong>技术说明</strong>｜本版为 React 19 + Vite 8 + Tailwind v4 工程，玻璃控件与卡片使用 bilalgursen/liquid-glass 官方组件（逐字复制，WebGL2 真实折射引擎）；浅色光斑背景让玻璃透色，无 WebGL2 时自动降级为 CSS 外观。
           </div>
         </footer>
