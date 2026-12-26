@@ -18,7 +18,7 @@
 ## 0b. 周末版口径与结构
 
 - 周六日无新 CFETS 中间价与美股收盘：人民币沿用周五官方中间价并标注；A/H 与美股用周五收盘、明示休市**不虚构收盘**；黄金带刷新时间戳快照（源刷新约 1–3 分钟、非逐笔秒级）与 RSI Monitor UTC 日收盘序列分列；BTC 等场外连续品种给最新价 + 来源时点。
-- `.weekend-notice` 位于行情带与焦点条之间：淡琥珀磨砂胶囊 + 圆点标签「周末休市 · WEEKEND」+ 时点 chip，纯 CSS 无竖条/动画，工作日由 edition.label 门控隐藏；周日可加 `.wn-day`。
+- `.weekend-notice` 位于行情带与焦点条之间：淡琥珀磨砂胶囊 + 圆点标签「周末休市 · WEEKEND」+ 时点 chip，纯 CSS 无竖条/动画，工作日由 edition.label 门控隐藏；周日可加 `.wn-day`。12-26 新增「周末双口径对照条」（复用 `.cal-status-strip`/`.css-pill`，edition 门控）前置现货金快照 vs RSI 日收盘、官方中间价 vs 场外 BTC 两组对照，勿删结构。
 - 周末取数先定休市口径再检索，周五收盘三源核验；矛盾/未证实条目（如「黄仁勋辞职」「巴菲特去世」）剔除并说明；未官宣消息显式标注。
 - 长假复市日须按日历与周末复核（12-25 圣诞节后 12-26/27 为周末，A/H/美股同步复市为 12-28，勿写成 12-26）；build / 三宽 QA 是否执行以当期明确指令为准（12-24「取消验证」流程与 12-25 明确要求 build+QA 并存时不自行省略）。
 
@@ -61,6 +61,8 @@
 ## 5. 工程红线与发布
 
 - `data.json` 原文 HTML 逐字保留；新增文字一律加中文注释说明「可写什么/可改什么」。
+- **oracle 生成脚本辅助函数**：`reports[].watch` 必须是四元组数组（`App.tsx` 按 `wt[0..3]` 渲染），`probRows` 四组三元组、`subs` 三组三元组；用 `｜` 分隔四列、`；` 分隔四行解析字符串时须断言 `len==4`，并断言四情景百分比合计 100%。
+- **本地与远端提交边界不同但 tree 全等**：`git rev-parse HEAD^{tree}` 与 `origin/main^{tree}` 相等时用 `git reset --mixed origin/main` 对齐指针、保留工作区改动，勿用 `--hard`（会覆盖当期未提交内容）。
 - **换期生成脚本不得从 `D={}` 重建全部顶层字段**（白屏根因）：`fx`（9×9）与 `chartData`（sp/ix/au 日收盘序列）必须从上期定稿继承；生成后断言 `sorted(D.keys())` 至少含 `cal/edition/fx/chartData/mag7/oracle/quotes/sections/special`，并断言 `dates/values/changes` 等长。不得用快照覆盖日收盘序列。12-24 补充：残留断言须用「早间版 · MORNING」「行情更新 11:00」等版本标识串，勿用裸「早间版」（合法去重语境如「早间版之后」会误报）；`oracle` 继承后除 `time/probRows/conclusion` 外，还须同步刷新 `subtitle/path/logic/divergence/subs/upside/downside/watch` 与 `layers[].rows[].data`，否则上期快照数值会残留在信号行里。
 - **oracle 结构铁律**：`reports[].layers[]` 必须含 `name`（「第N层 · 标题」）、`desc`、`rows[{sig,data,meaning}]`；误用 `n/data/read` 会 `rows.map` 抛 TypeError 白屏。
 - **来源链接红线**：绝不编造占位 URL；每条来源须真实可点击且主题匹配。微信周报类链接常被隐藏不可引用，应逐条检索真实源替换，按「(旧链接, 标签文字)」精确替换并断言占位串残留=0。禁 http 链接。

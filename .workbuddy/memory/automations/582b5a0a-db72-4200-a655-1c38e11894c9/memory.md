@@ -42,3 +42,12 @@
 - 提交：源码 `7fe4520`、Pages `210e2d0`，均 push 成功；Pages Actions run `50579576531` 04:13 UTC 构建 success，线上首屏引用 `index-DVCy7GGH.js` / `index-CPD2wNPf.css`，三资源 HTTP 200（旧资源 `index-BLllinBZ.js` / `index-AePVOnHA.css` 已 404）。
 - 资源号：构建 `index-DVCy7GGH.js` / `index-CPD2wNPf.css` / `sheet-presentation-DPMSbfrd.js`。
 - 下次注意：工作日早间 edition 改回 morning/label「早间版 · MORNING」、title/meta 换期、改写或隐藏 `.weekend-notice`（含 `.wn-day`/`.wn-next`）；勿回退 wn-next、周日 DAY 2、现货金口径修正与三处 `.cal-status-strip`；上期未收到有效反馈，下期继续两层问卷。
+
+## 2026-12-26（周六）12:00 触发 — 周末版 DAY 1
+
+- 结果：成功。去重锚点=B 机 12-25 晚间版（20:35）；`git fetch` 后本地与远端 `2 2` 分叉但 tree 全等（同内容异 Hash），用 `git reset --mixed origin/main` 对齐指针并保留工作区。
+- 口径：周末休市——中间价沿用 12-25 官方 6.7004；A 股用 12-25 收盘（沪指 3,557.74 −0.72%），港股 12-24 半日市收 22,697.41（+0.46%），美股用 12-24 平安夜提前收盘（纳指 25,187.15 +0.63%、标普 7,430.93 +0.71%），明示 12-25 圣诞与 12-26/27 周末休市、不虚构 12-25 周五收盘；现货金 05:57:40 带秒停盘快照 3,634.34 与 RSI 12-24 日收 3,642.24、COMEX 3,651.50 分列；BTC 11:39 报 49,450.2（场外连续）。
+- 可见优化：周末提示条下方新增「周末双口径对照条」（复用既有纯 CSS 类、edition 门控、零新增 CSS），前置现货金快照 vs 日收盘序列、官方中间价 vs 场外 BTC 两组对照；`.wn-day` 改「周六版 · DAY 1」、`.wn-next` 改「下周一 12-28 恢复交易」。
+- QA：`npm run build` + `scripts/qa_weekend_1226.py` 三宽 1440/820/390 全 PASS（overflow0/隐藏溢出0/errors0/主体67/日历18 pending18/报价3/特辑4/oracle3/行情带8枚 em.closed/五胶囊时点条/周六 DAY 1+双口径对照条）；资源号 `index-CyumGoi0.js` / `report-data-DC0-wQgY.js` / `index-FbClusLn.css`。
+- 踩坑：生成脚本 `R()` 签名与调用参数不匹配，且 `oracle.watch` 须为四元组数组（App.tsx 按 `wt[0..3]` 渲染），已改为从 `｜`/`；` 分隔串解析并加断言。
+- 下次注意：工作日早间 edition 改回 morning/label「早间版 · MORNING」、title/meta 换期；双口径对照条与周末提示条均由 edition 门控自动隐藏，勿删结构；勿回退 B 机 `.reopen-grid` 三节点横排与 A 机「速览·双值」；上期未收到有效反馈，下期继续两层问卷。
