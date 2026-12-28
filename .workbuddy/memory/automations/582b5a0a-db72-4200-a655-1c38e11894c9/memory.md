@@ -50,4 +50,15 @@
 - 可见优化：周末提示条下方新增「周末双口径对照条」（复用既有纯 CSS 类、edition 门控、零新增 CSS），前置现货金快照 vs 日收盘序列、官方中间价 vs 场外 BTC 两组对照；`.wn-day` 改「周六版 · DAY 1」、`.wn-next` 改「下周一 12-28 恢复交易」。
 - QA：`npm run build` + `scripts/qa_weekend_1226.py` 三宽 1440/820/390 全 PASS（overflow0/隐藏溢出0/errors0/主体67/日历18 pending18/报价3/特辑4/oracle3/行情带8枚 em.closed/五胶囊时点条/周六 DAY 1+双口径对照条）；资源号 `index-CyumGoi0.js` / `report-data-DC0-wQgY.js` / `index-FbClusLn.css`。
 - 踩坑：生成脚本 `R()` 签名与调用参数不匹配，且 `oracle.watch` 须为四元组数组（App.tsx 按 `wt[0..3]` 渲染），已改为从 `｜`/`；` 分隔串解析并加断言。
+- 提交与线上复核：源码 `598d8c2`、Pages `6fc17dc` 均 push 成功，工作区干净；Pages Actions `51895310219` 构建 success，线上首屏资源号与 `docs/index.html` 一致（`index-CyumGoi0.js` / `report-data-DC0-wQgY.js` / `index-FbClusLn.css` 均 HTTP 200），title 为 2026-12-26 周末版。
 - 下次注意：工作日早间 edition 改回 morning/label「早间版 · MORNING」、title/meta 换期；双口径对照条与周末提示条均由 edition 门控自动隐藏，勿删结构；勿回退 B 机 `.reopen-grid` 三节点横排与 A 机「速览·双值」；上期未收到有效反馈，下期继续两层问卷。
+
+## 2026-12-27（周日）12:00 触发 — 周末版 DAY 2
+
+- 结果：成功。去重锚点=B 机 12-26 周末版（12:00，源码 `598d8c2` / Pages `6fc17dc`）；四板块各 15、七姐妹 7、日历 18（18 待公布）、特辑 4×4、oracle 3×4 层概率各 100%。
+- 口径：周末休市——中间价沿用 12-25 官方 6.7004；A 股 12-25 收 3,557.74（−0.72%），港股 12-24 半日市收 22,697.41（+0.46%），美股 12-24 平安夜提前收（纳指 25,187.15 +0.63%、标普 7,430.93 +0.71%、标普 438 只上涨创年内纪录、费半全周 −4.40%），明示 12-25 圣诞与 12-26/27 周末休市、不虚构 12-25 周五收盘；现货金 00:44:39 UTC 带秒停盘快照 3,636.99（0.00%）与 RSI 12-24 日收 3,642.24、COMEX 3,631.10 分列；BTC 11:44:05 报 49,279.50（−0.43%/24h，场外连续）。
+- 可见优化：在「周末双口径对照条」下方新增「周日增量 · 三组进展」纯 CSS 胶囊条（4 枚胶囊前置 AI/具身、终端/鸿蒙、宏观/政策与地缘增量及去重锚点）；`.wn-day` 改回「周日续更 · DAY 2」，`.wn-next` 保留「12-28 恢复交易」；零新增 CSS、edition 门控。
+- QA：`npm run build` + `scripts/qa_weekend_1227.py` 三宽 1440/820/390 全 PASS（overflow0/隐藏溢出0/errors0/主体67/日历18/报价3/特辑4/oracle3/10 条状态条 36 胶囊/行情带 8 枚 em.closed/周日 DAY 2/双口径对照与周日增量条）；资源号 `index-C1JE7bpD.js` / `report-data-DufGiugB.js` / `index-FbClusLn.css`。
+- 提交与线上复核：`github.com:443` 不可达，本地两次提交 `39f79d6` / `63cb79c` 经 `scripts/gh_rest_push_1227.py`（Git Data API，支持删除旧 assets）推到远端 `1877777b`（源码）/ `b78c534d`（Pages），tree 与本地相等；线上 Pages title 与三项资源号一致且 HTTP 200。
+- 踩坑：生成脚本 FIN 初版仅 14 条，补入大宗商品分口径条目后通过断言；REST 兜底枚举中文路径须加 `git -c core.quotePath=false`；删除项在 tree items 传 `"sha": None`。
+- 下次注意：网络恢复后 `git fetch` + `git reset --mixed origin/main` 对齐本地指针；工作日早间 edition 改回 morning/label「早间版 · MORNING」、title/meta 换期；周末提示条、双口径对照条与周日增量条均 edition 门控自动隐藏勿删；勿回退 `.reopen-grid` 与「速览·双值」；上期未收到有效反馈，下期继续两层问卷。
