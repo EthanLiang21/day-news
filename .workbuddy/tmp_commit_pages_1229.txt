@@ -1,0 +1,8 @@
+[B机同步] 12-29 工作日晚间版：A/H收盘定稿 + 晚间四态等分栅格 · Pages 同步
+### [2026-12-29（周二）· 晚间版 · 21:35 窗口]
+- 改动文件：docs/（Pages 同步：先 rm -rf docs/assets 再 cp -r dist/index.html dist/assets docs/，写入本期 6 个分块 index-DUJQaT7C.js / report-data-CElu9SHo.js / index-CrbF9sEi.css / glass-engine-CcWJM3kF.js / react-vendor-D8aMURDG.js / rolldown-runtime-BLXQ4ufn.js；docs/index.html 同步为 12-29 晚间版）。源码已在前一提交 c2b91d9 推送。
+- 可见小更新：把B机「定稿与盘前」四态对照条升级为桌面四列等分栅格（1440四列/820两列/390单列，纯CSS四周细描边、无左侧竖条/动画/WebGL、.theme-night门控早间自动隐藏）；完整保留A机12-29五项修订（6分块全量、统一.legend只渲染1次、报价去重与.oracle-tbl fixed、特辑16条与正文独立且不恢复4组已删条带、七姐妹股价驱动优先与2胶囊风向条）与全部既有UI基线。
+- 数据口径：沿用12-29 09:15央行授权CFETS官方中间价6.7002（晚间不重算，MOP官方1.2057），21:35在岸6.6722/离岸6.6735、DXY 106.47；A股12-29收盘沪指3,562.50 +0.25%、深成指+0.42%、创业板+0.23%，港股恒指22,496.09 +0.50%、恒科+0.48%；美股沿用12-28真实收盘（纳指25,090.63 −0.38%、标普7,418.97 −0.16%），22:30开盘前不虚构当日收盘、仅列盘前期指；现货金21:35:01带秒快照3,597.64（+0.11%）与RSI UTC 12-28日收3,609.38及COMEX期货严格分列；BTC 48,894.4（场外连续不标收盘价）。涨绿跌红。
+- 去重锚点：以A机12-29早间版（10:54，bdc56cb）为锚点，只写其后新增或收盘定稿；四板块各15、七姐妹7、日历17（16待公布）、特辑4×4与正文事件层面独立、oracle三报告概率各100%；fx 9×9与chartData继承上期，跨板块同源事实只在一处主叙。
+- 验证结论：npm run build通过、Chrome headless --dump-dom三宽1440/820/390全PASS（overflow=0、隐藏溢出=0、脚本错误=0、主体67、七姐妹7、日历17/16待公布、报价3、特辑4、oracle3、8枚em.closed、时点条5胶囊、theme-night、晚间徽章/meta/title、.evening-status四列/两列/单列、A机.reopen-grid四列/窄屏单列、统一.legend=1、.oracle-tbl fixed、无单侧竖条）；docs/assets 6 分块与 dist/assets 逐字节一致，Pages重建延迟20~55s，首次查到旧资源号属正常。
+- A机需注意：①下期早间edition改回morning+label「早间版 · MORNING」、title/meta换期，焦点卡高光线与本期.evening-status由.theme-night门控自动隐藏、勿删结构；②勿回退A机12-29五项修订与本期四态等分栅格及全部既有UI基线；③22:30美股开盘前不虚构新收盘；④现货金带秒快照、RSI UTC 12-28日收、COMEX期货严格分列；⑤oracle layers须含name/desc/rows[{sig,data,meaning}]并同步刷新watch，probRows合计100%；⑥依赖基线@ui-sdk 0.1.0-beta.26勿降回；⑦同步只留今明两天（12-29+12-28）；⑧同源变更原地更新不另开版本；⑨build/QA是否执行以当期指令为准。
