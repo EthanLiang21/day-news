@@ -1,0 +1,10 @@
+[B机同步] 12-27 周末版 DAY 2：周日增量三组进展 + 周末双口径分列 · Pages 同步
+
+### [2026-12-27（周日）· 周末版 · 12:00 窗口]
+
+- 改动文件：src/data.json、src/App.tsx、index.html、双机更新同步.md、scripts/gen_weekend_1227.py、scripts/patch_app_weekend_1227.py、scripts/qa_weekend_1227.py、scripts/make_qa_1227.py、dist/（本页为 Pages 同步提交，仅更新 docs/index.html 与 docs/assets）
+- 可见小更新：在「周末双口径对照条」下方新增「周日增量 · 三组进展」纯 CSS 胶囊条（4 枚胶囊前置 12-26 12:00 之后的 AI 编码/具身、终端/鸿蒙、宏观/政策与地缘两面增量，末尾明示去重锚点）；复用既有 .cal-status-strip/.css-pill/.css-note、零新增 CSS、edition 门控、无左侧竖条/动画/WebGL、窄屏自动换行。完整保留 12-26「周末双口径对照条」、12-25 .reopen-grid、A 机「速览·双值」、B 机「口径四态」、周末提示条 wn-day/wn-next、.q-badge.settled/.live、.tape-item em.closed、.ss-focus/.settled/.closed、β.26 基线。
+- 数据口径：周末休市——人民币沿用 12-25 09:15 官方中间价 6.7004；A 股 12-25 收盘 3,557.74（−0.72%）、港股 12-24 半日市收 22,697.41（+0.46%）、美股 12-24 平安夜提前收盘（纳指 25,187.15 +0.63%、标普 7,430.93 +0.71%），12-25 圣诞与 12-26/27 周末休市不虚构新收盘；现货金 12-27 00:44:39 UTC 带秒停盘快照 3,636.99（0.00%）与 RSI 12-24 日收 3,642.24、COMEX 3,631.10 严格分列；BTC 12-27 11:44:05 报 49,279.50（−0.43%/24h，场外连续不标收盘价）。涨绿跌红（BTC 跌红）。
+- 去重锚点：以 B 机 12-26 周末版（12:00，598d8c2 / 6fc17dc）为锚点，四板块各 15 条只写 12-26 12:00 之后的新增与下周展望；七姐妹 7、日历 18（18 待公布）、特辑 4×4、oracle 3×4 层概率各 100%；fx 9×9 与 chartData 继承上期定稿。
+- A机需注意：下期早间 edition 改回 morning + label「早间版 · MORNING」、title/meta 换期；周末提示条、「周末双口径对照条」与「周日增量」均由 edition 门控自动隐藏，勿删结构；勿回退 .reopen-grid 与「速览·双值」；12-28 才是三地同步复市日；oracle layers 必须 name/desc/rows[{sig,data,meaning}] 且换期同步刷新；依赖基线 @ui-sdk 0.1.0-beta.26 勿降回。
+- 验证结论：npm run build 通过（index-C1JE7bpD.js / report-data-DufGiugB.js / index-FbClusLn.css）；Chrome headless --dump-dom 三宽 1440/820/390 全 PASS（overflow=0、隐藏溢出=0、errors=0、主体 67、七姐妹 7、日历 18/18、报价 3、特辑 4、oracle 3、10 条状态胶囊条 36 枚胶囊、行情带 8 枚 em.closed、时点条 5 胶囊含 focus/settled/closed、周日 DAY 2、双口径对照与周日增量条、现货金 3,636.99、BTC 49,280、无单侧竖条）；数据/补丁脚本硬断言全通过。
