@@ -214,7 +214,7 @@ function OracleSection() {
 
 function NewsItem({ it, m7 = false, id }: { it: any; m7?: boolean; id?: string }) {
   const fields: [string, string, string?][] = m7
-    ? [['最新行情', it.quote], ['重要动态', it.news], ['解读', it.read]]
+    ? [['最新行情', it.quote], ['股价催化与重要动态', it.news], ['解读', it.read]]
     : [['事件摘要', it.summary, 'hd-keep'], ['关注原因', it.why], ['潜在影响', it.impact]]
   /* 【七姐妹·logo 化】去掉 01~07 序号，换成公司 logo 徽章并放大突出；背景另有虚化同款 logo */
   const brand = m7 ? (M7_LOGO[String(it.idx).padStart(2, '0')] || '') : ''
@@ -917,19 +917,14 @@ export default function App() {
               <div className="block-hd">
                 <span className="block-num">⑥</span><h2>美股七姐妹</h2><span className="badge-cn">7 家</span>
               </div>
-              {/* 【12-22 B机新增｜美股七姐妹风向胶囊条】保留结构与类名，12-28 晚间版只换当期文案，
-                  读者无需逐卡翻看即可先看到 12-24 最近收盘与 12-28 盘前七姐妹普遍回调、苹果逆势翻红。复用既有 .cal-status-strip/.css-pill 纯 CSS 类：
-                  999px 圆角、四周细描边（非左侧竖条）、等宽数字、语义色圆点只区分信息类型不表示涨跌、无动画、无 WebGL、窄屏自动换行。
-                  可写/可改：胶囊中的收盘数值与风险提示。 */}
+              {/* 【七姐妹风向胶囊条】复用 .cal-status-strip/.css-pill 纯 CSS，只放一句方向概览，换期只改当期文案 */}
               <div className="cal-status-strip" role="note">
                 <span className="css-label">隔夜风向</span>
                 <span className="css-pill wait"><i className="css-dot" />七姐妹 <b>12-28 六跌一平（英伟达 +0.01% 唯一收涨）</b></span>
-                <span className="css-pill wait"><i className="css-dot" />跌幅居前 <b>特斯拉 −1.95% · Meta −1.06% · 谷歌 −0.94%</b></span>
-                <span className="css-pill done"><i className="css-dot" />相对抗跌 <b>亚马逊 −0.06% · 苹果 −0.55% · 微软 −0.62%</b></span>
-                <span className="css-note">股价为 12-28 美东周一真实收盘定稿；B 机 12-28 盘前所报苹果 +0.55%、英伟达 −2.78%、特斯拉 −2.25% 均为盘前非收盘价，不作收盘价</span>
+                <span className="css-pill done"><i className="css-dot" />跌幅居前 <b>特斯拉 −1.95% · Meta −1.06% · 谷歌 −0.94%</b></span>
               </div>
-              {/* 【七姐妹口径·12-28 晚间】股价为 12-24 提前收盘；各卡动态只写 12-28 10:55 之后新增，可改当期消息面概述 */}
-              <div className="legend">股价为 <strong>12-28 周一真实收盘定稿</strong>（新华社与东方财富/中国基金报多源一致），各卡「动态」只写 B 机 12-28 晚间版之后新增进展，与正文同源的公司事件以交叉引用代替复述；谷歌与 Meta 窗口内无本体重大公告已如实标注；盘前涨跌不作为收盘价。</div>
+              {/* 【七姐妹口径·12-29 股价驱动优先】每家以收盘表现与影响股价的核心催化为主，其余重要动态一句话带过；换期只改本句口径 */}
+              <div className="legend">股价为 <strong>12-28 美东周一真实收盘定稿</strong>（盘前涨跌不作收盘价）；每家聚焦影响股价的核心催化，其余重要动态仅一句带过，与正文同源事件以交叉引用代替复述。</div>
               <div className="item-grid m7-grid">{D.mag7.map((it: any) =>
                 <NewsItem key={it.idx} it={it} m7 id={`it-m7-${it.idx}`} />)}</div>
             </div>
