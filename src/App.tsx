@@ -214,7 +214,7 @@ function OracleSection() {
 
 function NewsItem({ it, m7 = false, id }: { it: any; m7?: boolean; id?: string }) {
   const fields: [string, string, string?][] = m7
-    ? [['最新行情', it.quote], ['股价催化与重要动态', it.news], ['解读', it.read]]
+    ? [['最新行情', it.quote], ['股价催化', it.news], ['解读', it.read]]
     : [['事件摘要', it.summary, 'hd-keep'], ['关注原因', it.why], ['潜在影响', it.impact]]
   /* 【七姐妹·logo 化】去掉 01~07 序号，换成公司 logo 徽章并放大突出；背景另有虚化同款 logo */
   const brand = m7 ? (M7_LOGO[String(it.idx).padStart(2, '0')] || '') : ''
