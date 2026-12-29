@@ -271,7 +271,7 @@ function SpecialSection() {
           <span className="css-pill done"><i className="css-dot" />美国 <b>暖冬气价 · 营收与并购</b></span>
           <span className="css-pill done"><i className="css-dot" />亚太 <b>防务问责 · 制造业与银行</b></span>
           <span className="css-pill wait"><i className="css-dot" />世界 <b>气候应急 · 网安与航运</b></span>
-          <span className="css-note">16 条与正文 60 条完全独立，不复用同一事件；其中 2 条为午后新增并已标注真实时间</span>
+          <span className="css-note">四分类各 4 条独立纵深，见下方卡片</span>
         </div>
         {/* 【特辑·分类切换】官方液态玻璃滑片；只渲染一个 GlassTabs，不随条目增长 */}
         <div className="special-tabs">
