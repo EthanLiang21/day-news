@@ -346,47 +346,47 @@
   "special": {
     "tag": "晚间特辑",
     "title": "12月29日 · 跨年交易周主线纵深",
-    "intro": "跨年交易周首个工作日，四条主线纵深展开：人民币中间价调升与美股收盘定稿构成跨年定价基准，AI 编码智能体与具身智能在窗口内密集迭代，终端与算力沿系统、芯片、存储多线推进，古巴断交、安理会紧急会议与国债拍卖需求共同牵动风险偏好。本特辑按「国内 / 美国 / 亚太 / 世界」提供纵深角度，与四板块同源事实不重复计入，具体数字与来源见正文对应条目。",
+    "intro": "跨年交易周首个工作日，四组独立纵深观察：关税与金融立法、能源与药企并购、日本防务与制造业、气候应急与全球航运。本期特辑 16 条与正文 60 条完全独立、不复用同一事件，其中 14 条落在早间窗口，2 条为午后新增并已标注真实时间。",
     "cats": [
       {
         "label": "国内",
         "region": "CHINA",
         "hue": "teal",
         "key": "cn",
-        "headline": "Codex Cloud 手机预览与混元 Hypa 同日推进，腿式机器人出口管制落地，词元工厂与具身融资双线扩张",
-        "lead": "编码智能体底座、具身融资与出口管制同日落地，国内 AI 从能力竞赛转向场景交付与合规。",
+        "headline": "关税暂定税率与金融法三审同日推进，长协与国产化装置落地",
+        "lead": "关税暂定税率、适当性管理前移与长协/国产化投产，勾出产业链降本与合规收紧的两条线。",
         "items": [
           {
-            "tag": "",
-            "title": "Hypa 的「Harness 复用」路线：编码智能体如何成为具身智能的通用底座",
-            "summary": "腾讯混元 12-28 22:47 的 Hypa 没有另造机器人专用系统，而是固定 Claude Code、Codex 的 Agent Harness，仅以五个接口接入物理世界并隐藏仿真器特权信息。这条路线把编码智能体直接复用为具身评测底座，完整训练与基准数据见 AI 板块 #02。",
-            "impact": "把「Environment Scaling」变成可由 Coding Agent 自动搭场景、写判分代码的工程流水线，若开源统一 RUA 框架落地，将重塑具身评测与训练基建的分工。",
-            "source": "<a href=\"https://www.ithome.com/1/048/787.htm\" target=\"_blank\" rel=\"noopener\">IT之家</a>、<a href=\"https://hy.tencent.com/research\" target=\"_blank\" rel=\"noopener\">腾讯混元</a>",
-            "time": "2026-12-28 22:47"
+            "title": "2027年关税调整方案对936项商品实施进口暂定税率",
+            "tag": "关税政策",
+            "summary": "国务院关税税则委员会12月28日发布《2027年关税调整方案》，自2027年1月1日起对936项商品实施低于最惠国税率的进口暂定税率，重点降低燃料电池用气体扩散层等关键零部件、天青石与含铌铁合金等矿产资源品及饲料用虾粉、柠檬油、粗甘油等生产原料关税，并增列钠离子蓄电池、抹茶、一体式智能坐便器等本国子目；来源：[新华财经](https://m.cnfin.com/hg-lb/zixun/20261229/4514969_1.html)。",
+            "impact": "以暂定税率定向压低先进制造关键投入与资源品成本，比全面降税更精准地服务于产业链补短板与绿色转型。",
+            "source": "[新华财经](https://m.cnfin.com/hg-lb/zixun/20261229/4514969_1.html)",
+            "time": "2026-12-29 07:30"
           },
           {
-            "tag": "",
-            "title": "蚂蚁灵波 60 亿元 A 轮：「通用大脑」独立成层的资本验证",
-            "summary": "12-29 10:40 蚂蚁灵波完成 60 亿元 A 轮，资金指向具身原生基础模型与工业场景交付；资本正在为「通用大脑」独立成层定价，但技术范式尚未收敛。融资细节与落地伙伴见 AI 板块 #03。",
-            "impact": "与本体厂形成分工：模型层靠规模化数据与通用能力摊薄研发，本体/集成层负责工位交付；后续看点是单点场景能否复用为可复制的行业解决方案，而非依赖资本输血。",
-            "source": "<a href=\"https://www.sfccn.com/2026/12-29/4MMDE0MDdfMjM1MzY4MQ.html\" target=\"_blank\" rel=\"noopener\">21世纪经济报道·南方财经网</a>",
-            "time": "2026-12-29 10:40"
+            "title": "金融法草案三审稿明确推介也须遵守适当性管理",
+            "tag": "金融立法",
+            "summary": "金融法草案12月28日提请十四届全国人大常委会第二十六次会议三次审议，三审稿将“推介”金融产品和服务纳入客户适当性管理要求，禁止以误导、欺诈方式营销，要求市场参与主体“及时”履行信息披露义务，并按金融消费者、投资者的经验与专业能力实行分类保护；来源：[新华财经](https://m.cnfin.com/hg-lb/zixun/20261229/4514969_1.html)。",
+            "impact": "把约束从销售成交环节前移到推介环节并分层设责，将改变金融机构理财与投顾的合规流程和客群划分方式。",
+            "source": "[新华财经](https://m.cnfin.com/hg-lb/zixun/20261229/4514969_1.html)",
+            "time": "2026-12-29 07:30"
           },
           {
-            "tag": "",
-            "title": "腿式机器人出口管制落地首日：量产领先之后的合规账",
-            "summary": "商务部、海关总署 2026 年第 63 号公告自 12-29 零时实施，按重量、速度与关节扭矩等参数划线并覆盖操作系统、仿真与灵巧手等技术。中国机器人产业由此进入「合规卖全球」阶段；具体参数与海外收入影响见 AI 板块 #04。",
-            "impact": "这是中国机器人产业从「能不能造」进入「能不能合规卖全球」的分水岭；许可审批节奏将直接影响头部厂商海外订单交付，民用轻型与科研教育产品基本不受波及。",
-            "source": "<a href=\"https://exportcontrol.mofcom.gov.cn/article/hgfw/lywxcx/gzqd/202612/1344.html\" target=\"_blank\" rel=\"noopener\">商务部出口管制信息网</a>、<a href=\"https://m.cls.cn/detail/2549864\" target=\"_blank\" rel=\"noopener\">财联社</a>",
-            "time": "2026-12-29 09:03"
+            "title": "天赐材料锁定宁德时代三年225万吨电解液长协",
+            "tag": "产业长协",
+            "summary": "天赐材料12月28日晚公告，全资子公司天赐（广州）供应链有限公司与宁德时代正式签订采购合作协议，约定2027年1月1日至2029年12月31日宁德时代预计采购电解液产品225万吨，并额外采购六氟磷酸锂（具体量以实际订单为准）；来源：[央广网](https://www.cnr.cn/jingji/ycbd/20261229/t20261229_527918956.shtml)。",
+            "impact": "以三年期量价框架替代散单博弈，既锁定上游材料产能利用率，也把锂电中游的成本波动风险转向长协协商机制。",
+            "source": "[央广网](https://www.cnr.cn/jingji/ycbd/20261229/t20261229_527918956.shtml)",
+            "time": "2026-12-29 07:00"
           },
           {
-            "tag": "",
-            "title": "联想酒泉混合词元工厂：绿电就地转词元的算电协同样本",
-            "summary": "12-29 08:45 公布的联想万全（酒泉）混合词元工厂，以 100% 绿电把电力就地转为词元输出，是「1+X+Y」网络中首个靠近生产重镇的 Y 项目。算电协同的规划指标仍待投产验证；产能与成本口径见 AI 板块 #08。",
-            "impact": "把「东数西算」升级为「西电西算、词元外送」，以可核算的单位词元成本承接新能源、化工与文旅产业智能化，但规划指标仍需投产后的实际能耗与成本数据验证。",
-            "source": "<a href=\"https://www.donews.com/news/detail/8/6853187.html\" target=\"_blank\" rel=\"noopener\">DoNews</a>、<a href=\"https://3w.huanqiu.com/a/c36dc8/4Uc37o7XzHA?agt=23\" target=\"_blank\" rel=\"noopener\">环球网</a>",
-            "time": "2026-12-29 08:45"
+            "title": "中国石化两套10万吨/年POE装置投产、年产能达25万吨",
+            "tag": "能源化工",
+            "summary": "中国石化12月28日宣布，天津石化10万吨/年聚烯烃弹性体（POE）工业化装置第二条生产线与镇海炼化10万吨/年POE装置相继投产，两套装置从生产工艺、主催化剂到全部设备均实现国产化，公司POE年产能由此达25万吨，形成覆盖华北、华东、华南的生产布局；来源：[新华财经](https://m.cnfin.com/hg-lb/zixun/20261229/4514969_1.html)。",
+            "impact": "主催化剂与装备全链条国产化叠加25万吨级产能，直接削弱高端聚烯烃弹性体对进口的依赖并重塑下游光伏胶膜等议价格局。",
+            "source": "[新华财经](https://m.cnfin.com/hg-lb/zixun/20261229/4514969_1.html)",
+            "time": "2026-12-29 07:30"
           }
         ]
       },
@@ -395,40 +395,40 @@
         "region": "US",
         "hue": "indigo",
         "key": "us",
-        "headline": "AWS 托管 Codex harness、OpenAI Agents SDK 原生 Skill/Plugin，5Y 拍卖需求疲软与 1 月加息 82.7% 限定估值",
-        "lead": "移动端原型、企业审计与法律证据三线并进，编码智能体的边界正被平台与法庭同时界定。",
+        "headline": "暖冬压低气价、OpenAI 营收停滞与 22 亿美元眼科并购并行",
+        "lead": "暖冬击穿燃气溢价、OpenAI 营收放缓、策略师目标与眼科并购，共同重估美国资产的风险回报。",
         "items": [
           {
-            "tag": "",
-            "title": "Codex Cloud 手机预览：原型权下沉与苹果分发权的边界",
-            "summary": "12-29 05:18 OpenAI 为 Codex Cloud 增加 iPhone/iPad 实时预览，手机成为「需求输入 + 交互验收」入口，Mac 与 Xcode 退守为编译签名和发布闸门。WASM 路径仍面临苹果平台条款博弈；实现细节见 AI 板块 #01。",
-            "impact": "移动端成为「需求输入+交互验收」入口，Mac 退守为发布闸门；若苹果就 ToS 逆向条款提出异议，WASM 预览路径将面临平台博弈，企业需把原型与正式发布链路分开管理。",
-            "source": "<a href=\"https://9to5mac.com/2026/12/28/codex-cloud-iphone-ipad-app-previews/\" target=\"_blank\" rel=\"noopener\">9to5Mac</a>、<a href=\"https://www.163.com/dy/article/LFA5SJK10511ABV6.html\" target=\"_blank\" rel=\"noopener\">新智元</a>",
-            "time": "2026-12-29 05:18"
+            "title": "暖冬预期令美国天然气期货单日暴跌约15%",
+            "tag": "能源市场",
+            "summary": "纽约商品交易所1月交割的美国天然气期货12月28日盘中一度暴跌约15%，最低触及2.921美元/百万英热单位，创2月初以来最大单日跌幅；美国国家气象局气候预测中心预计2027年1月2日至6日本土48州大部气温高于常年，EIA数据显示截至12月18日当周库存3.655万亿立方英尺、仍较五年均值高6.6%，2月合约亦跌约12%；来源：[财联社](https://www.163.com/dy/article/LF9M8AI205198CJN.html)。",
+            "impact": "创纪录产量与偏高库存叠加暖冬预期，使冬季天气溢价快速消退，也把压力传导至LNG出口套利与上游减产决策。",
+            "source": "[财联社](https://www.163.com/dy/article/LF9M8AI205198CJN.html)",
+            "time": "2026-12-29 03:26"
           },
           {
-            "tag": "",
-            "title": "AWS 托管 Codex harness：编码智能体进入企业 IAM 与审计体系",
-            "summary": "12-29 02:05 AWS 推出 Bedrock Managed Agents for OpenAI 预览版，把推理状态留在 Bedrock、工具执行留在用户环境，以 IAM 与 CloudTrail 替代裸 API key。编码智能体由此进入企业审计体系；功能边界见 AI 板块 #05。",
-            "impact": "把「代理循环」变成可审计的云托管原语，解决企业自建长时编码智能体时的凭据管理、会话持久与合规日志难题；正式可用时间、区域与计费未披露，当前适合小范围试点评估。",
-            "source": "<a href=\"https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/\" target=\"_blank\" rel=\"noopener\">AWS Machine Learning Blog</a>",
-            "time": "2026-12-29 02:05"
+            "title": "OpenAI年化营收停滞在500亿美元、Q4低于内部预期近20%",
+            "tag": "企业营收",
+            "summary": "消息人士透露，自今年夏季年化收入达到500亿美元后OpenAI收入增速持续放缓，截至2026年11月底年化营收仍约500亿美元、与9月底大致持平，较第四季度内部预期低近20%，市场由此质疑其2027年上半年IPO前能否支撑超过1万亿美元估值；公司拟通过扩大广告业务、定制AI模型和探索芯片销售提振收入；来源：[Wind资讯·陆家嘴财经早餐](https://news.qq.com/rain/a/20261229A04KBY00)。",
+            "impact": "增长放缓与2030年前约6000亿美元算力投入承诺形成张力，营收效率正取代用户规模成为IPO定价的核心变量。",
+            "source": "[Wind资讯·陆家嘴财经早餐](https://news.qq.com/rain/a/20261229A04KBY00)",
+            "time": "2026-12-29 06:58"
           },
           {
-            "tag": "",
-            "title": "Senior SWE-bench 的「品味税」：正确率 60.7% 与综合分 34.6%",
-            "summary": "ICLR 2027 新基准对 18 款模型、95 个真实 PR 测试显示：功能正确率与代码质量分明显背离，追加提示与提高推理档主要买「跑得通」而非「写得对」。工程团队应把设计意图写进需求并保留人工评审；完整分数见 AI 板块 #07。",
-            "impact": "说明「跑得通」与「写得对、可维护」是两种能力，推理算力与提示细化主要买功能而非品味；工程团队应把设计意图写进需求并保留人工评审，评测方也需正视 AI 评委的偏差。",
-            "source": "<a href=\"https://the-decoder.com/vague-prompts-are-holding-your-ai-coding-agent-back-new-benchmark-shows/\" target=\"_blank\" rel=\"noopener\">The Decoder</a>、<a href=\"https://devisdead.ai/news/senior-swe-bench-terse-tickets-trip-up-coding-agents-and-clean-code-stays-rare\" target=\"_blank\" rel=\"noopener\">devisdead.ai</a>",
-            "time": "2026-12-29 02:41"
+            "title": "16位华尔街策略师给标普500的2027年底平均目标为8416点",
+            "tag": "华尔街预期",
+            "summary": "美股年末大幅回调促使部分华尔街机构下调2027年市场预期，但整体看涨基调未变；据媒体统计，16位华尔街策略师对标普500指数2027年底的平均目标点位约8416点，较12月24日收盘水平仍有约13.3%的上涨空间；来源：[Wind资讯·陆家嘴财经早餐](https://news.qq.com/rain/a/20261229A04KBY00)。",
+            "impact": "目标点位与年末回调之间的13.3%缺口，实质是策略师对2027年盈利增速与紧缩利率能否共存所下的注。",
+            "source": "[Wind资讯·陆家嘴财经早餐](https://news.qq.com/rain/a/20261229A04KBY00)",
+            "time": "2026-12-29 06:58"
           },
           {
-            "tag": "",
-            "title": "七名前员工宣誓声明：AI 安全争议从原则呼吁转入法律证据",
-            "summary": "12-29 08:51 披露的七名前员工宣誓声明，使 AI 安全争议从原则呼吁进入具法律约束力的证据阶段，并可能牵动前沿模型发布节奏与州级立法。目前均为单方陈述、尚待司法认定；诉讼主体与指控细节见美股七姐妹板块解读。",
-            "impact": "宣誓声明具法律约束力，把内部安全流程、模型发布把关与 whistleblower 保护推上法庭；结果可能影响前沿模型发布节奏与美国州级立法走向，但目前均为单方陈述、尚待司法认定。",
-            "source": "<a href=\"https://i.ifeng.com/c/8zFBBNp2wvk\" target=\"_blank\" rel=\"noopener\">凤凰网科技</a>",
-            "time": "2026-12-29 08:51"
+            "title": "强生完成22亿美元预付款收购Ollin Biosciences",
+            "tag": "医药并购",
+            "summary": "强生宣布完成对临床阶段生物制药公司Ollin Biosciences的收购，交易预付款22亿美元，另有潜在监管及商业里程碑付款；核心资产OLN324为处于三期临床、同时靶向VEGF与Ang2的双特异性融合蛋白，面向湿性年龄相关性黄斑变性和糖尿病性黄斑水肿；来源：[财联社](https://www.cls.cn/detail/2575025)。",
+            "impact": "以22亿美元预付款直购后期眼科资产，显示跨国药企在专利悬崖下更愿为已进III期的临床确定性支付溢价。",
+            "source": "[财联社](https://www.cls.cn/detail/2575025)",
+            "time": "2026-12-29 06:56"
           }
         ]
       },
@@ -437,40 +437,40 @@
         "region": "APAC",
         "hue": "cyan",
         "key": "apac",
-        "headline": "Kimi K3.2 Flash API 与国产芯片适配，台积电 2027 先进制程涨价敲定，SK 海力士 sHBM 推向 7 万通道",
-        "lead": "长上下文定价、3D 堆叠存储与算力采购尽调，共同压缩亚太 AI 供应链的成本与合规空间。",
+        "headline": "日本防务问责与产出不及预期，半岛网络盗窃创纪录",
+        "lead": "防卫省问责、工业产出不及预期、银行资产质量与半岛虚拟资产盗窃，呈现亚太安全与基本面的错位。",
         "items": [
           {
-            "tag": "",
-            "title": "Kimi K3.2 Flash API 与国产芯片适配：1M 上下文进入分档计费",
-            "summary": "12-29 00:03 月之暗面开放 Kimi K3.2 Flash 官方 API，1M 上下文配合五档推理强度与缓存分档计费，并已适配国产芯片。缓存命中定价显著改变长代码库多轮读取的成本结构；具体单价与芯片型号见 AI 板块 #06。",
-            "impact": "缓存命中 2% 的输入定价显著改变大型代码库多轮读取与长程 Agent 的成本结构；配合五档推理强度，开发者可按任务难度做成本—质量分层调度，但官方自报基准尚待独立验证。",
-            "source": "<a href=\"https://www.ithome.com/1/048/778.htm\" target=\"_blank\" rel=\"noopener\">IT之家</a>、<a href=\"https://t.qianzhan.com/caijing/detail/261229-0ed7e05a.html\" target=\"_blank\" rel=\"noopener\">前瞻网</a>",
-            "time": "2026-12-29 00:03"
+            "title": "日本防卫大臣小泉进次郎就自卫队员死亡事件称“深刻反省”",
+            "tag": "日本防务",
+            "summary": "日本防卫大臣小泉进次郎当地时间12月28日晚在社交媒体发布年末讲话，就今年9月陆上自卫队一名三等陆尉参加所谓“私人训练”后死亡一事表示“我本人是否应该更加主动地获取信息，对此我深刻反省”；此前曝出他在事件经媒体曝光前曾三次收到涉及死者多处伤痕、警方介入的报告却未及时处置，防卫省25日特别防卫监察初步报告亦指内部报告机制存在问题；来源：[新华网／云南网](https://news.yunnan.cn/system/2026/12/29/034235485.shtml)。",
+            "impact": "防卫省监察报告与三次报告记录把争议从个案处置升级为自卫队信息上报与大臣监督责任的结构性追问。",
+            "source": "[新华网／云南网](https://news.yunnan.cn/system/2026/12/29/034235485.shtml)",
+            "time": "2026-12-29 06:16"
           },
           {
-            "tag": "",
-            "title": "SK 海力士 sHBM：3D 堆叠 DRAM 把 HBM 竞争推向 7 万 IO 通道",
-            "summary": "12-29 07:29 韩媒报道 SK 海力士将 3D 堆叠 DRAM 命名为 sHBM，与三星 zHBM、美光 vHBM 共同把竞争从「堆叠带宽」推向「DRAM 直接叠在计算芯片上」。2027 原型到 2030 商业化之间仍有良率与成本关口；通道规格见科技板块 #05。",
-            "impact": "存储竞争从「堆叠带宽」转向「把 DRAM 直接叠在计算芯片上、缩短互连距离」，将牵动 AI 加速器封装、散热与供电设计；2027 年原型到 2030 年商业化之间仍有良率与成本关口。",
-            "source": "<a href=\"https://www.tmtpost.com/nictation/8255881.html\" target=\"_blank\" rel=\"noopener\">钛媒体</a>、<a href=\"https://baijiahao.baidu.com/s?id=1885863650098220441&wfr=spider&for=pc\" target=\"_blank\" rel=\"noopener\">财联社·百家号</a>",
-            "time": "2026-12-29 07:29"
+            "title": "日本11月工业产出环比增0.2%、低于预期1.2%",
+            "tag": "日本经济",
+            "summary": "日本经济产业省数据显示，日本11月工业产出环比增长0.2%，主要受飞机零部件和芯片制造设备产出跃升支撑，但低于经济学家预期的1.2%；同比增长4.8%，同样不及5.6%的预期增幅；来源：[Wind资讯·陆家嘴财经早餐](https://news.qq.com/rain/a/20261229A04KBY00)。",
+            "impact": "半导体设备与航空零部件的亮点未能抵消整体产出不及预期，AI相关需求对日本制造业的拉动仍呈结构性而非全面性。",
+            "source": "[Wind资讯·陆家嘴财经早餐](https://news.qq.com/rain/a/20261229A04KBY00)",
+            "time": "2026-12-29 06:58"
           },
           {
-            "tag": "",
-            "title": "新加坡起诉 Megaspeed：576 台服务器背后的算力采购尽调风险",
-            "summary": "12 月 29 日 08:51 凤凰网科技援引新加坡警方公告，Megaspeed 于 12 月 28 日被提起两项与处理犯罪所得相关指控，涉嫌与 Aperia 共谋将 576 台搭载英伟达芯片、价值约 1.6184 亿美元的服务器转移给 Superphi；其中 512 台为戴尔 H800 服务器（1.428 亿美元）、64 台华硕服务器（1904 万美元），全案已有 7 家公司、5 人被起诉，聆讯押后至 2 月 22 日。",
-            "impact": "新加坡以本国反洗钱法而非美国出口管制法起诉，显示东南亚中转链条的合规与刑事风险外溢；云服务商与算力采购方需强化服务器来源、报关与交易链尽调。",
-            "source": "<a href=\"https://i.ifeng.com/c/8zFBBNp2wvk\" target=\"_blank\" rel=\"noopener\">凤凰网科技</a>、<a href=\"https://www.police.gov.sg/media-hub/news/2026/12/20261228_megaspeed_international_pte_ltd_charged_for_conspiring_to_illegally_transfer_servers_containing_nvidia_chips_which_were_benefits_of_criminal_conduct\" target=\"_blank\" rel=\"noopener\">新加坡警方</a>",
-            "time": "2026-12-29 08:51"
+            "title": "印度央行数据显示截至9月底银行不良贷款率1.5%",
+            "tag": "印度银行",
+            "summary": "印度央行数据显示，截至9月底，该国银行不良贷款总额比率为1.5%；来源：[新华财经](https://m.cnfin.com/hg-lb/zixun/20261229/4514969_1.html)。",
+            "impact": "1.5%的低不良率为观察印度银行体系资产质量提供了基准，但单一时点比率尚不足以判断信贷高速扩张后的风险滞后兑现。",
+            "source": "[新华财经](https://m.cnfin.com/hg-lb/zixun/20261229/4514969_1.html)",
+            "time": "2026-12-29 07:30"
           },
           {
-            "tag": "",
-            "title": "台积电 2027 年先进制程涨价 5%–10%：AI 算力成本的 upstream 变量",
-            "summary": "12-29 09:03 业界消息称台积电 2027 年先进制程涨价方案已定，同日 CoPoS 面板级封装设备选型进入实质阶段。制程与封装同步涨价将抬升 AI 加速器与旗舰 SoC 物料成本，并强化自研 ASIC 经济性；涨幅区间见科技板块 #03。",
-            "impact": "先进制程与先进封装同步涨价将抬升 2027 年 AI 加速器与旗舰手机 SoC 的物料成本，可能传导至云厂商算力报价，并进一步强化自研 ASIC 与国产替代的经济性。",
-            "source": "<a href=\"https://t.qianzhan.com/caijing/detail/261229-0ed7e05a.html\" target=\"_blank\" rel=\"noopener\">前瞻网</a>",
-            "time": "2026-12-29 09:03"
+            "title": "韩国国情院估算朝鲜2026年窃取9.3万亿韩元虚拟资产",
+            "tag": "半岛网络安全",
+            "summary": "韩国国家情报院12月29日发布报告估算，朝鲜2026年从海外企业窃取总值9.3万亿韩元（约91亿新元）的虚拟资产，金额创历来新高，其中包括10月币安失窃案（美国联邦调查局指朝鲜窃取超过60亿美元）；报告同时称韩国网络威胁迎来“转折点”，利用AI发动的黑客攻击不断增加；来源：[联合早报](https://www.zaobao.com.sg/news/world/story20261229-10219289)。",
+            "impact": "把虚拟资产盗窃量化为创纪录的外汇来源，意味着制裁与防扩散博弈正加速向AI辅助的网络攻击维度转移。",
+            "source": "[联合早报](https://www.zaobao.com.sg/news/world/story20261229-10219289)",
+            "time": "2026-12-29 15:03"
           }
         ]
       },
@@ -479,40 +479,40 @@
         "region": "WORLD",
         "hue": "orange",
         "key": "world",
-        "headline": "人工智能法草案 81 条初审，意大利 TIM 退出 AI 超级工厂申办，Manus 13 小时无人值守与 Grok 故障并存",
-        "lead": "立法框架、欧盟算力申办与长时程智能体可用性，构成全球 AI 治理的三组新约束。",
+        "headline": "气候应急、银行网安与油轮超级利润折射全球外部性成本",
+        "lead": "特拉维夫骚乱、秘鲁电力紧急状态、跨境银行入侵与油轮超额利润，勾勒全球治理与外部性成本。",
         "items": [
           {
-            "tag": "",
-            "title": "中国人工智能法草案初审：81 条框架下的分级分类与关键 AI 规则",
-            "summary": "12-28 提请、12-29 02:00 披露的《人工智能法（草案）》进入一审，以「关键 AI」特别规则与分级分类义务搭起框架。作为主要经济体首个一审综合性 AI 立法，其认定与分层机制将成为跨国合规参照；条文规模见 AI 板块 #13。",
-            "impact": "作为全球主要经济体首个进入一审的综合性 AI 立法，其「关键 AI」认定、分层义务与国际合作机制将为跨国企业的全球合规矩阵提供新的参照系。",
-            "source": "<a href=\"https://www.tomshardware.com/tech-industry/artificial-intelligence/china-calls-for-international-cooperation-in-new-all-encompassing-ai-bill-draft-guardrails-have-been-in-development-since-2017\" target=\"_blank\" rel=\"noopener\">Tom's Hardware</a>、<a href=\"https://t.qianzhan.com/caijing/detail/261229-0ed7e05a.html\" target=\"_blank\" rel=\"noopener\">前瞻网</a>",
-            "time": "2026-12-29 02:00"
+            "title": "以色列总理下令设跨部门工作组应对特拉维夫暴力示威",
+            "tag": "以色列政局",
+            "summary": "据CNN报道，以色列总理艾森科特当地时间12月27日下令成立由副总理领导的跨部门工作组，应对暴力与煽动行为；此前26日数千名反对新政府的示威者在特拉维夫与警方冲突，警方称约100人被捕、31名警察受伤，急救组织“红色大卫盾”为120多人提供医疗救治；来源：[凤凰网／环球网](https://news.ifeng.com/c/8zDg2hAnopI)。",
+            "impact": "以副总理牵头而非仅由警方处置，反映新政府把连续三周的街头骚乱定性为执政合法性考验而非单纯治安事件。",
+            "source": "[凤凰网／环球网](https://news.ifeng.com/c/8zDg2hAnopI)",
+            "time": "2026-12-29 06:47"
           },
           {
-            "tag": "",
-            "title": "意大利 TIM 取消 AI 超级工厂申办董事会审议，欧盟 12 月 30 日截止前遇阻",
-            "summary": "12 月 29 日 08:51 凤凰网科技援引路透社两名知情人士，意大利电信 TIM 取消原拟 12 月 29 日讨论欧盟 AI 超级工厂申办方案的董事会会议；TIM 与意大利邮政原计划牵头申办，意大利争取最多 10 亿欧元欧盟支持，申报截止日为 12 月 30 日，两家公司均拒绝置评。",
-            "impact": "在欧盟「AI 超级工厂」推进之际暴露企业审批与电力、资金承诺的落地摩擦；能否在截止日前补走董事会程序，将影响意大利在欧盟主权算力版图中的位置。",
-            "source": "<a href=\"https://i.ifeng.com/c/8zFBBNp2wvk\" target=\"_blank\" rel=\"noopener\">凤凰网科技</a>",
-            "time": "2026-12-29 08:51"
+            "title": "秘鲁颁布最高法令宣布全国电力系统进入五个月紧急状态",
+            "tag": "拉美气候能源",
+            "summary": "秘鲁政府于当地时间12月27日颁布第034-2026-EM号最高法令，宣布全国电力系统自2027年1月1日至5月31日进入紧急状态，以应对2026—2027年厄尔尼诺高温与用电激增；法令允许在气温较2026年同月均值高逾2摄氏度的地区于每日11时至17时将电压允许下限放宽至额定电压的92.5%，并允许配电企业租赁设备扩容、相关应急成本由电力用户分摊；来源：[财联社](https://www.cls.cn/detail/2574960)。",
+            "impact": "以临时放宽供电质量和成本分摊换取迎峰度夏的供应连续性，是气候极端化倒逼拉美公用事业监管松绑的典型案例。",
+            "source": "[财联社](https://www.cls.cn/detail/2574960)",
+            "time": "2026-12-29 00:00"
           },
           {
-            "tag": "",
-            "title": "Manus Persistent Mode：13 小时通宵交付与未公开的积分账单",
-            "summary": "12-28 晚宣布、12-29 10:28 披露细节的 Persistent Mode 让智能体按预设验收标准连续「构建—测试—修正」超过 13 小时。长时程自主成为通用与编码 Agent 的共同方向，但不可预估的积分消耗使预算熔断成为刚需；档位与积分口径见 AI 板块 #10。",
-            "impact": "长时程自主智能体正成为通用 Agent 与编码 Agent 的共同方向，但「不可预估的积分消耗+弱中途纠偏」使责任与预算控制成为采用门槛，可机读验收标准和预算熔断将成标配需求。",
-            "source": "<a href=\"https://www.163.com/dy/article/LFAEEBS5055616YL_pdya11y.html\" target=\"_blank\" rel=\"noopener\">网易科技</a>、<a href=\"https://hermes-ai.net/news/manus-launches-persistent-mode-so-ai-agents-work-overnight-unattended\" target=\"_blank\" rel=\"noopener\">Hermes AI</a>",
-            "time": "2026-12-29 10:28"
+            "title": "圣诞前后全球10个国家和地区银行接连报告网络安全事件",
+            "tag": "全球金融安全",
+            "summary": "据加密货币媒体Cointelegraph统计，圣诞节前后短短三天内全球10个国家和地区的银行相继报告网络安全事件或可疑活动，涵盖客户信息泄露、非法资金划转与网上银行服务中断；其中马来亚银行新加坡分行约1160名客户受影响、138名客户被转走合计22.7万新元，韩国NHN PAYCO约570万名个人会员信息泄露，Group-IB统计此类入侵金融机构数由今年上半年的1家增至8月至12月初的54家；来源：[Wind资讯·陆家嘴财经早餐](https://news.qq.com/rain/a/20261229A04KBY00)。",
+            "impact": "多国同步失守且AI工具压低攻击门槛，使银行防线从单点防盗转向跨境协同的实时监测与“降级运行”预案竞争。",
+            "source": "[Wind资讯·陆家嘴财经早餐](https://news.qq.com/rain/a/20261229A04KBY00)",
+            "time": "2026-12-29 06:58"
           },
           {
-            "tag": "",
-            "title": "Grok 智能体故障 5 小时 13 分钟恢复：云端编码智能体的可用性风险",
-            "summary": "12 月 29日 08:51 凤凰网科技据 xAI 官方状态记录，北京时间 12 月 29 日凌晨影响 Grok 智能体请求的故障恢复，持续约 5 小时 13 分钟；涉及 Default、Auto 与 Grok 模型的智能体调用，受影响组件包括 Grok Build 云端智能体、自动化任务、桌面端及 Grok Bot，官方未披露技术原因。",
-            "impact": "当编码与自动化任务 increasingly 依赖单一云端智能体，服务中断会直接打断长时任务与定时作业；用户需确认中断任务是否补跑，并为关键工作流配置多供应商降级方案。",
-            "source": "<a href=\"https://i.ifeng.com/c/8zFBBNp2wvk\" target=\"_blank\" rel=\"noopener\">凤凰网科技</a>",
-            "time": "2026-12-29 08:51"
+            "title": "全球冲突推高航运费，前20大上市油轮公司前九月净利超270亿美元",
+            "tag": "全球贸易航运",
+            "summary": "据金融信息平台AlphaSense数据，2026年前九个月全球前20大上市油轮公司报告净利润超过270亿美元，较2025年同期增加近150亿美元；Clarksons数据显示超大型油轮平均即期市场收益在10月中旬达每日813,885美元峰值、较1月初增长19倍，五年船龄VLCC船价从1月1.14亿美元升至10月2.2亿美元；来源：[财联社](https://www.cls.cn/detail/2575629)。",
+            "impact": "航线绕行与运力锁定带来的超额现金流正改写油轮资产的定价逻辑，并推动船东转向氨动力船队与提前还贷。",
+            "source": "[财联社](https://www.cls.cn/detail/2575629)",
+            "time": "2026-12-29 15:39"
           }
         ]
       }
@@ -1156,8 +1156,8 @@
       "idx": "1",
       "title": "苹果（AAPL）",
       "quote": "2026-12-28（美东周一，北京时间 12-29 凌晨结束）收盘 343.76 美元，跌 1.91 美元，跌幅 -0.55%（前收 345.67 美元；全天 342.70–347.99 美元，成交额约 79.16 亿美元）。B机 12-28 盘前所报 +0.55% 属盘前价，不可作收盘价。",
-      "news": "① 美国国防部《联邦公报》提前公开公告（落款 12-23，美东 12-28 披露、12-29 正式刊登），将中国 DRAM 厂商长鑫存储（CXMT）移出 1260H「中国军事企业」名单，理由是履行 8-18 禾赛案正当程序裁决；市场解读为苹果采购中国存储芯片的合规顾虑下降，但 1260H 并非商务部实体清单、NDAA 第 5949 条采购限制仍在，且国防部保留重新列名权。<a href=\"https://news.qq.com/rain/a/20261229A07OO700\" target=\"_blank\" rel=\"noopener\">TechWeb/腾讯新闻</a>（12-29）、<a href=\"https://www.163.com/dy/article/LF9BD4NV055670O6_pdya11y.html\" target=\"_blank\" rel=\"noopener\">网易财经</a>（12-29 凌晨）② 苹果诉 OpenAI 商业秘密案：美联邦地区法官 Edward J. Davila 部分批准苹果强制 OpenAI 及前苹果高管 Tang Tan 交出文件，被告须于 1-4 前按双方已同意的 15 个检索词及指定文件名交件，苹果须同日收窄其余 41 个检索词。<a href=\"https://9to5mac.com/2026/12/28/apple-wins-document-order-against-openai-but-must-narrow-its-searches\" target=\"_blank\" rel=\"noopener\">9to5Mac</a>（12-28 美东）、<a href=\"https://www.ithome.com/1/048/871.htm\" target=\"_blank\" rel=\"noopener\">IT之家</a>（12-29）③ 北京时间 12-29 凌晨，OpenAI 为 Codex Cloud 上线 iPhone/iPad 应用实时预览，无需 Mac/Xcode 即可在云端对话生成并试玩 iOS 原型；但预览仅支持 SwiftUI 部分功能，原生编译、签名与安装仍需 Mac。<a href=\"https://www.ithome.com/1/048/819.htm\" target=\"_blank\" rel=\"noopener\">IT之家</a>（12-29）、<a href=\"https://jg-static.eeo.com.cn/article/info?id=58898c626805141eafdfb94e522fa9b6\" target=\"_blank\" rel=\"noopener\">凤凰网科技/经济观察报</a>（12-29）④ 供应链消息（多为爆料/机构口径，非公司公告）：iPhone 18 标准版与 18e 在 2027 财年规划备货 3019.8 万部、2027 年春季错峰发布；UBI Research 称 LG Display 将自 2027 年 1 月起为 iPhone Air 2 供货 OLED、年约 300 万块（该消息 12-27/12-28 白天已有首报，窗口内为续报）。<a href=\"https://stock.10jqka.com.cn/usstock/20261229/c683362259.shtml\" target=\"_blank\" rel=\"noopener\">同花顺/中关村在线</a>（12-29 08:05）、<a href=\"https://finance.eastmoney.com/a/202612283965375970.html\" target=\"_blank\" rel=\"noopener\">东方财富/财联社</a>（12-28）、<a href=\"https://news.qq.com/rain/a/20261228A0HLIC00\" target=\"_blank\" rel=\"noopener\">芯智讯/腾讯新闻</a>（12-28）",
-      "read": "长鑫除名直接指向消费级 DRAM 涨价与供应紧张，理论上提升苹果议价与供应链弹性，但并非采购禁令解除、短期难立刻转化为订单，对毛利的实质利好偏中期；OpenAI 从诉讼取证与开发者工具两端同时切入 iOS 生态，是平台控制力与未来 App Store 分发权的长期变量，不过原生发布权仍锁在 Mac/Xcode 手中，短期冲击有限；错峰发布叠加 3000 万部级备货反映 2027 财年出货节奏前置。38.28x TTM PE 在七家中偏高，当日 -0.55% 属避险与年末调仓背景下的相对抗跌，未见公司基本面恶化。",
+      "news": "① 苹果诉 OpenAI 商业秘密案：美联邦地区法官 Edward J. Davila 部分批准苹果强制 OpenAI 及前苹果高管 Tang Tan 交出文件，被告须于 1-4 前按双方已同意的 15 个检索词及指定文件名交件，苹果须同日收窄其余 41 个检索词。<a href=\"https://9to5mac.com/2026/12/28/apple-wins-document-order-against-openai-but-must-narrow-its-searches\" target=\"_blank\" rel=\"noopener\">9to5Mac</a>（12-28 美东）、<a href=\"https://www.ithome.com/1/048/871.htm\" target=\"_blank\" rel=\"noopener\">IT之家</a>（12-29）（多为爆料/机构口径，非公司公告）：iPhone 18 标准版与 18e 在 2027 财年规划备货 3019.8 万部、2027 年春季错峰发布；UBI Research 称 LG Display 将自 2027 年 1 月起为 iPhone Air 2 供货 OLED、年约 300 万块（该消息 12-27/12-28 白天已有首报，窗口内为续报）。<a href=\"https://stock.10jqka.com.cn/usstock/20261229/c683362259.shtml\" target=\"_blank\" rel=\"noopener\">同花顺/中关村在线</a>（12-29 08:05）、<a href=\"https://finance.eastmoney.com/a/202612283965375970.html\" target=\"_blank\" rel=\"noopener\">东方财富/财联社</a>（12-28）、<a href=\"https://news.qq.com/rain/a/20261228A0HLIC00\" target=\"_blank\" rel=\"noopener\">芯智讯/腾讯新闻</a>（12-28）",
+      "read": "苹果诉 OpenAI 取证令与 iOS 原型预览从诉讼与开发者工具两端切入生态，平台控制力与未来 App Store 分发权是长期变量，但原生编译、签名与安装仍锁在 Mac/Xcode 手中，短期冲击有限；错峰发布叠加 3000 万部级备货反映 2027 财年出货节奏前置。国防部将长鑫移出 1260H 对采购弹性的影响见科技板块 #04。38.28x TTM PE 在七家中偏高，当日 −0.55% 属避险与年末调仓背景下的相对抗跌，未见公司基本面恶化。",
       "source": "<a href=\"https://finance.eastmoney.com/a/202612293966362510.html\" target=\"_blank\" rel=\"noopener\">东方财富/中国基金报</a>、<a href=\"https://news.qq.com/rain/a/20261229A07OO700\" target=\"_blank\" rel=\"noopener\">TechWeb/腾讯新闻</a>、<a href=\"https://9to5mac.com/2026/12/28/apple-wins-document-order-against-openai-but-must-narrow-its-searches\" target=\"_blank\" rel=\"noopener\">9to5Mac</a>、<a href=\"https://www.ithome.com/1/048/819.htm\" target=\"_blank\" rel=\"noopener\">IT之家</a>、<a href=\"https://stock.10jqka.com.cn/usstock/20261229/c683362259.shtml\" target=\"_blank\" rel=\"noopener\">同花顺/中关村在线</a>"
     },
     {
@@ -1172,7 +1172,7 @@
       "idx": "3",
       "title": "谷歌（GOOGL）",
       "quote": "2026-12-28（美东周一）谷歌-A（GOOGL）收盘 290.16 美元，跌 2.75 美元，跌幅 -0.94%（前收 292.91 美元；谷歌-C/GOOG 收 285.76 美元、-1.19%，口径不同需区分；成交额 GOOGL 约 49.44 亿美元）。",
-      "news": "窗口内无本体重大公告，仅随板块波动。去重说明：DeepMind 为最新 Gemini Carbon/Neon 部署专项密码分析防护、更新《生成式 AI 禁止使用政策》并限制部分数学/计算复杂性研究，原文发于 12-27、中文报道集中在 12-28 08:04，均在 12-28 20:35 锚点之前，窗口内仅延续发酵；窗口内另有产品运营层面的 Antigravity 全员重置 Gemini 配额（Varun Mohan 12-29 05:11 发帖），不构成财报/产品发布/监管/并购级重大公告。<a href=\"https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/\" target=\"_blank\" rel=\"noopener\">Google DeepMind 官方博客</a>（12-27）、<a href=\"https://finance.sina.com.cn/roll/2026-12-28/doc-inkfrrkr5342098.shtml\" target=\"_blank\" rel=\"noopener\">机器之心/新浪财经</a>（12-28 06:31）、<a href=\"https://www.agyresets.com/zh-TW\" target=\"_blank\" rel=\"noopener\">Antigravity 配额重置追踪</a>（12-29 05:11）",
+      "news": "窗口内无本体重大公告，仅随板块波动；窗口内仅有 Antigravity 全员重置 Gemini 配额的产品运营层面调整（Varun Mohan 12-29 05:11 发帖），不构成财报/产品发布/监管/并购级重大公告。<a href=\"https://www.agyresets.com/zh-TW\" target=\"_blank\" rel=\"noopener\">Antigravity 配额重置追踪</a>（12-29 05:11）",
       "read": "锚点后无新增公司层面催化，-0.94% 由纳指走弱、芯片出口管制法案自动生效带来的算力/贸易摩擦担忧与年末基金仓位再平衡共同驱动。此前 Gemini 密码护栏、PQC 迁移目标提前至 2029 年体现合规前置，短期对模型能力边界形成约束，但有利于企业安全与云业务定位；15.15x TTM PE 为七家最低之一，估值缓冲较厚，回撤更偏情绪与调仓而非基本面变化。另需注意 GOOGL 与 GOOG 两类股跌幅口径差异，跨来源比较不可混用。",
       "source": "<a href=\"https://finance.eastmoney.com/a/202612293966362510.html\" target=\"_blank\" rel=\"noopener\">东方财富/中国基金报</a>、<a href=\"https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/\" target=\"_blank\" rel=\"noopener\">Google DeepMind 官方博客</a>、<a href=\"https://finance.sina.com.cn/roll/2026-12-28/doc-inkfrrkr5342098.shtml\" target=\"_blank\" rel=\"noopener\">机器之心/新浪财经</a>、<a href=\"https://www.agyresets.com/zh-TW\" target=\"_blank\" rel=\"noopener\">Antigravity 配额重置追踪</a>"
     },
@@ -1180,8 +1180,8 @@
       "idx": "4",
       "title": "亚马逊（AMZN）",
       "quote": "2026-12-28（美东周一）收盘 274.04 美元，跌 0.17 美元，跌幅 -0.06%（前收 274.21 美元；成交额约 58.35 亿美元），为七家中跌幅最小。",
-      "news": "① 美东 12-28，AWS 发布 Amazon Bedrock Managed Agents for OpenAI（BMA）预览版：由 AWS 与 OpenAI 联合开发，在 Bedrock 上托管运行 OpenAI Codex 智能体框架，推理与会话状态留在 AWS、工具在客户可控计算环境执行，采用 SigV4/IAM 鉴权与 CloudTrail 审计，预览期不单独收费、限四个区域。<a href=\"https://aws.amazon.com/bedrock/managed-agents-openai/\" target=\"_blank\" rel=\"noopener\">AWS 官方产品页</a>、<a href=\"https://www.pymnts.com/news/artificial-intelligence/2026/aws-and-openai-launch-managed-agents-service/\" target=\"_blank\" rel=\"noopener\">PYMNTS</a>（12-28 美东）② AI 健康助手安全事件进展：亚马逊已修复漏洞并支付小额赏金，回应称以色列 Rein Security「明显曲解并夸大」测试发现，但承认助手不应披露相关内部代码信息；该事件首报于 12-28 18:56（锚点前），窗口内为回应与修复更新。<a href=\"https://www.cls.cn/subject/1098\" target=\"_blank\" rel=\"noopener\">财联社</a>（12-28 18:56 首报）、<a href=\"https://www.163.com/dy/article/LFA2KH3J05198NMR.html\" target=\"_blank\" rel=\"noopener\">华尔街见闻早餐/网易</a>（12-29 07:15）③ 平台合规：亚马逊澳大利亚站下架两款 AI 儿童玩具，并对平台内带 AI 语音对话功能的儿童玩具启用更严格准入与隐私安全标准。<a href=\"https://m.amz123.com/zb\" target=\"_blank\" rel=\"noopener\">AMZ123</a>（12-29 早报）",
-      "read": "BMA 把 OpenAI 智能体循环托管进 Bedrock，强化 AWS「模型中立 + 企业级身份/审计治理」的差异化定位，有利于提升 Bedrock 企业用量与云收入，也直接对冲「OpenAI 直连企业客户绕开云厂商」的叙事，是窗口内最具基本面价值的动作。健康助手与 AI 玩具事件属产品安全与合规边际问题，涉及金额与业务敞口有限，但会抬升医疗与未成年人场景的审核成本。圣诞—新年零售旺季预期与 AWS 产品进展对冲了板块弱势，故股价几乎收平；22.15x TTM PE 合理，相对抗跌具备基本面支撑。",
+      "news": "① AI 健康助手安全事件进展：亚马逊已修复漏洞并支付小额赏金，回应称以色列 Rein Security「明显曲解并夸大」测试发现，但承认助手不应披露相关内部代码信息；该事件首报于 12-28 18:56（锚点前），窗口内为回应与修复更新。<a href=\"https://www.cls.cn/subject/1098\" target=\"_blank\" rel=\"noopener\">财联社</a>（12-28 18:56 首报）、<a href=\"https://www.163.com/dy/article/LFA2KH3J05198NMR.html\" target=\"_blank\" rel=\"noopener\">华尔街见闻早餐/网易</a>（12-29 07:15）② 平台合规：亚马逊澳大利亚站下架两款 AI 儿童玩具，并对平台内带 AI 语音对话功能的儿童玩具启用更严格准入与隐私安全标准。<a href=\"https://m.amz123.com/zb\" target=\"_blank\" rel=\"noopener\">AMZ123</a>（12-29 早报）",
+      "read": "AWS 托管 OpenAI 智能体的企业级 IAM/审计意义见 AI 板块 #05；健康助手与 AI 玩具事件属产品安全与合规边际问题，涉及金额与业务敞口有限，但会抬升医疗与未成年人场景的审核成本。圣诞—新年零售旺季预期与 AWS 产品进展对冲了板块弱势，故股价几乎收平；22.15x TTM PE 合理，相对抗跌具备基本面支撑。",
       "source": "<a href=\"https://aws.amazon.com/bedrock/managed-agents-openai/\" target=\"_blank\" rel=\"noopener\">AWS 官方产品页</a>、<a href=\"https://www.pymnts.com/news/artificial-intelligence/2026/aws-and-openai-launch-managed-agents-service/\" target=\"_blank\" rel=\"noopener\">PYMNTS</a>、<a href=\"https://www.163.com/dy/article/LFA2KH3J05198NMR.html\" target=\"_blank\" rel=\"noopener\">华尔街见闻早餐/网易</a>、<a href=\"https://m.amz123.com/zb\" target=\"_blank\" rel=\"noopener\">AMZ123</a>、<a href=\"https://finance.eastmoney.com/a/202612293966362510.html\" target=\"_blank\" rel=\"noopener\">东方财富/中国基金报</a>"
     },
     {
@@ -1196,7 +1196,7 @@
       "idx": "6",
       "title": "Meta（META）",
       "quote": "2026-12-28（美东周一）收盘 729.11 美元，跌 7.78 美元，跌幅 -1.06%（前收 736.89 美元；成交额约 63.43 亿美元）。",
-      "news": "① 美国罗得岛、肯塔基、新罕布什尔、新墨西哥四州总检察长联盟提交的七名 AI 研究人员宣誓证词于 12-28 美东/12-29 北京凌晨公开披露，Meta 与 OpenAI、Anthropic 同列为被告，被指控违反公共妨害法、从事「极度危险」活动，并诉请法院在独立程序确认安全前禁止开发或发布更先进 AI 模型；证词中的具体内部指控主要指向 OpenAI 与 Anthropic，Meta 拒绝置评，窗口内未见针对 Meta 的新增具体事实或公司公告。<a href=\"https://www.zhitongcaijing.com/content/detail/1543728.html\" target=\"_blank\" rel=\"noopener\">智通财经</a>（12-29）、<a href=\"https://finance.eastmoney.com/a/202612293966361381.html\" target=\"_blank\" rel=\"noopener\">东方财富/财闻</a>（12-29）、<a href=\"https://www.163.com/dy/article/LF9UFOEC05198NMR.html\" target=\"_blank\" rel=\"noopener\">华尔街见闻/网易</a>（12-29 05:49）② 窗口内无本体重大公告（财报/产品/并购/大额交易）。去重说明：荷兰阿姆斯特丹法院 12-24 裁定 Meta 立即暂停在荷销售带摄像头智能眼镜、禁止处理荷兰居民录制内容用于 AI 训练（Meta 拟上诉，1-18 起违规日罚 10 万欧元、上限 1000 万欧元）；12-23 解封版权诉讼文件显示 Meta AI 回答外链比例仅 0.24%，均在锚点前。<a href=\"https://news.qq.com/rain/a/20261225A0BLCH00\" target=\"_blank\" rel=\"noopener\">新华社/腾讯新闻</a>（12-25）、<a href=\"https://www.nbd.com.cn/articles/2026-12-25/4687049.html\" target=\"_blank\" rel=\"noopener\">每日经济新闻</a>（12-25）",
+      "news": "① 美国罗得岛、肯塔基、新罕布什尔、新墨西哥四州总检察长联盟提交的七名 AI 研究人员宣誓证词于 12-28 美东/12-29 北京凌晨公开披露，Meta 与 OpenAI、Anthropic 同列为被告，被指控违反公共妨害法、从事「极度危险」活动，并诉请法院在独立程序确认安全前禁止开发或发布更先进 AI 模型；证词中的具体内部指控主要指向 OpenAI 与 Anthropic，Meta 拒绝置评，窗口内未见针对 Meta 的新增具体事实或公司公告。<a href=\"https://www.zhitongcaijing.com/content/detail/1543728.html\" target=\"_blank\" rel=\"noopener\">智通财经</a>（12-29）、<a href=\"https://finance.eastmoney.com/a/202612293966361381.html\" target=\"_blank\" rel=\"noopener\">东方财富/财闻</a>（12-29）、<a href=\"https://www.163.com/dy/article/LF9UFOEC05198NMR.html\" target=\"_blank\" rel=\"noopener\">华尔街见闻/网易</a>（12-29 05:49）② 窗口内无本体重大公告（财报/产品/并购/大额交易）。",
       "read": "州级司法行动把「独立安全审查前置」变成潜在禁令风险，虽证词未直接指向 Meta，但叠加可穿戴隐私禁令与版权诉讼，使市场对其「广告主业之外的高强度 AI 资本开支」更趋审慎；近 20 日 +16.02% 后的 -1.06% 带有高位获利了结与监管情绪外溢双重色彩。24.87x TTM PE 与千亿美元级算力投入的自由现金流承压，仍是 2027 年估值的核心拷问；当日并无 Meta 自身的新增经营利空，属板块与监管风险的再定价。",
       "source": "<a href=\"https://www.zhitongcaijing.com/content/detail/1543728.html\" target=\"_blank\" rel=\"noopener\">智通财经</a>、<a href=\"https://finance.eastmoney.com/a/202612293966361381.html\" target=\"_blank\" rel=\"noopener\">东方财富/财闻</a>、<a href=\"https://www.163.com/dy/article/LF9UFOEC05198NMR.html\" target=\"_blank\" rel=\"noopener\">华尔街见闻/网易</a>、<a href=\"https://news.qq.com/rain/a/20261225A0BLCH00\" target=\"_blank\" rel=\"noopener\">新华社/腾讯新闻</a>、<a href=\"https://finance.eastmoney.com/a/202612293966362510.html\" target=\"_blank\" rel=\"noopener\">东方财富/中国基金报</a>"
     },
@@ -1378,7 +1378,7 @@
   ],
   "oracle": {
     "title": "数字先知 · 市场定价概率",
-    "intro": "digital-oracle 方法论（五铁律）：只用可核验交易数据、显式推理、3+ 信号交叉、标注时间窗、结构化输出。本期基准 12-29 10:54 盘中（官方中间价 6.7002、现货金 10:54:00 秒级快照 3,609.06/+0.41%、沪指 3,554.20/+0.01%、恒指 22,624.08/+1.07%）与 12-28 美股真实收盘定稿（纳指 25,090.63/−0.38%、标普 7,418.97/−0.16%、道指 50,481.92/−0.11%、费半 9,825.07/+0.84%；10Y 5.04%、DXY 106.417、VIX 15.43、CME 1 月加息 82.7%）；三报告各 4 层信号、四情景概率合计 100%，仅为公开数据推演，不构成投资建议。",
+    "intro": "digital-oracle 方法论（五铁律）：只用可核验交易数据、显式推理、3+ 信号交叉、标注时间窗、结构化输出。本期基准 12-29 10:54 盘中、美股 12-28 收盘定稿，报价与口径见行情面板；10Y 5.04%、DXY 106.417、VIX 15.43、CME 1 月加息 82.7%）；三报告各 4 层信号、四情景概率合计 100%，仅为公开数据推演，不构成投资建议。",
     "limited": "Polymarket / Kalshi / Deribit 预测市场隐含概率、Cboe 官方 VIX CSV、FRED DGS10/DGS2、Coinbase/Kraken/Binance/CoinGecko 实时加密 API 本次不可用；VIX 以 MarketGrep 与隔夜美股汇总交叉核验，BTC 仅用 12-28 收盘 48,663.95（−1.17%）不标 12-29 实时价；Treasury 官方拍卖结果页动态渲染，2Y/5Y 得标利率与倍数以权威财经媒体转述财政部公告交叉核验；现货金 10:54:00 秒级快照与 RSI Monitor UTC 日收盘序列（12-28 收 3,609.38）严格分列；芯片法案生效日期存在 1月1日/1月2日媒体口径分歧，单方袭击与谈判消息均显式标注；所有概率为显式推理值、非市场隐含概率。",
     "reports": [
       {
