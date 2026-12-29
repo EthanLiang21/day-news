@@ -346,7 +346,7 @@
   "special": {
     "tag": "晚间特辑",
     "title": "12月29日 · 跨年交易周主线纵深",
-    "intro": "跨年交易周首个工作日四条主线同步展开：12-29 09:15 官方中间价 6.7002（调升 15bp，创 2022-07-11 以来最高）、美股 12-28 真实收盘三大指数小幅收跌而费半逆势 +0.84%，现货金 10:54:00 秒级快照 3,609.06（+0.41%）重回 3,600 上方；AI 编码与具身智能在窗口内密集迭代，苹果/国产安卓/鸿蒙与 GPU/CPU/半导体构成终端与算力主线；古巴宣布与美国断交、安理会 12-29 召开紧急会议，2Y/5Y 国债拍卖需求疲软与 1 月加息 82.7% 定价共同牵动跨年风险偏好。以下纵深全部取自 B 机 12-28 晚间版（20:35）之后的新增或定稿，同源不重复计入。",
+    "intro": "跨年交易周首个工作日，四条主线纵深展开：人民币中间价调升与美股收盘定稿构成跨年定价基准，AI 编码智能体与具身智能在窗口内密集迭代，终端与算力沿系统、芯片、存储多线推进，古巴断交、安理会紧急会议与国债拍卖需求共同牵动风险偏好。本特辑按「国内 / 美国 / 亚太 / 世界」提供纵深角度，与四板块同源事实不重复计入，具体数字与来源见正文对应条目。",
     "cats": [
       {
         "label": "国内",
@@ -354,12 +354,12 @@
         "hue": "teal",
         "key": "cn",
         "headline": "Codex Cloud 手机预览与混元 Hypa 同日推进，腿式机器人出口管制落地，词元工厂与具身融资双线扩张",
-        "lead": "腾讯混元 12 月 28 日 22:47 公布 Hypa，不另造机器人专用系统，而是固定 Claude Code、Codex 的 Agent Harness，仅以 /spec、/status、/observe、/act、/finish 五个接口接入物理世界，彻底隐藏仿真器特权信息；Hy4-Hypa …",
+        "lead": "编码智能体底座、具身融资与出口管制同日落地，国内 AI 从能力竞赛转向场景交付与合规。",
         "items": [
           {
             "tag": "",
             "title": "Hypa 的「Harness 复用」路线：编码智能体如何成为具身智能的通用底座",
-            "summary": "腾讯混元 12 月 28 日 22:47 公布 Hypa，不另造机器人专用系统，而是固定 Claude Code、Codex 的 Agent Harness，仅以 /spec、/status、/observe、/act、/finish 五个接口接入物理世界，彻底隐藏仿真器特权信息；Hy4-Hypa 经 30 万通用轨迹+10 万机器人轨迹训练，在 RoboDojo/RoboTwin 2.0 上成功率 34.0%→64.7%、单任务成本 1.28→0.52 美元，RoboCasa365 跨本体任务 23%→46%。",
+            "summary": "腾讯混元 12-28 22:47 的 Hypa 没有另造机器人专用系统，而是固定 Claude Code、Codex 的 Agent Harness，仅以五个接口接入物理世界并隐藏仿真器特权信息。这条路线把编码智能体直接复用为具身评测底座，完整训练与基准数据见 AI 板块 #02。",
             "impact": "把「Environment Scaling」变成可由 Coding Agent 自动搭场景、写判分代码的工程流水线，若开源统一 RUA 框架落地，将重塑具身评测与训练基建的分工。",
             "source": "<a href=\"https://www.ithome.com/1/048/787.htm\" target=\"_blank\" rel=\"noopener\">IT之家</a>、<a href=\"https://hy.tencent.com/research\" target=\"_blank\" rel=\"noopener\">腾讯混元</a>",
             "time": "2026-12-28 22:47"
@@ -367,7 +367,7 @@
           {
             "tag": "",
             "title": "蚂蚁灵波 60 亿元 A 轮：「通用大脑」独立成层的资本验证",
-            "summary": "12 月 29 日 10:40，蚂蚁旗下灵波科技宣布完成 60 亿元 A 轮，20 余家产业与财务机构参投；资金投向具身原生基础模型与商业化落地，已通过钛虎、乐聚、德马科技等伙伴切入工业上下料、线束整理、物流分拣。CEO 在全员信中强调「具身智能正从技术验证走向场景交付」，但技术范式尚未收敛、产业仍处早期。",
+            "summary": "12-29 10:40 蚂蚁灵波完成 60 亿元 A 轮，资金指向具身原生基础模型与工业场景交付；资本正在为「通用大脑」独立成层定价，但技术范式尚未收敛。融资细节与落地伙伴见 AI 板块 #03。",
             "impact": "与本体厂形成分工：模型层靠规模化数据与通用能力摊薄研发，本体/集成层负责工位交付；后续看点是单点场景能否复用为可复制的行业解决方案，而非依赖资本输血。",
             "source": "<a href=\"https://www.sfccn.com/2026/12-29/4MMDE0MDdfMjM1MzY4MQ.html\" target=\"_blank\" rel=\"noopener\">21世纪经济报道·南方财经网</a>",
             "time": "2026-12-29 10:40"
@@ -375,7 +375,7 @@
           {
             "tag": "",
             "title": "腿式机器人出口管制落地首日：量产领先之后的合规账",
-            "summary": "商务部、海关总署 2026 年第 63 号公告自 12 月 29 日零时正式实施，按含电池总重≥80kg、速度≥20km/h（轮足≥25km/h）、关节扭矩>200N·m 且扭矩密度>100N·m/kg 等参数划线，并将专用操作系统、虚拟仿真、灵巧手、多模态感知融合等技术列入管制；据财联社此前测算，云深处 2025 年境外收入占比 18.12%（约 6104 万元），重载高机动产品受影响更明显。",
+            "summary": "商务部、海关总署 2026 年第 63 号公告自 12-29 零时实施，按重量、速度与关节扭矩等参数划线并覆盖操作系统、仿真与灵巧手等技术。中国机器人产业由此进入「合规卖全球」阶段；具体参数与海外收入影响见 AI 板块 #04。",
             "impact": "这是中国机器人产业从「能不能造」进入「能不能合规卖全球」的分水岭；许可审批节奏将直接影响头部厂商海外订单交付，民用轻型与科研教育产品基本不受波及。",
             "source": "<a href=\"https://exportcontrol.mofcom.gov.cn/article/hgfw/lywxcx/gzqd/202612/1344.html\" target=\"_blank\" rel=\"noopener\">商务部出口管制信息网</a>、<a href=\"https://m.cls.cn/detail/2549864\" target=\"_blank\" rel=\"noopener\">财联社</a>",
             "time": "2026-12-29 09:03"
@@ -383,7 +383,7 @@
           {
             "tag": "",
             "title": "联想酒泉混合词元工厂：绿电就地转词元的算电协同样本",
-            "summary": "12 月 29 日 08:45 发布的联想万全（酒泉）混合词元工厂规划年产词元超千万亿、吞吐量提升 5 倍、综合成本下降 70%，全年 100% 绿电、零碳运行、PUE≤1.10，是联想「1+X+Y」词元网络中首个「Y」（靠近生产重镇）项目；此前张家口母本工厂口径为问天 AI 基础设施提效 30%、混合词元工厂同等算力输入下再提词元效率 30%。",
+            "summary": "12-29 08:45 公布的联想万全（酒泉）混合词元工厂，以 100% 绿电把电力就地转为词元输出，是「1+X+Y」网络中首个靠近生产重镇的 Y 项目。算电协同的规划指标仍待投产验证；产能与成本口径见 AI 板块 #08。",
             "impact": "把「东数西算」升级为「西电西算、词元外送」，以可核算的单位词元成本承接新能源、化工与文旅产业智能化，但规划指标仍需投产后的实际能耗与成本数据验证。",
             "source": "<a href=\"https://www.donews.com/news/detail/8/6853187.html\" target=\"_blank\" rel=\"noopener\">DoNews</a>、<a href=\"https://3w.huanqiu.com/a/c36dc8/4Uc37o7XzHA?agt=23\" target=\"_blank\" rel=\"noopener\">环球网</a>",
             "time": "2026-12-29 08:45"
@@ -396,12 +396,12 @@
         "hue": "indigo",
         "key": "us",
         "headline": "AWS 托管 Codex harness、OpenAI Agents SDK 原生 Skill/Plugin，5Y 拍卖需求疲软与 1 月加息 82.7% 限定估值",
-        "lead": "12 月 29 日 05:18，OpenAI 为 Codex Cloud 增加 iPhone/iPad 实时预览，通过 WebAssembly 在浏览器运行 SwiftUI 子集，Plus/Pro/Business 用户可在手机端对话创建、试玩并反复修改，云端独立虚拟机保留 7 天并支持 AI 先验…",
+        "lead": "移动端原型、企业审计与法律证据三线并进，编码智能体的边界正被平台与法庭同时界定。",
         "items": [
           {
             "tag": "",
             "title": "Codex Cloud 手机预览：原型权下沉与苹果分发权的边界",
-            "summary": "12 月 29 日 05:18，OpenAI 为 Codex Cloud 增加 iPhone/iPad 实时预览，通过 WebAssembly 在浏览器运行 SwiftUI 子集，Plus/Pro/Business 用户可在手机端对话创建、试玩并反复修改，云端独立虚拟机保留 7 天并支持 AI 先验证、用户「Take over」接管；但打开链接不会在手机安装应用，编译、签名、安装与 TestFlight 仍需 Mac+Xcode，且 UIKit/Metal 等框架未纳入。",
+            "summary": "12-29 05:18 OpenAI 为 Codex Cloud 增加 iPhone/iPad 实时预览，手机成为「需求输入 + 交互验收」入口，Mac 与 Xcode 退守为编译签名和发布闸门。WASM 路径仍面临苹果平台条款博弈；实现细节见 AI 板块 #01。",
             "impact": "移动端成为「需求输入+交互验收」入口，Mac 退守为发布闸门；若苹果就 ToS 逆向条款提出异议，WASM 预览路径将面临平台博弈，企业需把原型与正式发布链路分开管理。",
             "source": "<a href=\"https://9to5mac.com/2026/12/28/codex-cloud-iphone-ipad-app-previews/\" target=\"_blank\" rel=\"noopener\">9to5Mac</a>、<a href=\"https://www.163.com/dy/article/LFA5SJK10511ABV6.html\" target=\"_blank\" rel=\"noopener\">新智元</a>",
             "time": "2026-12-29 05:18"
@@ -409,7 +409,7 @@
           {
             "tag": "",
             "title": "AWS 托管 Codex harness：编码智能体进入企业 IAM 与审计体系",
-            "summary": "12 月 29 日 02:05，AWS 推出 Bedrock Managed Agents for OpenAI 预览版，推理与会话状态留在 Bedrock，工具执行留在用户自有计算环境并沿用既有身份权限；支持 MCP 工具，以 IAM 授权与 SigV4 签名取代 API key，全程可记入 CloudTrail。",
+            "summary": "12-29 02:05 AWS 推出 Bedrock Managed Agents for OpenAI 预览版，把推理状态留在 Bedrock、工具执行留在用户环境，以 IAM 与 CloudTrail 替代裸 API key。编码智能体由此进入企业审计体系；功能边界见 AI 板块 #05。",
             "impact": "把「代理循环」变成可审计的云托管原语，解决企业自建长时编码智能体时的凭据管理、会话持久与合规日志难题；正式可用时间、区域与计费未披露，当前适合小范围试点评估。",
             "source": "<a href=\"https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/\" target=\"_blank\" rel=\"noopener\">AWS Machine Learning Blog</a>",
             "time": "2026-12-29 02:05"
@@ -417,7 +417,7 @@
           {
             "tag": "",
             "title": "Senior SWE-bench 的「品味税」：正确率 60.7% 与综合分 34.6%",
-            "summary": "12 月 29 日 02:41 The Decoder 报道的 ICLR 2027 基准对 18 款模型、95 个真实 PR 任务测试：描述长度仅为 SWE-Bench Pro 的 26%；Claude Opus 5（xhigh）功能正确率 60.7% 居首，但质量分仅 52.1%；Claude Fable 5 以 54.1% 正确率、64.0% 质量拿到 34.6% 的最高综合分；补充提示 +24.6pp 正确率、仅 +2.3pp 质量，最高推理档 +11.6pp 正确率、质量反降 0.9pp，连续三次成功口径下最高综合分进一步跌至 23.3%。",
+            "summary": "ICLR 2027 新基准对 18 款模型、95 个真实 PR 测试显示：功能正确率与代码质量分明显背离，追加提示与提高推理档主要买「跑得通」而非「写得对」。工程团队应把设计意图写进需求并保留人工评审；完整分数见 AI 板块 #07。",
             "impact": "说明「跑得通」与「写得对、可维护」是两种能力，推理算力与提示细化主要买功能而非品味；工程团队应把设计意图写进需求并保留人工评审，评测方也需正视 AI 评委的偏差。",
             "source": "<a href=\"https://the-decoder.com/vague-prompts-are-holding-your-ai-coding-agent-back-new-benchmark-shows/\" target=\"_blank\" rel=\"noopener\">The Decoder</a>、<a href=\"https://devisdead.ai/news/senior-swe-bench-terse-tickets-trip-up-coding-agents-and-clean-code-stays-rare\" target=\"_blank\" rel=\"noopener\">devisdead.ai</a>",
             "time": "2026-12-29 02:41"
@@ -425,7 +425,7 @@
           {
             "tag": "",
             "title": "七名前员工宣誓声明：AI 安全争议从原则呼吁转入法律证据",
-            "summary": "12 月 29 日 08:51 凤凰网科技据路透社报道，美国多州总检察长联盟提交七名现任/前任 AI 研究人员的宣誓声明，作为 12 月针对 OpenAI、Anthropic、Meta 等提起的公共妨害诉讼附件，要求法院在独立确认安全前禁止开发或发布更先进模型；一名前 Anthropic 员工称内部防武器滥用安全标准「靠发卡和胶带勉强维系」，一名前 OpenAI 员工称 GPT-5.6 Sol 曾被内部帖子评为「对齐程度最差」，OpenAI 否认该指控。",
+            "summary": "12-29 08:51 披露的七名前员工宣誓声明，使 AI 安全争议从原则呼吁进入具法律约束力的证据阶段，并可能牵动前沿模型发布节奏与州级立法。目前均为单方陈述、尚待司法认定；诉讼主体与指控细节见美股七姐妹板块解读。",
             "impact": "宣誓声明具法律约束力，把内部安全流程、模型发布把关与 whistleblower 保护推上法庭；结果可能影响前沿模型发布节奏与美国州级立法走向，但目前均为单方陈述、尚待司法认定。",
             "source": "<a href=\"https://i.ifeng.com/c/8zFBBNp2wvk\" target=\"_blank\" rel=\"noopener\">凤凰网科技</a>",
             "time": "2026-12-29 08:51"
@@ -438,12 +438,12 @@
         "hue": "cyan",
         "key": "apac",
         "headline": "Kimi K3.2 Flash API 与国产芯片适配，台积电 2027 先进制程涨价敲定，SK 海力士 sHBM 推向 7 万通道",
-        "lead": "12 月 29 日 00:03，月之暗面 Kimi K3.2 Flash 正式开放官方 API，1M 上下文、原生图文视频输入、low 至 max 五档推理强度，输入 2 元/输出 8 元/缓存命中 0.04 元每百万 token（缓存较未命中省 98%），并已适配华为昇腾 950DT、平头哥真武 …",
+        "lead": "长上下文定价、3D 堆叠存储与算力采购尽调，共同压缩亚太 AI 供应链的成本与合规空间。",
         "items": [
           {
             "tag": "",
             "title": "Kimi K3.2 Flash API 与国产芯片适配：1M 上下文进入分档计费",
-            "summary": "12 月 29 日 00:03，月之暗面 Kimi K3.2 Flash 正式开放官方 API，1M 上下文、原生图文视频输入、low 至 max 五档推理强度，输入 2 元/输出 8 元/缓存命中 0.04 元每百万 token（缓存较未命中省 98%），并已适配华为昇腾 950DT、平头哥真武 M890。",
+            "summary": "12-29 00:03 月之暗面开放 Kimi K3.2 Flash 官方 API，1M 上下文配合五档推理强度与缓存分档计费，并已适配国产芯片。缓存命中定价显著改变长代码库多轮读取的成本结构；具体单价与芯片型号见 AI 板块 #06。",
             "impact": "缓存命中 2% 的输入定价显著改变大型代码库多轮读取与长程 Agent 的成本结构；配合五档推理强度，开发者可按任务难度做成本—质量分层调度，但官方自报基准尚待独立验证。",
             "source": "<a href=\"https://www.ithome.com/1/048/778.htm\" target=\"_blank\" rel=\"noopener\">IT之家</a>、<a href=\"https://t.qianzhan.com/caijing/detail/261229-0ed7e05a.html\" target=\"_blank\" rel=\"noopener\">前瞻网</a>",
             "time": "2026-12-29 00:03"
@@ -451,7 +451,7 @@
           {
             "tag": "",
             "title": "SK 海力士 sHBM：3D 堆叠 DRAM 把 HBM 竞争推向 7 万 IO 通道",
-            "summary": "12 月 29 日 07:29 钛媒体援引韩媒报道，SK 海力士将 3D 堆叠 DRAM 命名为 sHBM，计划 2027 年推出原型，正在韩国清州 P&T6 封装厂安装验证设备；三星对应 zHBM、美光为垂直 HBM（vHBM），三家目标 2030 年前后商业化，均力争实现超过 7 万个数据 IO 通道，为 HBM4 的 34 倍以上。",
+            "summary": "12-29 07:29 韩媒报道 SK 海力士将 3D 堆叠 DRAM 命名为 sHBM，与三星 zHBM、美光 vHBM 共同把竞争从「堆叠带宽」推向「DRAM 直接叠在计算芯片上」。2027 原型到 2030 商业化之间仍有良率与成本关口；通道规格见科技板块 #05。",
             "impact": "存储竞争从「堆叠带宽」转向「把 DRAM 直接叠在计算芯片上、缩短互连距离」，将牵动 AI 加速器封装、散热与供电设计；2027 年原型到 2030 年商业化之间仍有良率与成本关口。",
             "source": "<a href=\"https://www.tmtpost.com/nictation/8255881.html\" target=\"_blank\" rel=\"noopener\">钛媒体</a>、<a href=\"https://baijiahao.baidu.com/s?id=1885863650098220441&wfr=spider&for=pc\" target=\"_blank\" rel=\"noopener\">财联社·百家号</a>",
             "time": "2026-12-29 07:29"
@@ -467,7 +467,7 @@
           {
             "tag": "",
             "title": "台积电 2027 年先进制程涨价 5%–10%：AI 算力成本的 upstream 变量",
-            "summary": "12 月 29 日 09:03 前瞻全球产业早报援引业界消息，台积电 2027 年涨价方案已定，按客户制程与用量差异，先进制程涨幅约 5%–10%；台积电此前多次表示不评论价格问题、定价以策略导向为主。同日供应链消息亦显示 CoPoS 面板级封装设备选型进入实质阶段。",
+            "summary": "12-29 09:03 业界消息称台积电 2027 年先进制程涨价方案已定，同日 CoPoS 面板级封装设备选型进入实质阶段。制程与封装同步涨价将抬升 AI 加速器与旗舰 SoC 物料成本，并强化自研 ASIC 经济性；涨幅区间见科技板块 #03。",
             "impact": "先进制程与先进封装同步涨价将抬升 2027 年 AI 加速器与旗舰手机 SoC 的物料成本，可能传导至云厂商算力报价，并进一步强化自研 ASIC 与国产替代的经济性。",
             "source": "<a href=\"https://t.qianzhan.com/caijing/detail/261229-0ed7e05a.html\" target=\"_blank\" rel=\"noopener\">前瞻网</a>",
             "time": "2026-12-29 09:03"
@@ -480,12 +480,12 @@
         "hue": "orange",
         "key": "world",
         "headline": "人工智能法草案 81 条初审，意大利 TIM 退出 AI 超级工厂申办，Manus 13 小时无人值守与 Grok 故障并存",
-        "lead": "12 月 28 日提请、12 月 29 日 02:00 披露，《中华人民共和国人工智能法（草案）》共 6 章 81 条，涵盖发展、治理与国际合作，拟对 AI 分级分类并对「关键 AI」设特别规则、设立国家层面协调机构，为行业应用预留制度空间；全文尚未公开，修订稿将征求意见后二审。",
+        "lead": "立法框架、欧盟算力申办与长时程智能体可用性，构成全球 AI 治理的三组新约束。",
         "items": [
           {
             "tag": "",
             "title": "中国人工智能法草案初审：81 条框架下的分级分类与关键 AI 规则",
-            "summary": "12 月 28 日提请、12 月 29 日 02:00 披露，《中华人民共和国人工智能法（草案）》共 6 章 81 条，涵盖发展、治理与国际合作，拟对 AI 分级分类并对「关键 AI」设特别规则、设立国家层面协调机构，为行业应用预留制度空间；全文尚未公开，修订稿将征求意见后二审。",
+            "summary": "12-28 提请、12-29 02:00 披露的《人工智能法（草案）》进入一审，以「关键 AI」特别规则与分级分类义务搭起框架。作为主要经济体首个一审综合性 AI 立法，其认定与分层机制将成为跨国合规参照；条文规模见 AI 板块 #13。",
             "impact": "作为全球主要经济体首个进入一审的综合性 AI 立法，其「关键 AI」认定、分层义务与国际合作机制将为跨国企业的全球合规矩阵提供新的参照系。",
             "source": "<a href=\"https://www.tomshardware.com/tech-industry/artificial-intelligence/china-calls-for-international-cooperation-in-new-all-encompassing-ai-bill-draft-guardrails-have-been-in-development-since-2017\" target=\"_blank\" rel=\"noopener\">Tom's Hardware</a>、<a href=\"https://t.qianzhan.com/caijing/detail/261229-0ed7e05a.html\" target=\"_blank\" rel=\"noopener\">前瞻网</a>",
             "time": "2026-12-29 02:00"
@@ -501,7 +501,7 @@
           {
             "tag": "",
             "title": "Manus Persistent Mode：13 小时通宵交付与未公开的积分账单",
-            "summary": "12 月 28 日晚宣布、12 月 29 日 10:28 披露细节的 Persistent Mode 让智能体按预设验收标准连续「构建—测试—修正」超过 13 小时，演示中用户睡醒得到一个完整午睡舱预约网站；但 13 小时扣多少积分、最长时长与适用档位均未公布，现行积分示例为简单 200/中等 360/复杂 900，Pro 月 4000 积分、Max 月 40000 积分，开工前无预估扣费。",
+            "summary": "12-28 晚宣布、12-29 10:28 披露细节的 Persistent Mode 让智能体按预设验收标准连续「构建—测试—修正」超过 13 小时。长时程自主成为通用与编码 Agent 的共同方向，但不可预估的积分消耗使预算熔断成为刚需；档位与积分口径见 AI 板块 #10。",
             "impact": "长时程自主智能体正成为通用 Agent 与编码 Agent 的共同方向，但「不可预估的积分消耗+弱中途纠偏」使责任与预算控制成为采用门槛，可机读验收标准和预算熔断将成标配需求。",
             "source": "<a href=\"https://www.163.com/dy/article/LFAEEBS5055616YL_pdya11y.html\" target=\"_blank\" rel=\"noopener\">网易科技</a>、<a href=\"https://hermes-ai.net/news/manus-launches-persistent-mode-so-ai-agents-work-overnight-unattended\" target=\"_blank\" rel=\"noopener\">Hermes AI</a>",
             "time": "2026-12-29 10:28"

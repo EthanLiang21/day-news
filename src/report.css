@@ -945,12 +945,16 @@ footer{margin-top:34px}
 .oracle-layer{margin-bottom:15px}
 .oracle-layer-h{font-size:14px;font-weight:750;color:var(--ink);margin:0 0 4px}
 .oracle-layer-d{font-size:12px;color:#64748b;margin:0 0 7px;line-height:1.55}
+/* 【12-29 数字先知表格自适应】去掉 min-width:520px 与数据列 nowrap，改 table-layout:fixed 按容器分列；
+   首列固定 18% 保证「信号」标签（如「波动率与情绪」）一行显示不被压成竖排，
+   其余列自动均分并允许必要换行，消除横向滚动条。可改：首列宽度与表格字号。 */
 .oracle-tscroll{overflow-x:auto}
-.oracle-tbl{width:100%;border-collapse:collapse;font-size:12.2px;min-width:520px}
-.oracle-tbl th{text-align:left;font-weight:700;color:#475569;background:rgba(241,245,249,.72);padding:7px 9px;border-bottom:1px solid var(--line2);white-space:nowrap}
-.oracle-tbl td{padding:7px 9px;border-bottom:1px solid rgba(148,163,184,.18);vertical-align:top;line-height:1.5}
-.oracle-tbl td.odata{font-weight:700;color:#0f172a;white-space:nowrap}
-.oracle-tbl td.othr{font-weight:650;color:#b45309;white-space:nowrap}
+.oracle-tbl{width:100%;border-collapse:collapse;font-size:12.2px;min-width:0;table-layout:fixed}
+.oracle-tbl th{text-align:left;font-weight:700;color:#475569;background:rgba(241,245,249,.72);padding:7px 9px;border-bottom:1px solid var(--line2);white-space:normal}
+.oracle-tbl td{padding:7px 9px;border-bottom:1px solid rgba(148,163,184,.18);vertical-align:top;line-height:1.5;overflow-wrap:anywhere}
+.oracle-tbl th:first-child,.oracle-tbl td:first-child{width:18%}
+.oracle-tbl td.odata{font-weight:700;color:#0f172a;white-space:normal;overflow-wrap:anywhere}
+.oracle-tbl td.othr{font-weight:650;color:#b45309;white-space:normal;overflow-wrap:anywhere}
 .oracle-tbl td.oprob{font-weight:800;white-space:nowrap}
 .oracle-analysis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:6px 0 15px}
 .oracle-an{padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.6);border:1px solid var(--line2);font-size:12px;line-height:1.55;color:#334155}
