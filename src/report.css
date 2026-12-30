@@ -1011,10 +1011,12 @@ footer{margin-top:34px}
   .oracle-prob td.oprob>span{min-width:44px;padding:3px 6px;font-size:12px}
 }
 
-/* 【12-25 B机本期可见排版优化｜节后复市三节点横排】.reopen-grid 为三等分卡片网格，
-   桌面三列并排、820px 以下单列，顶部 2px 横向渐隐高光线（非左侧纯色竖条）、四周 1px 细描边、
-   tabular-nums 等宽数字、纯 CSS 无动画无 WebGL；可改：卡片背景/描边/文字颜色与列数。 */
-.reopen-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 16px}
+/* 【12-30 A机本期可见排版优化｜隔夜风向主轴优先四列】.reopen-grid 沿用四列卡片网格，
+   桌面改为 1.22fr 1fr 1fr 1fr 主轴优先栅格，与今日焦点三卡 1.22fr 1fr 1fr 的视觉语言一致，
+   让首格美股主轴（道指）略宽、其余三格均衡；820px 以下仍单列，顶部 2px 横向渐隐高光线
+   （非左侧纯色竖条）、四周 1px 细描边、tabular-nums 等宽数字、纯 CSS 无动画无 WebGL；
+   可改：列宽比例、卡片背景/描边/文字颜色与断点。 */
+.reopen-grid{display:grid;grid-template-columns:1.22fr 1fr 1fr 1fr;gap:10px;margin:0 0 16px}
 .reopen-cell{position:relative;display:flex;flex-direction:column;gap:4px;padding:10px 13px 11px;
   border:1px solid rgba(91,110,225,.22);border-radius:14px;background:rgba(241,245,249,.62);
   backdrop-filter:blur(8px);min-width:0;overflow:hidden}
