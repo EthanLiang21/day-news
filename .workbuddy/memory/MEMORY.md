@@ -13,7 +13,9 @@
 - **时点条三类徽记**：`.ss-focus`（本周焦点 5 胶囊）、`.settled`（美股收盘 ✓）、`.closed`（A/H 收盘 ✓ 淡青磨砂），勿删/勿合并/勿加竖条。
 - **报价卡时点徽章**：`.q-badge.settled` 淡青磨砂 + 静态勾圆徽（收盘定稿）/ `.q-badge.live` 淡靛圆点（快照）。
 - **行情带收盘对勾**：`.tape-item em.closed::before` 淡青 ✓ 圆徽，标 A/H 当日收盘 + 美股最近收盘；两组循环 4 项×2=8 枚。周期 **14s**。
-- **保留元素**：A 机 12-28「节后复市四节点等分横排」`.reopen-grid`（4 等分卡片，桌面四列/820px 单列，顶部 2px 横向渐隐高光线、四周细描边、无左侧竖条；勿回退为三列）、B 机 12-28「定稿与盘前」四态对照条（`.session-strip` 下方、edition 门控仅晚间显示）、A 机 12-25「速览·双值」胶囊条、A 机 12-22「本周关键」胶囊、12-21 常用货币对速览条、B 机 12-22 七姐妹「盘前风向」胶囊条、A 机 12-17 OVERNIGHT 胶囊条（第二个 `.cal-status-strip`）、12-16 日历状态计数条、12-14 `.session-strip` 四胶囊、hover 禁 scale、body 网格线、`.css-panel` 双侧白高光、`.matrix-title` 横向渐变、日历琥珀圆点/淡底、先知概率胶囊、特辑来源 `<Rich html={it.source} />` 可点击链接、矩阵浅色磨砂表头 + 对角线 `1.00000` 淡靛胶囊 + 等宽数字、`.oracle-box` 窄屏防溢出。换期只改文案/数值不删结构。
+- **保留元素**：A 机 12-28「节后复市四节点等分横排」`.reopen-grid`（4 等分卡片，桌面四列/820px 单列，顶部 2px 横向渐隐高光线、四周细描边、无左侧竖条；勿回退为三列）、A 机 12-29 报价卡下方「隔夜风向四指标等分横排」（复用 `.reopen-grid`，换期只换文案）、B 机 12-28「定稿与盘前」四态对照条（`.session-strip` 下方、edition 门控仅晚间显示）及 **12-29 B 机升级的 `.theme-night .cal-status-strip.evening-status` 四列等分栅格**（1440 四列/820 两列/390 单列、标签与口径提示各占整行、纯 CSS 无竖条、早间自动失效）、A 机 12-25「速览·双值」胶囊条、A 机 12-22「本周关键」胶囊、12-21 常用货币对速览条、B 机 12-22 七姐妹「盘前风向」胶囊条、A 机 12-17 OVERNIGHT 胶囊条（第二个 `.cal-status-strip`）、12-16 日历状态计数条、12-14 `.session-strip` 四胶囊、hover 禁 scale、body 网格线、`.css-panel` 双侧白高光、`.matrix-title` 横向渐变、日历琥珀圆点/淡底、先知概率胶囊、特辑来源 `<Rich html={it.source} />` 可点击链接、矩阵浅色磨砂表头 + 对角线 `1.00000` 淡靛胶囊 + 等宽数字、`.oracle-box` 窄屏防溢出。换期只改文案/数值不删结构。
+- **B 机 12-30 晚间四态顶部状态高光线**：`.theme-night .cal-status-strip.evening-status .css-pill` 顶部 2px 横向渐隐细线（done 青绿 `#0f766e` / wait `var(--ui-bar)`，纯 CSS 横向、无竖条/动画/WebGL，早间由 `.theme-night` 门控自动隐藏），勿删；A 机 12-30 `.reopen-grid` 主轴优先四列 `1.22fr 1fr 1fr 1fr` 也要保留。
+- **A 机 12-29 五项硬保护**：①11:15 6 分块全量重建（API 推送以本地 `docs/assets` 为权威逐一核查 6 个 HTTP200）；②四板块统一 `.legend` 只渲染 1 次、勿放回 `.map()` 循环；③报价精确数值只留跑马灯/三张报价卡与汇率矩阵/速览，`.oracle-tbl` 维持 `table-layout:fixed` + 首列 18% + 允许换行，勿恢复 `min-width:520px`/`nowrap`；④特辑 16 条与正文 60 条事件层面完全独立，勿恢复 `早间时点`/`跨年时段`/「跨年时钟四节点」/`口径四态` 4 组条带；⑤七姐妹「股价驱动优先」=「最新行情 / 股价催化 / 解读」、正文不内嵌链接、风向条只 2 胶囊、`NewsItem` m7 标签「股价催化」。
 
 ## 0b. 周末版口径与结构
 
@@ -48,6 +50,8 @@
 - **禁用 btn.click()**（触发玻璃重渲染、虚拟时间卡死），改扫 `document.styleSheets.cssRules` 读属性与文案。
 - 计数：主体 `.item-grid .item`=67、特辑 `.special-item`=4、oracle=3、blocks `>=8`；日历 `tr.pending`/`tr.soon` 动态从 data.json 算（用 `>=15` 下限），勿写死上期值。
 - **必查运行时错误**：漏写顶层字段 → React 白屏，静态计数全 0 但溢出仍 0；`errors=0` 与 `items>0` 均须断言。正则贪婪 `(\{.*\})\s*</pre>`。
+- **QA 脚本 `%` 格式化陷阱**：`make_wrapper` 的 `% width` 模板里，注入 JS 任何中文文案中的字面 `%`（如 `谷歌 −1.59% 居首`）必须写 `%%`，否则 `TypeError: not enough arguments for format string`；断言文字里的 `%%` 在 `check()` 普通字符串中写单个 `%`。
+- **12-29 新增可复用断言**：统一去重 legend 用 `document.querySelectorAll('main > :scope > .legend')` 或 `mainEl.querySelectorAll(':scope > .legend')` 断言 =1（勿用 `body > div > div.wrap > main > *` 逐层选择器，实际 DOM 多一层 `#root`）；`.oracle-tbl` `tableLayout=fixed`；`.reopen-grid` 1440 四列、820/390 单列（MEMORY 基线）；晚间 `.evening-status` 1440 四列 / 820 两列 / 390 单列；版本残留断言只用「早间版 · MORNING」「行情更新 10:54」等版本标识串，勿用裸「早间版」或合法去重语境里的「10:45 盘中」；特辑默认分类只渲染 4 张卡，链接断言下限 ≥4 而非 ≥16；生成脚本运行前用 `ast.parse` 统计 `*_rows` 列表长度，避免 fin_rows 少 1 条这类运行期中断。
 - sticky 验证：`window.scrollTo({top:1400,behavior:'instant'})`；`.page` 及祖先绝不能 `overflow:hidden`。黄金方向按当期 `q.dir` 断言。
 - **成品脚本**：`scripts/qa_evening_1222.py`（最新，含隐藏溢出探针、8 枚 tape em.closed、5 胶囊时点条、cssRules 左侧竖条候选扫描、`.theme-night .focus-chip::before` 断言、盘前风向条）；`qa_weekend_1219.py`、`qa_evening_1217.py`。Python `%` 格式化字符串里百分比写 `%%`，JS 正则反斜杠写 `\\s`/`\\d`。
 
