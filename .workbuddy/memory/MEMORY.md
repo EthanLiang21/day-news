@@ -17,6 +17,7 @@
 - **B 机 12-30 晚间四态顶部状态高光线**：`.theme-night .cal-status-strip.evening-status .css-pill` 顶部 2px 横向渐隐细线（done 青绿 `#0f766e` / wait `var(--ui-bar)`，纯 CSS 横向、无竖条/动画/WebGL，早间由 `.theme-night` 门控自动隐藏），勿删；A 机 12-30 `.reopen-grid` 主轴优先四列 `1.22fr 1fr 1fr 1fr` 也要保留。
 - **A 机 12-31 焦点卡高光线去门控**：`.focus-chip::before`（去掉 `.theme-night`），早晚双版均显示，勿加回主题门控。
 - **B 机 2027-01-01 时点条收盘顶部状态高光线**：`.theme-night .session-strip .ss-pill.settled/.closed::before` 2px 横向渐隐细线（settled `var(--ui-bar)` / closed `#0f766e`），早间门控自动隐藏；五胶囊结构、对勾徽记与断点不动，勿删。
+- **B 机 2027-01-02 周末休市条顶部琥珀高光线与三栏对齐**：`.theme-night .weekend-notice::before` 2px 横向渐隐细线（`#d97706 → transparent 78%`）+ `.weekend-notice .wn-txt{flex:1 1 320px}`，桌面端形成「标签/正文/恢复交易胶囊」三栏整齐对齐；纯 CSS 横向、无竖条/动画/WebGL、早间门控自动隐藏，勿删。同步 QA 计数基线更新为 8 条状态胶囊条含 27 枚胶囊（含特辑主线、周末双口径、假期增量、晚间四态、速览双值、OVERNIGHT、七姐妹风向、日历 DATA STATUS），派生 QA 脚本须先数实际条数再断言，勿沿用上期 6/19。
 - **A 机 12-29 五项硬保护**：①11:15 6 分块全量重建（API 推送以本地 `docs/assets` 为权威逐一核查 6 个 HTTP200）；②四板块统一 `.legend` 只渲染 1 次、勿放回 `.map()` 循环；③报价精确数值只留跑马灯/三张报价卡与汇率矩阵/速览，`.oracle-tbl` 维持 `table-layout:fixed` + 首列 18% + 允许换行，勿恢复 `min-width:520px`/`nowrap`；④特辑 16 条与正文 60 条事件层面完全独立，勿恢复 `早间时点`/`跨年时段`/「跨年时钟四节点」/`口径四态` 4 组条带；⑤七姐妹「股价驱动优先」=「最新行情 / 股价催化 / 解读」、正文不内嵌链接、风向条只 2 胶囊、`NewsItem` m7 标签「股价催化」。
 
 ## 0b. 周末版口径与结构

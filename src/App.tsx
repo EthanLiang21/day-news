@@ -323,21 +323,21 @@ function MarketPanel({ tier }: { tier: Tier }) {
         <div className="tape-viewport"><div className="tape-track">
           {/* 【行情带·8 项】按双机契约保留 8 项布局与无缝循环，只替换数值与时点；涨绿跌红按方向标注。
               两组等宽且各带末尾补白，配合 CSS -50% 位移实现无缝循环，消除接缝跳动。
-              【2027-01-02 元旦假期·周末晚间可改区】1 月 1—2 日 A/H/美股与主要期货休市，无新中间价与新收盘：
+              【2027-01-02 周末版 12:15 可改区】1 月 1—2 日 A/H/美股与主要期货休市，无新中间价与新收盘：
               中间价沿用 12-31 09:15 官方值 6.6988（1-4 恢复发布）；
               A 股与港股为 12-31 真实收盘定稿（em.closed，沪指 +0.76%、恒指半日市 +0.22%）；
               美股为 12-31 美东真实收盘定稿（em.closed，纳指 −0.96%/标普 −0.90%，四连跌）；
-              黄金为休市最后成交价 3,577.03（+1.47%，涨绿；源端时点仍标 1-1 05:57，非带秒快照）、美元为 12-31 收盘 107.47（+0.46%）；
-              第 7 项为 BTC 01-02 08:19 场外连续交易快照 47,264（−4.26%，跌红，不标收盘价）；数值可改、8 项结构与循环不动。 */}
+              黄金为休市最后成交价 3,577.03（+1.44%，涨绿；源端时点仍标 1-1 05:57，非带秒快照）、美元为 12-31 收盘 107.47（+0.46%）；
+              第 7 项为 BTC 01-02 11:08 场外连续交易快照 47,150（−4.55%，跌红，不标收盘价）；数值可改、8 项结构与循环不动。 */}
           {[0, 1].map(k => (
             <span key={k} className="tape-group">
               <span className="tape-item"><span>USD/CNY 中间价</span><b>6.6988</b><em>12-31 09:15 · 假日沿用</em></span>
               <span className="tape-item"><span>上证指数</span><b>3,610.97</b><em className="up closed">12-31 收 · +0.76%</em></span>
               <span className="tape-item"><span>恒生指数</span><b>22,773.48</b><em className="up closed">12-31 半日收 · +0.22%</em></span>
-              <span className="tape-item"><span>现货黄金 XAU（休市）</span><b>3,577.03</b><em className="up">休市冻结 · +1.47%</em></span>
+              <span className="tape-item"><span>现货黄金 XAU（休市）</span><b>3,577.03</b><em className="up">休市冻结 · +1.44%</em></span>
               <span className="tape-item"><span>纳斯达克 IXIC</span><b>24,493.17</b><em className="down closed">12-31 收 · −0.96%</em></span>
               <span className="tape-item"><span>美元指数 DXY</span><b>107.47</b><em className="up">12-31 收 · +0.46%</em></span>
-              <span className="tape-item"><span>比特币 BTC（快照）</span><b>47,264</b><em className="down">01-02 08:19 · −4.26%</em></span>
+              <span className="tape-item"><span>比特币 BTC（快照）</span><b>47,150</b><em className="down">01-02 11:08 · −4.55%</em></span>
               <span className="tape-item"><span>标普500 SPX</span><b>7,265.61</b><em className="down closed">12-31 收 · −0.90%</em></span>
             </span>
           ))}
@@ -350,7 +350,7 @@ function MarketPanel({ tier }: { tier: Tier }) {
       {String(D.edition?.label || "").includes("周末") && <div className="weekend-notice" role="note">
         <span className="wn-label">周末休市 · WEEKEND</span>
         <span className="wn-day">周六续更 · DAY 1</span>
-        <span className="wn-txt">元旦假期第二天，A/H、美股与主要期货休市，无新中间价与新收盘：人民币沿用 12-31 09:15 官方中间价 <span className="wn-chip">6.6988</span>，A/H 与美股均为 12-31 最近真实收盘定稿（港股半日市，不虚构假日收盘）；现货金为休市最后成交价 3,577.03（源端时点 1-1 05:57，非带秒快照），BTC 为场外连续交易品种。美以空袭伊朗与油价暗盘、AI 编码与鸿蒙新进展见下方四板块。</span>
+        <span className="wn-txt">元旦假期第二天，A/H、美股与主要期货休市，无新中间价与新收盘：人民币沿用 12-31 09:15 官方中间价 <span className="wn-chip">6.6988</span>，A/H 与美股均为 12-31 最近真实收盘定稿（港股半日市，不虚构假日收盘）；现货金为休市最后成交价 3,577.03（源端时点 1-1 05:57，非带秒快照；12:03 折算参考 3,577.46），BTC 为场外连续交易品种（11:08 报 47,150）。美以空袭伊朗与油价暗盘冲高回落、AI 架构之辩与微信鸿蒙版破亿见下方四板块。</span>
         {/* 【12-20 B机可见排版优化｜wn-next】「下周一恢复交易」导航胶囊：淡青绿磨砂与琥珀周末标识形成语义对比，
             纯 CSS、999px、四周细描边、无竖条/WebGL、窄屏换行；文案可改、类名与结构勿删。 */}
         <span className="wn-next">下周一 1-4 恢复交易 →</span>
@@ -365,22 +365,24 @@ function MarketPanel({ tier }: { tier: Tier }) {
         <span className="css-pill done"><i className="css-dot" />现货金休市价 <b>源端 1-1 05:57 · 3,577.03</b></span>
         <span className="css-pill wait"><i className="css-dot" />日收盘序列 <b>RSI UTC 12-30 · 3,527.05</b></span>
         <span className="css-pill done"><i className="css-dot" />官方中间价 <b>12-31 09:15 · 6.6988</b></span>
-        <span className="css-pill wait"><i className="css-dot" />场外连续 <b>BTC 1-2 08:19 · 47,264</b></span>
-        <span className="css-note">假日现货金不伪装带秒快照 · 休市冻结价／12-31 收官价 3,577.76／COMEX 3,588.9 与日收盘序列严格分列不混用</span>
+        <span className="css-pill wait"><i className="css-dot" />场外连续 <b>BTC 1-2 11:08 · 47,150</b></span>
+        <span className="css-note">假日现货金不伪装带秒快照 · 休市冻结价／12:03 折算参考 3,577.46／12-31 收官价 3,577.76／COMEX 3,588.9 与日收盘序列严格分列不混用</span>
       </div>}
-      {/* 【12-27 B机可见排版优化｜假期增量四组进展（2027-01-02 保留结构换文案）】在双口径对照条下方前置一行「窗口增量」纯 CSS 胶囊条，
+      {/* 【12-27 B机可见排版优化｜假期增量四组进展（2027-01-02 12:15 周末版升级为桌面四列等分栅格）】在双口径对照条下方前置一行「窗口增量」纯 CSS 胶囊条，
+          本期新增 .weekend-delta 类名：桌面四列等分、顶部 2px 横向渐隐高光线（done 青绿 / wait 靛蓝），
+          820px 两列 / 480px 单列，标签与去重锚点各占整行；纯 CSS 横向、无左侧竖条/动画/WebGL、.theme-night 门控早间自动失效。
           把 1-1 晚间之后新增的 AI 编码/具身、终端/鸿蒙、油价/市场与美伊升级四条增量一眼可见地分组呈现，
           避免读者在 67 条正文里逐条比对去重锚点；复用既有 .cal-status-strip/.css-pill/.css-note 纯 CSS 类：
           999px 圆角、四周细描边（非左侧竖条）、等宽数字、语义色圆点只区分信息类型不表示涨跌、无动画、无 WebGL、窄屏自动换行；
           edition 门控仅周末显示，下期保留结构只换文案。
           可写/可改：四枚胶囊的分组标签与增量摘要，以及末尾去重锚点提示。 */}
-      {String(D.edition?.label || "").includes("周末") && <div className="cal-status-strip" role="note">
-        <span className="css-label">假期增量</span>
-        <span className="css-pill done"><i className="css-dot" />AI 编码与具身 <b>Qwen4-35B-A3B · webProgramBench 0/40</b></span>
-        <span className="css-pill done"><i className="css-dot" />终端与鸿蒙 <b>国补退场首日 · 荣耀 X90 Pro Max 1-4 发布</b></span>
-        <span className="css-pill wait"><i className="css-dot" />油价与市场 <b>布油暗盘 94.5 · BTC 47,264</b></span>
-        <span className="css-pill wait"><i className="css-dot" />地缘升级 <b>美以「真正同盟」空袭 · 伊朗导弹回击</b></span>
-        <span className="css-note">以 B 机 2027-01-01 晚间版（15:30）为去重锚点 · 只写其后新增或新进展，同源事件不在四板块重复计入</span>
+      {String(D.edition?.label || "").includes("周末") && <div className="cal-status-strip weekend-delta" role="note">
+        <span className="css-label">午间增量</span>
+        <span className="css-pill done"><i className="css-dot" />AI 编码与具身 <b>马斯克×杨立昆 50ms 架构 · 1X/优必选/元点量产</b></span>
+        <span className="css-pill done"><i className="css-dot" />终端与鸿蒙 <b>微信鸿蒙版破亿 · iPhone Duo 减产 · CES 物理 AI</b></span>
+        <span className="css-pill wait"><i className="css-dot" />油价与市场 <b>布油暗盘 95.62→90.16 · BTC 47,150 · 10Y 5.21%</b></span>
+        <span className="css-pill wait"><i className="css-dot" />地缘升级 <b>B-1/B-2 与 GBU-43 · 「明确胜利」反击 · 今晚 22:00 发布会</b></span>
+        <span className="css-note">以 B 机 2027-01-02 08:45 晚间版（元旦假期·周末）为去重锚点 · 只写其后新增或新进展，同源事件不在四板块重复计入</span>
       </div>}
 
       {/* 【早间行情时点条·12-31 结构沿用｜2027-01-02 晚间换文案】五种口径前置 + A 机「本周焦点」胶囊完整保留（5 枚，不回退）：
@@ -394,7 +396,7 @@ function MarketPanel({ tier }: { tier: Tier }) {
           <span className="ss-pill"><i className="ss-dot live" />黄金<b>休市冻结</b><em>3,577.03 · 非带秒快照</em></span>
           <span className="ss-pill settled"><i className="ss-dot close" />美股<b>12-31 收盘</b><em>真实定稿 · 见报价卡</em></span>
           <span className="ss-pill closed"><i className="ss-dot close" />A/H<b>12-31 收盘</b><em>港股半日市 · 1-4 复市</em></span>
-          <span className="ss-pill ss-focus"><i className="ss-dot focus" />本周焦点<b>美伊升级</b><em>美以空袭 · 布油暗盘 94.5 · 1-4 复市</em></span>
+          <span className="ss-pill ss-focus"><i className="ss-dot focus" />本周焦点<b>美伊升级</b><em>美以空袭 · 布油暗盘高点 95.62 · 1-4 复市</em></span>
         </span>
       </div>
       {/* 【12-29 B机本期可见排版优化｜晚间四态等分对照条】在时点条下方把「定稿与盘前」四枚胶囊从自然流式
@@ -409,16 +411,16 @@ function MarketPanel({ tier }: { tier: Tier }) {
         <span className="css-pill done"><i className="css-dot" />A/H 收盘定稿 <b>12-31 沪指 +0.76% · 恒指半日市 +0.22%（1-4 复市）</b></span>
         <span className="css-pill done"><i className="css-dot" />黄金口径 <b>休市冻结 3,577.03 与 12-31 收官 3,577.76 分列</b></span>
         <span className="css-pill done"><i className="css-dot" />美股定稿 <b>12-31 四连跌收官 · 全年仍涨 3%—6%</b></span>
-        <span className="css-pill wait"><i className="css-dot" />复市变量 <b>美以空袭伊朗 · 布油暗盘 94.5 · 1-4 复市 · 1-8 非农</b></span>
+        <span className="css-pill wait"><i className="css-dot" />复市变量 <b>美以空袭伊朗 · 布油暗盘高点 95.62→90.16 · 1-4 复市 · 1-8 非农</b></span>
         <span className="css-note">1 月 1—2 日 A/H/美股休市，行情为 12-31 最近真实收盘定稿；现货金休市冻结价、12-31 收官价、RSI UTC 日收盘序列与 COMEX 期货严格分列，油价暗盘非结算价，BTC 场外连续不标收盘价</span>
       </div>}
-      {/* 【今日焦点·2027-01-02 晚间可改区】保留三卡结构与不对称栅格，只替换文案；
-          本期聚焦美以空袭伊朗与油价暗盘、休市分层口径与 BTC 回落、1-4 复市与 AI/终端新进展。按报价去重铁律只写口径/方向不重复点位。
+      {/* 【今日焦点·2027-01-02 周末版 12:15 可改区】保留三卡结构与不对称栅格，只替换文案；
+          本期聚焦美以空袭伊朗与油价暗盘冲高回落、休市分层口径与 BTC 午前快照、1-4 复市与 AI 架构/鸿蒙新进展。按报价去重铁律只写口径/方向不重复点位。
           可写/可改：三张卡的 tag 与文案按当期消息面改，涨跌方向按涨绿跌红标注。 */}
       <div className="focus-strip">
-<div className="focus-chip"><span className="focus-tag hot">美伊升级</span><span className="focus-txt"><b>特朗普证实美以对伊朗发动「真正同盟」空袭</b>、伊朗导弹回击并关闭领空；布油暗盘一度涨超 <b className="up">5%</b> 报 <b>94.5</b> 美元（暗盘非结算价），知情人士称行动或持续 <b>3—7 天</b>（美官方未证实）</span></div>
-<div className="focus-chip"><span className="focus-tag">休市口径</span><span className="focus-txt"><b>A/H/美股 1-1—1-2 无新收盘</b>，沿用 12-31 定稿与官方中间价 <b>6.6988</b>；现货金休市冻结 <b>3,577.03</b> 非带秒快照，BTC 场外连续 <b className="down">47,264（−4.26%）</b></span></div>
-<div className="focus-chip"><span className="focus-tag">复市前瞻</span><span className="focus-txt"><b>1 月 4 日全球主要市场同步复市</b>；上游 Qwen4-35B-A3B 与 Qwen Code v0.36.0 落地、webProgramBench <b>0/40</b> 揭示编码天花板，国补退场首日苹果与安卓价格分化</span></div>
+<div className="focus-chip"><span className="focus-tag hot">美伊升级</span><span className="focus-txt"><b>美以空袭动用 B-1 与 GBU-43、B-2 待命</b>，伊朗启动「明确胜利」反击；布油暗盘 10:04 一度涨超 <b className="up">6%</b> 报 <b>95.62</b>、12:03 电子盘回落 <b>90.16</b>（非结算价）；特朗普预告<b>今晚 22:00</b> 发布会</span></div>
+<div className="focus-chip"><span className="focus-tag">休市口径</span><span className="focus-txt"><b>A/H/美股 1-1—1-2 无新收盘</b>，沿用 12-31 定稿与官方中间价 <b>6.6988</b>；现货金休市冻结 <b>3,577.03</b>（+1.44%，非带秒快照），BTC 场外连续 <b className="down">47,150（−4.55%）</b></span></div>
+<div className="focus-chip"><span className="focus-tag">复市前瞻</span><span className="focus-txt"><b>1 月 4 日全球主要市场同步复市</b>；50ms 具身架构之辩与 1X/优必选/元点交付、微信鸿蒙版安装量破亿、CES 2027 押注「物理 AI」，10Y 站上 <b>5.21%</b></span></div>
       </div>
       <h3 className="sub" id="fx-matrix">1.1 八种货币常用主要汇率交叉矩阵</h3>
       {/* 【矩阵口径·2027-01-02 晚间】元旦假期 1-1—1-3 无新中间价，沿用 12-31 09:15 央行授权 CFETS 官方中间价；套算非成交价规则不可删。可改：当期官方中间价与披露来源。 */}
@@ -452,8 +454,8 @@ function MarketPanel({ tier }: { tier: Tier }) {
       </div>
 
       <h3 className="sub" id="q-gold">1.2 黄金 / 纳指 / 标普 现价与变化</h3>
-      {/* 【报价口径·2027-01-02 晚间可改区】元旦假期休市，黄金为休市最后成交价（源端非带秒快照）、美股为 12-31 真实收盘；价格金色、涨跌按 q.dir 方向。可改：休市时点、收盘日与口径说明。 */}
-      <div className="legend">颜色约定：<span className="up">■ 绿色＝上涨</span>　<span className="down">■ 红色＝下跌</span>（黄金现价为标的品牌金色，涨跌仍按方向着色）。美股为 <strong>12-31 周四真实收盘定稿</strong>（1 月 1—3 日休市、1 月 4 日复市，不虚构假日收盘）；黄金主口径为<strong>现货金 XAU/USD 休市最后成交价 3,577.03（+1.47%，源端报价时间仍标 1-1 05:57、平台 1-2 08:43 更新约 3,577.46，非带秒快照）</strong>，与 12-31 纽约尾盘收官价 3,577.76（+1.49%）及 COMEX 期金 12-31 17:00 结算 3,588.9（+1.56%）多源分歧如实并列，并与 RSI Monitor UTC 12-30 日收盘序列 3,527.05 严格分列不混用；BTC 为场外连续交易快照不标收盘价。点位、涨跌与时间见下方三张报价卡。</div>
+      {/* 【报价口径·2027-01-02 周末版 12:15 可改区】元旦假期休市，黄金为休市最后成交价（源端非带秒快照）、美股为 12-31 真实收盘；价格金色、涨跌按 q.dir 方向。可改：休市时点、收盘日与口径说明。 */}
+      <div className="legend">颜色约定：<span className="up">■ 绿色＝上涨</span>　<span className="down">■ 红色＝下跌</span>（黄金现价为标的品牌金色，涨跌仍按方向着色）。美股为 <strong>12-31 周四真实收盘定稿</strong>（1 月 1—3 日休市、1 月 4 日复市，不虚构假日收盘）；黄金主口径为<strong>现货金 XAU/USD 休市最后成交价 3,577.03（+50.63／+1.44%，源端报价时间仍标 1-1 05:57、1-2 12:03 折算参考 3,577.46／+1.46%，非带秒快照）</strong>，与 12-31 纽约尾盘收官价 3,577.76（+1.49%）及 COMEX 期金 12-31 17:00 结算 3,588.9（+1.56%）多源分歧如实并列，并与 RSI Monitor UTC 12-30 日收盘序列 3,527.05 严格分列不混用；BTC 为场外连续交易快照不标收盘价。点位、涨跌与时间见下方三张报价卡。</div>
       {/* 【12-17 B机本期可见优化】行情带收盘定稿静态对勾 em.closed：深色数据带上已收盘指数
           （A/H、纳指、标普）时点文字前置淡青 ✓，与快照/盘中条目的纯文字时点区分，
           与报价卡 .q-badge.settled、时点条 .ss-pill.closed/settled 形成「收盘定稿/快照」跨面板语义一致。
@@ -463,7 +465,7 @@ function MarketPanel({ tier }: { tier: Tier }) {
         <span className="css-label">OVERNIGHT</span>
         <span className="css-pill done"><i className="css-dot" />美股 <b>12-31 四连跌收官 · 全年仍涨 3%—6%</b></span>
         <span className="css-pill done"><i className="css-dot" />A/H <b>12-31 收官普涨 · 元旦休市至 1-3</b></span>
-        <span className="css-pill wait"><i className="css-dot" />暗盘 <b>布油一度 94.5 · WTI 85.257 · 非结算价</b></span>
+        <span className="css-pill wait"><i className="css-dot" />暗盘 <b>布油高点 95.62→90.16 · WTI 87.3→80.64 · 非结算价</b></span>
         <span className="css-note">收官价、休市冻结价、日收盘序列、暗盘与场外连续快照的时点见报价卡与版本说明，不混用</span>
       </div>
       <div className="quotes">
@@ -697,8 +699,8 @@ export default function App() {
 
   /* 复制要点：真实 promise 写入剪贴板，成功后自管理「已复制」态，1.8 秒复位；反馈干净不裁字 */
   const copyBrief = async () => {
-    /* 【复制要点·2027-01-02 晚间可改区】可改为本期想让读者一键带走的数值与焦点，保持单行短句。数值与行情带/报价卡保持一致，不虚构假日收盘数据。 */
-    const text = `每日重点资讯与行情日报（晚间版·元旦假期·周末）2027-01-02｜1-1—1-2 A/H/美股休市，行情为 12-31 收官定稿：官方中间价沿用 6.6988（12-31 09:15），现货金休市冻结 3,577.03（源端 1-1 05:57，非带秒快照）、DXY 12-31 收 107.47、BTC 01-02 08:19 约 47,264（−4.26%，场外连续）；A 股沪指 3,610.97（+0.76%）、恒指半日市 22,773.48（+0.22%）；美股四连跌，纳指 24,493.17（−0.96%）、标普 7,265.61（−0.90%）；10Y 约 5.21%、CME 1 月加息约 87.3%。焦点：美以空袭伊朗与伊朗导弹回击、布油暗盘一度 94.5（非结算价）、Qwen4-35B-A3B 与 Qwen Code v0.36.0、国补退场首日、1-4 全球复市。`
+    /* 【复制要点·2027-01-02 周末版 12:15 可改区】可改为本期想让读者一键带走的数值与焦点，保持单行短句。数值与行情带/报价卡保持一致，不虚构假日收盘数据。 */
+    const text = `每日重点资讯与行情日报（周末版·WEEKEND·元旦假期·周六）2027-01-02 12:15｜1-1—1-2 A/H/美股休市，行情为 12-31 收官定稿：官方中间价沿用 6.6988（12-31 09:15），现货金休市冻结 3,577.03（+1.44%，源端 1-1 05:57，非带秒快照；12:03 折算参考 3,577.46）、DXY 12-31 收 107.47、BTC 01-02 11:08 约 47,150.16（−4.55%，场外连续）；A 股沪指 3,610.97（+0.76%）、恒指半日市 22,773.48（+0.22%）；美股四连跌，纳指 24,493.17（−0.96%）、标普 7,265.61（−0.90%）；10Y 5.2141%、CME 1 月加息约 87.3%。焦点：美以空袭动用 B-1/GBU-43 与伊朗「明确胜利」反击、布油暗盘高点 95.62 后 12:03 回落 90.16（非结算价）、50ms 具身架构之辩、微信鸿蒙版破亿、今晚 22:00 发布会、1-4 全球复市。`
     try {
       if (navigator.clipboard?.writeText) await navigator.clipboard.writeText(text)
       else await new Promise<void>((resolve, reject) => {
@@ -793,8 +795,8 @@ export default function App() {
               <span className="edition-date">{D.edition?.date || '2026年12月9日 · 星期三'}</span>
               <span className="edition-time">{D.edition?.time || '行情更新 10:39 · 北京时间'}</span>
             </div>
-            {/* 【首屏版本说明·2027-01-02 晚间版】可改版本性质与行情截止时点；不虚构假日收盘数据的规则不可删 */}
-            <div className="meta">版本：<strong>晚间版 · EVENING（元旦假期·周末）</strong> · 生成日期 2027-01-02（北京时间 08:45）｜口径：1 月 1—2 日 A/H/美股与主要期货休市，人民币沿用 12-31 09:15 官方中间价，与在岸/离岸即期、DXY 带时点快照分层；A/H 与美股均为 12-31 最近真实收盘定稿（港股半日市，不虚构假日收盘）；现货金休市最后成交价 3,577.03（源端非带秒快照）与 12-31 收官价、RSI UTC 日收序列及 COMEX 期货分列，油价暗盘非结算价，BTC 不标收盘价。点位与日程见下方行情面板和经济日历</div>
+            {/* 【首屏版本说明·2027-01-02 周末版 12:15】可改版本性质与行情截止时点；不虚构假日收盘数据的规则不可删 */}
+            <div className="meta">版本：<strong>周末版 · WEEKEND（元旦假期·周六）</strong> · 生成日期 2027-01-02（北京时间 12:15）｜口径：1 月 1—2 日 A/H/美股与主要期货休市，人民币沿用 12-31 09:15 官方中间价，与在岸/离岸即期、DXY 带时点快照分层；A/H 与美股均为 12-31 最近真实收盘定稿（港股半日市，不虚构假日收盘）；现货金休市最后成交价 3,577.03（源端非带秒快照）与 12:03 折算参考、12-31 收官价、RSI UTC 日收序列及 COMEX 期货分列，油价暗盘/电子盘非结算价，BTC 不标收盘价。点位与日程见下方行情面板和经济日历</div>
             <div className="meta">覆盖：汇率矩阵 · 黄金/纳指/标普 · AI · 科技 · 金融市场 · 地缘政治 · 美股七姐妹 · 美国经济数据日历</div>
             <div className="hero-actions">
               <GlassButtonGroup aria-label="首屏快捷导航">
@@ -862,9 +864,9 @@ export default function App() {
         <GlassDialog open={noteOpen} onOpenChange={setNoteOpen}>
           <GlassDialogContent>
             <GlassDialogTitle>本期口径与去重说明</GlassDialogTitle>
-            {/* 【口径弹窗·2027-01-02 晚间版】可改当期中间价/休市时点/收盘日说明；不虚构假日收盘数据与去重红线不可删 */}
+            {/* 【口径弹窗·2027-01-02 周末版 12:15】可改当期中间价/休市时点/收盘日说明；不虚构假日收盘数据与去重红线不可删 */}
             <GlassDialogDescription>
-              晚间版（元旦假期·周末）口径：1 月 1—2 日 A/H/美股与主要期货休市，人民币沿用 <strong>12-31 09:15 央行授权 CFETS 官方中间价</strong>（MOP 采用官方 CNY/MOP 原始口径未推算，假期无新中间价不重算、1-4 恢复发布），与在岸/离岸即期及 DXY 带时点快照分层不混用；黄金主口径为 <strong>现货金 XAU/USD 休市最后成交价 3,577.03（+1.47%，源端时点仍标 1-1 05:57、平台 1-2 08:43 更新约 3,577.46，非带秒快照）</strong>，与 12-31 纽约尾盘收官价 3,577.76、COMEX 期金 3,588.9 多源分歧如实并列，并与 RSI Monitor UTC 12-30 日收盘序列 3,527.05 严格分列；美以冲突下布伦特暗盘 94.5 为场外报价、非交易所结算价；BTC 为场外连续快照，不标收盘价；美股与 A/H 均为 <strong>12-31 最近真实收盘定稿</strong>（港股半日市，1-4 复市，不虚构假日收盘）。全部点位、涨跌与时间统一以行情面板三张报价卡与 9×9 矩阵为准，不在说明文字中重复。四板块、七姐妹、特辑与数字先知以 <strong>B 机 2027-01-01 晚间版（15:30）</strong>为锚点去重，特辑 16 条与正文 60 条事件层面完全独立；四板块本期各核验到 15 条。
+              周末版（元旦假期·周六·12:15）口径：1 月 1—2 日 A/H/美股与主要期货休市，人民币沿用 <strong>12-31 09:15 央行授权 CFETS 官方中间价</strong>（MOP 采用官方 CNY/MOP 原始口径未推算，假期无新中间价不重算、1-4 恢复发布），与在岸/离岸即期及 DXY 带时点快照分层不混用；黄金主口径为 <strong>现货金 XAU/USD 休市最后成交价 3,577.03（+50.63／+1.44%，源端时点仍标 1-1 05:57、1-2 12:03 折算参考 3,577.46／+1.46%，非带秒快照）</strong>，与 12-31 纽约尾盘收官价 3,577.76、COMEX 期金 3,588.9 多源分歧如实并列，并与 RSI Monitor UTC 12-30 日收盘序列 3,527.05 严格分列；美以冲突下布伦特暗盘 10:04 高点 95.62、12:03 电子盘 90.16 均为场外报价、非交易所结算价；BTC 11:08 报 47,150.16 为场外连续快照，不标收盘价；美股与 A/H 均为 <strong>12-31 最近真实收盘定稿</strong>（港股半日市，1-4 复市，不虚构假日收盘）。全部点位、涨跌与时间统一以行情面板三张报价卡与 9×9 矩阵为准，不在说明文字中重复。四板块、七姐妹、特辑与数字先知以 <strong>B 机 2027-01-02 08:45 晚间版（元旦假期·周末）</strong>为锚点去重，特辑 16 条与正文 60 条事件层面完全独立；四板块本期各核验到 15 条。
             </GlassDialogDescription>
             <GlassDialogFooter>
               <GlassDialogClose variant="solid" value="done">知道了</GlassDialogClose>
@@ -890,7 +892,7 @@ export default function App() {
 
           {/* 【四板块统一口径与去重说明·只显示一次】写在渲染循环之前，避免四个板块各渲染一遍造成大段文字重复；
               可写/可改：当期去重锚点、窗口截止、同源归并位置与核验条数，换期时只改这一处即可。 */}
-          <div className="legend">以 B 机 2027-01-01 晚间版（15:30）为锚点，四板块只写其后新增或新进展；延续事件仅补新进展，同源事实只在一处主叙、其余由独立事实替代；未官宣爆料与单方口径均在正文标注。四板块本期各核验到 <strong>15 条</strong>，无凑数条目。</div>
+          <div className="legend">以 B 机 2027-01-02 08:45 晚间版（元旦假期·周末）为锚点，四板块只写其后新增或新进展；延续事件仅补新进展，同源事实只在一处主叙、其余由独立事实替代；未官宣爆料与单方口径均在正文标注。四板块本期各核验到 <strong>15 条</strong>，无凑数条目。</div>
 
           {/* 【四大资讯板块】每板块一张玻璃大卡 + 条目玻璃卡片网格（2–3 列） */}
           {[
@@ -922,9 +924,9 @@ export default function App() {
               <div className="cal-status-strip" role="note">
                 <span className="css-label">隔夜风向</span>
                 <span className="css-pill wait"><i className="css-dot" />七姐妹 <b>12-31 一涨六跌（特斯拉 +0.63% 唯一收涨；英伟达 −1.33%、微软 −1.05% 领跌）</b></span>
-                <span className="css-pill done"><i className="css-dot" />驱动主线 <b>美伊空袭与油价暗盘 · 台积电/存储涨价 · AI 安全合规 · Optimus 指标披露</b></span>
+                <span className="css-pill done"><i className="css-dot" />驱动主线 <b>美伊空袭与油价暗盘冲高回落 · 台积电/存储涨价 · AI 安全合规 · Optimus 架构之辩</b></span>
               </div>
-              {/* 【七姐妹口径·2027-01-02 晚间｜股价驱动优先】每家以收盘表现与影响股价的核心催化为主，其余重要动态一句话带过；换期只改本句口径 */}
+              {/* 【七姐妹口径·2027-01-02 周末版 12:15｜股价驱动优先】每家以收盘表现与影响股价的核心催化为主，其余重要动态一句话带过；换期只改本句口径 */}
               <div className="legend">股价为 <strong>12-31 美东周四真实收盘定稿</strong>（1 月 1—2 日休市、1 月 4 日复市，无 1-1/1-2 新收盘）；每家聚焦 1-1 晚间之后影响股价的新增催化，其余重要动态仅一句带过，与正文同源事件以交叉引用代替复述。</div>
               <div className="item-grid m7-grid">{D.mag7.map((it: any) =>
                 <NewsItem key={it.idx} it={it} m7 id={`it-m7-${it.idx}`} />)}</div>
@@ -982,8 +984,8 @@ export default function App() {
 
         <footer>
           <div className="glass-card css-panel foot-card">
-            {/* 【页脚·2027-01-02 晚间】可改当期口径文字；涨绿跌红、不虚构假日收盘数据的规则不可删 */}
-            <strong>口径与去重说明</strong>｜人民币为央行授权 CFETS 官方中间价（12-31 09:15 发布、1-1—1-3 元旦假期沿用、1-4 恢复发布；MOP 为官方原始口径未推算），与在岸/离岸即期、DXY 带时点快照分层；黄金休市最后成交价 3,577.03（源端非带秒快照）与 12-31 收官价、RSI UTC 日收序列及 COMEX 期货分列，油价暗盘非结算价，BTC 不标收盘价；折线颜色按区间首末涨跌自动计算（涨绿跌红）。1 月 1—2 日 A/H/美股休市，行情为 12-31 最近真实收盘定稿（港股半日市，1-4 复市，不虚构假日收盘）；点位统一见行情面板，同源数据不在说明文字中重复。以 B 机 2027-01-01 晚间版（15:30）为锚点只写新增或新进展，四板块各 15 条、特辑 16 条与正文事件层面完全独立。<br />
+            {/* 【页脚·2027-01-02 周末版 12:15】可改当期口径文字；涨绿跌红、不虚构假日收盘数据的规则不可删 */}
+            <strong>口径与去重说明</strong>｜人民币为央行授权 CFETS 官方中间价（12-31 09:15 发布、1-1—1-3 元旦假期沿用、1-4 恢复发布；MOP 为官方原始口径未推算），与在岸/离岸即期、DXY 带时点快照分层；黄金休市最后成交价 3,577.03（源端非带秒快照）与 12:03 折算参考、12-31 收官价、RSI UTC 日收序列及 COMEX 期货分列，油价暗盘/电子盘非结算价，BTC 不标收盘价；折线颜色按区间首末涨跌自动计算（涨绿跌红）。1 月 1—2 日 A/H/美股休市，行情为 12-31 最近真实收盘定稿（港股半日市，1-4 复市，不虚构假日收盘）；点位统一见行情面板，同源数据不在说明文字中重复。以 B 机 2027-01-02 08:45 晚间版（元旦假期·周末）为锚点只写新增或新进展，四板块各 15 条、特辑 16 条与正文事件层面完全独立。<br />
             <strong>技术说明</strong>｜本版为 React 19 + Vite 8 + Tailwind v4 工程，玻璃控件与卡片使用 bilalgursen/liquid-glass 官方组件（逐字复制，WebGL2 真实折射引擎）；浅色光斑背景让玻璃透色，无 WebGL2 时自动降级为 CSS 外观。
           </div>
         </footer>
