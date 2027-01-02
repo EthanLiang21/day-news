@@ -582,6 +582,17 @@ table.fxmatrix td:hover{background:rgba(199,210,254,.85)!important;border-radius
   font-size:10.5px;font-weight:800;letter-spacing:.02em;color:#fff;white-space:nowrap;
   background:linear-gradient(135deg,rgba(13,148,136,.88),rgba(15,118,110,.86));
   border:1px solid rgba(13,148,136,.38);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 1px 4px rgba(15,118,110,.14)}
+/* 【2027-01-02 B机本期可见排版优化｜周末休市条顶部状态高光线与三栏弹性对齐】
+   在晚间主题的周末休市提示条顶部加一条 2px 横向渐隐琥珀高光线，与焦点卡、晚间四态条、
+   时点条收盘胶囊的顶部高光线形成统一视觉语言，读者扫视首屏即可先辨认「休市 / 最近收盘」口径；
+   同时让 .wn-txt 占满剩余宽度（flex:1 1 320px），桌面端左侧「周末休市」标签、中间正文、
+   右侧「1-4 恢复交易」胶囊形成整齐三栏对齐，窄屏仍自然换行。
+   纯 CSS 横向（非左侧竖条）、无动画、无 WebGL，早间版由 .theme-night 门控自动隐藏。
+   可写/可改：渐变颜色、透明度与 flex 基准宽度；勿改回左侧竖条。 */
+.theme-night .weekend-notice{position:relative;overflow:hidden}
+.theme-night .weekend-notice::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;
+  background:linear-gradient(90deg,#d97706,rgba(217,119,6,0) 78%);opacity:.72;pointer-events:none}
+.weekend-notice .wn-txt{flex:1 1 320px}
 @media(max-width:820px){.weekend-notice{padding:8px 11px;gap:6px 10px}.weekend-notice .wn-txt{font-size:11px}.weekend-notice .wn-day{font-size:10px;padding:2px 8px}.weekend-notice .wn-next{font-size:10px;padding:2px 8px}}
 /* 【12-14 A机本期可见优化】交易日行情时点条 .session-strip：把「官方中间价 / 带秒黄金快照 / 美股最近收盘 / A-H 盘中」
    四类口径前置为 4 枚胶囊，一眼区分时点与数据类型；纯 CSS、999px 圆角、零 WebGL 画布、无左侧竖条。
